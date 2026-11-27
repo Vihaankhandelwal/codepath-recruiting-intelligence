@@ -1,0 +1,267 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.ri{font-family:var(--font-anthropic-sans);color:var(--color-fg);max-width:1180px}
+.ri h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);line-height:1.1;margin:0 0 var(--cds-gap-sm)}
+.ri h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-xs)}
+.ri .lede{font-size:var(--cds-font-size-body);color:var(--color-fg-muted);margin:0 0 var(--cds-gap-lg);max-width:70ch}
+.ri .sec{margin-top:var(--cds-gap-xl)}
+.ri .sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:0 0 var(--cds-gap-md);max-width:75ch}
+.ri .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:var(--cds-gap-md)}
+.ri .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.ri .big{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;line-height:1.1}
+.ri .lab{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin-top:4px}
+.ri .two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:var(--cds-gap-lg)}
+@media(max-width:760px){.ri .two{grid-template-columns:minmax(0,1fr)}}
+.ri .tabs{display:flex;gap:var(--cds-gap-xs);margin-bottom:var(--cds-gap-sm);flex-wrap:wrap}
+.ri .tab{font:inherit;font-size:var(--cds-font-size-caption);padding:6px 12px;min-height:36px;border-radius:999px;border:1px solid var(--color-border-line);background:var(--color-bg);color:var(--color-fg);cursor:pointer}
+.ri .tab[aria-pressed=true]{background:var(--color-fg);color:var(--color-bg)}
+.ri .bars{display:grid;gap:6px;min-height:200px}
+.ri .bar{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:var(--cds-font-size-caption)}
+.ri .bar .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ri .bar .tr{height:14px;background:var(--cds-chart-grid);border-radius:3px;position:relative}
+.ri .bar .fl{position:absolute;inset:0 auto 0 0;border-radius:3px}
+.ri .bar .v{font-variant-numeric:tabular-nums;min-width:4.5em;text-align:right}
+.ri .why{color:var(--color-fg-muted);font-size:11px;grid-column:1/-1;margin:-4px 0 2px}
+.ri .scroll{overflow-x:auto}
+.ri table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.ri th,.ri td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.ri th{color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium)}
+.ri td.n,.ri th.n{text-align:right}
+.ri .heat td.c{text-align:center;border-radius:4px}
+.ri .tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;border:1px solid var(--color-border-line)}
+.ri .tag.ok{color:var(--color-ok)}.ri .tag.warn{color:var(--color-warn)}
+.ri a{color:inherit}
+.ri details{margin-top:var(--cds-gap-xl);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.ri .err{color:var(--color-bad);font-size:var(--cds-font-size-caption)}
+</style>
+
+<div class="ri">
+  <h1 id="title">Where to recruit, what to say, and which doubts to answer</h1>
+  <p class="lede" id="takeaway">Phase 1 of the merged CodePath project, built on public data only. CodePath's known partners get a median fit score of <b data-draw="pm" data-source="partner_median" class="dash-skeleton">—</b> out of 100, so the ranking recognizes what a CodePath school looks like. The top new campus on the mission list is <b data-draw="topname" class="dash-skeleton">—</b>.</p>
+
+  <div class="kpis" id="kpis">
+    <div class="card" id="k-schools"><div class="big dash-skeleton" data-draw="k_schools" data-source="schools_total">—</div><div class="lab">U.S. schools with CS programs scored</div></div>
+    <div class="card" id="k-partners"><div class="big dash-skeleton" data-draw="k_partners" data-source="partner_median">—</div><div class="lab">Median fit score of CodePath's 11 known partners (a good model puts them near 100)</div></div>
+    <div class="card" id="k-postings"><div class="big dash-skeleton" data-draw="k_postings" data-source="postings" data-field="postings" data-row="0">—</div><div class="lab">Early-career tech job postings read</div></div>
+    <div class="card" id="k-companies"><div class="big dash-skeleton" data-draw="k_companies" data-source="postings" data-field="companies" data-row="0">—</div><div class="lab">Companies those postings come from</div></div>
+  </div>
+
+  <section class="sec" id="where">
+    <h2>Where: campuses to approach next</h2>
+    <p class="sub">Opportunity = fit score × CS students the school has. Fit is learned from schools CodePath already partners with (positive-unlabeled learning on College Scorecard data). For-profit and adult/online-focused schools are left out. The mission list keeps only minority-serving schools or schools where at least 40% of students get Pell grants.</p>
+    <div class="two">
+      <div class="card" id="targets-card">
+        <div class="tabs" role="group" aria-label="Which list">
+          <button class="tab" type="button" data-list="mission" aria-pressed="true">Mission list</button>
+          <button class="tab" type="button" data-list="all" aria-pressed="false">All schools</button>
+        </div>
+        <div class="bars dash-skeleton" id="targets-chart" data-draw="targets" data-source="targets" role="list" aria-label="Top 12 campuses by opportunity"></div>
+      </div>
+      <div class="card" id="states-card">
+        <h2>Where they cluster</h2>
+        <p class="sub">States holding the most opportunity among the top 200 non-partner schools: candidates for a regional or state-system deal.</p>
+        <div class="scroll"><table data-source="states" data-row-key="state" id="states-table">
+          <thead><tr><th data-field="state">State</th><th class="n" data-field="schools">Schools</th><th class="n" data-field="cs_students">CS students</th></tr></thead>
+          <tbody data-draw="states"></tbody>
+        </table></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="what">
+    <h2>What: skills employers ask early-career hires for</h2>
+    <p class="sub">Share of internship and new-grad tech postings that mention each skill. Soft skills such as communication (in almost every posting) are left out.</p>
+    <div class="two">
+      <div class="card" id="skills-card">
+        <div class="bars dash-skeleton" id="skills-chart" data-draw="skills" data-source="skills" role="list" aria-label="Skills by share of postings"></div>
+      </div>
+      <div class="card" id="coverage-card">
+        <h2>How well each CodePath pathway covers it</h2>
+        <p class="sub">Share of each role's top-10 skill demand that the pathway teaches, using only skills named on CodePath's courses page. Security, web and mobile rows rest on 3–8 postings each, so read them loosely.</p>
+        <div class="scroll"><table class="heat" id="coverage-table">
+          <thead data-draw="covhead"></thead>
+          <tbody data-draw="coverage"></tbody>
+        </table></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="doubts">
+    <h2>Which doubts to answer, and the clip that answers each</h2>
+    <p class="sub">Each doubt comes from our student survey or AI-answer audit. The clip is the best one-minute moment the clip finder found in CodePath's own videos. A person watches every clip before anything is cut or posted; "check first" means the match is weak.</p>
+    <div class="card scroll" id="doubts-card">
+      <table id="doubts-table" data-source="doubts" data-row-key="id">
+        <thead><tr><th data-field="doubt">Doubt</th><th data-field="evidence">Evidence</th><th data-field="answered_by">Answered by</th><th data-field="video">Best clip</th><th data-field="status">Match</th></tr></thead>
+        <tbody data-draw="doubts"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details id="method">
+    <summary>How this was built and what it can't tell you yet</summary>
+    <p>Campus fit uses College Scorecard (Nov 2, 2026 release) and the 12 CodePath partners named on codepath.org; 11 match a school in the data. CodePath says it has 50+ for-credit partners, so its full list would make the ranking much stronger. Skills come from public Greenhouse and Lever job feeds of 48 companies, pulled Nov 26, 2026, tagged with a skill dictionary (the next version trains a model on hand-labeled postings). Clips come from YouTube captions of 6 CodePath videos. Phase 3 (website messages, reminders) and Phase 4 (channel mix) need CodePath's own data.</p>
+  </details>
+</div>
+
+<script>
+{
+  dash.calc('partner_median', {
+    title: 'Median fit score of known partners',
+    description: 'Middle fit score (0-100) of the CodePath partners found in the data.',
+    inputs: ['partners'],
+    fn: (partners) => d3.median(partners, (p) => +p.fit_score)
+  });
+  dash.calc('schools_total', {
+    title: 'Schools scored',
+    description: 'All schools in the campus table, partners and non-partners.',
+    inputs: ['schools'],
+    fn: (schools) => d3.sum(schools, (s) => +s.schools)
+  });
+  window.riList = 'mission';
+}
+</script>
+
+<script>
+{
+  const enc = (s) => String(s).replace(/%/g, '%25').replace(/&/g, '%26').replace(/=/g, '%3D');
+  const fmt = d3.format(',');
+  const pct = d3.format('.0%');
+  const busy = (el, st) => { el.classList.toggle('dash-skeleton', st === 'loading'); };
+  const fail = (el, st, msg) => { if (st === 'error') { const p = document.createElement('p'); p.className = 'err'; p.textContent = msg; el.replaceChildren(p); return true; } return false; };
+
+  const single = (name, id, f) => dash.draw(name, (el) => {
+    const d = dash.data(id); busy(el, d.status);
+    el.textContent = d.status === 'ok' && d.data != null ? f(d.data) : '—';
+  });
+  single('pm', 'partner_median', (v) => d3.format('.0f')(v));
+  single('k_partners', 'partner_median', (v) => d3.format('.0f')(v));
+  single('k_schools', 'schools_total', (v) => fmt(v));
+  single('k_postings', 'postings', (r) => fmt(r[0].postings));
+  single('k_companies', 'postings', (r) => fmt(r[0].companies));
+
+  dash.draw('topname', (el) => {
+    const d = dash.data('targets'); busy(el, d.status);
+    if (d.status !== 'ok') { el.textContent = '—'; el.removeAttribute('data-source'); return; }
+    const top = d.data.filter((r) => r.list === 'mission').sort((a, b) => b.opportunity - a.opportunity)[0];
+    el.textContent = top ? `${top.name} (${top.state})` : '—';
+    el.setAttribute('data-source', 'targets'); el.setAttribute('data-field', 'name');
+    if (top) el.setAttribute('data-where', `name=${enc(top.name)}&list=mission`);
+  });
+
+  const barRow = (label, value, max, text, src, field, where, color, note) => {
+    const row = document.createElement('div'); row.className = 'bar'; row.setAttribute('role', 'listitem');
+    const nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = label; nm.title = label;
+    const tr = document.createElement('div'); tr.className = 'tr';
+    const fl = document.createElement('div'); fl.className = 'fl'; fl.style.width = `${Math.max(1, 100 * value / max)}%`; fl.style.background = color;
+    tr.append(fl);
+    const v = document.createElement('div'); v.className = 'v'; v.textContent = text;
+    v.setAttribute('data-source', src); v.setAttribute('data-field', field); v.setAttribute('data-where', where);
+    row.append(nm, tr, v);
+    if (note) { const w = document.createElement('div'); w.className = 'why'; w.textContent = note; row.append(w); }
+    return row;
+  };
+
+  dash.draw('targets', (el) => {
+    const d = dash.data('targets'); busy(el, d.status);
+    if (fail(el, d.status, 'The campus list did not load.')) return;
+    if (d.status !== 'ok') { el.replaceChildren(); return; }
+    const list = window.riList || 'mission';
+    const rows = d.data.filter((r) => r.list === list).sort((a, b) => b.opportunity - a.opportunity).slice(0, 12);
+    const max = d3.max(rows, (r) => +r.opportunity) || 1;
+    el.replaceChildren(...rows.map((r) => barRow(`${r.name}, ${r.state}`, +r.opportunity, max, fmt(Math.round(r.opportunity)),
+      'targets', 'opportunity', `name=${enc(r.name)}&list=${list}`, dash.colors[0],
+      `${fmt(r.cs_students)} CS students · fit ${Math.round(r.fit_score)} · ${pct(r.pell_share)} Pell${+r.msi ? ' · MSI' : ''} · ${r.why}`)));
+  });
+
+  for (const b of document.querySelectorAll('.ri .tab')) {
+    b.addEventListener('click', () => {
+      window.riList = b.dataset.list;
+      for (const o of document.querySelectorAll('.ri .tab')) o.setAttribute('aria-pressed', String(o === b));
+      dash.draw('targets');
+    });
+  }
+
+  dash.draw('states', (el) => {
+    const d = dash.data('states');
+    if (d.status !== 'ok') { el.replaceChildren(); return; }
+    el.replaceChildren(...d.data.slice(0, 8).map((r) => {
+      const tr = document.createElement('tr');
+      for (const [k, n] of [['state', 0], ['schools', 1], ['cs_students', 1]]) {
+        const td = document.createElement('td'); if (n) td.className = 'n';
+        td.textContent = n ? fmt(Math.round(r[k])) : r[k]; tr.append(td);
+      }
+      return tr;
+    }));
+  });
+
+  dash.draw('skills', (el) => {
+    const d = dash.data('skills'); busy(el, d.status);
+    if (fail(el, d.status, 'The skills data did not load.')) return;
+    if (d.status !== 'ok') { el.replaceChildren(); return; }
+    const rows = d.data.slice().sort((a, b) => b.share - a.share);
+    el.replaceChildren(...rows.map((r) => barRow(r.skills, +r.share, 1, pct(r.share), 'skills', 'share',
+      `skills=${enc(r.skills)}`, dash.colors[1] || dash.colors[0])));
+  });
+
+  const roleOrder = (rows) => {
+    const r = dash.data('roles');
+    const order = r.status === 'ok' ? r.data.map((x) => x.role) : [];
+    return order.length ? order : [...new Set(rows.map((x) => x.role))];
+  };
+  const short = { 'Software engineering (general)': 'Software eng.', 'AI / ML / Data science': 'AI / ML', 'Data / Analytics': 'Data', 'Web / Full-stack': 'Web', 'Security': 'Security', 'Mobile': 'Mobile' };
+
+  dash.draw('covhead', (el) => {
+    const d = dash.data('coverage'); const r = dash.data('roles');
+    if (d.status !== 'ok') { el.replaceChildren(); return; }
+    const tr = document.createElement('tr');
+    const th0 = document.createElement('th'); th0.textContent = 'Pathway'; tr.append(th0);
+    for (const role of roleOrder(d.data)) {
+      const th = document.createElement('th'); th.className = 'n';
+      const n = r.status === 'ok' ? (r.data.find((x) => x.role === role) || {}).postings : null;
+      th.textContent = (short[role] || role) + (n != null ? ` (${n})` : '');
+      th.title = role; tr.append(th);
+    }
+    el.replaceChildren(tr);
+  });
+
+  dash.draw('coverage', (el) => {
+    const d = dash.data('coverage');
+    if (d.status === 'error') { const tr = document.createElement('tr'); const td = document.createElement('td'); td.className = 'err'; td.textContent = 'Coverage did not load.'; tr.append(td); el.replaceChildren(tr); return; }
+    if (d.status !== 'ok') { el.replaceChildren(); return; }
+    const roles = roleOrder(d.data);
+    const paths = [...new Set(d.data.map((x) => x.pathway))];
+    el.replaceChildren(...paths.map((p) => {
+      const tr = document.createElement('tr');
+      const td0 = document.createElement('td'); td0.textContent = p; tr.append(td0);
+      for (const role of roles) {
+        const c = d.data.find((x) => x.pathway === p && x.role === role);
+        const td = document.createElement('td'); td.className = 'c';
+        const v = c ? +c.coverage : 0;
+        td.textContent = v ? pct(v) : '·';
+        td.style.background = v ? `color-mix(in srgb, ${dash.colors[0]} ${Math.round(15 + 70 * v)}%, transparent)` : 'transparent';
+        if (c) { td.title = c.covered_skills ? `Covers: ${c.covered_skills}` : 'Covers none of the top 10'; td.setAttribute('data-source', 'coverage'); td.setAttribute('data-field', 'coverage'); td.setAttribute('data-where', `pathway=${enc(p)}&role=${enc(role)}`); }
+        tr.append(td);
+      }
+      return tr;
+    }));
+  });
+
+  dash.draw('doubts', (el) => {
+    const d = dash.data('doubts');
+    if (d.status !== 'ok') { el.replaceChildren(); return; }
+    el.replaceChildren(...d.data.map((r) => {
+      const tr = document.createElement('tr'); tr.setAttribute('data-key', enc(r.id));
+      for (const k of ['doubt', 'evidence', 'answered_by']) { const td = document.createElement('td'); td.textContent = r[k]; tr.append(td); }
+      const tv = document.createElement('td');
+      if (/^https:\/\//.test(r.link)) { const a = document.createElement('a'); a.href = r.link; a.textContent = `${r.video} @ ${r.start}`; tv.append(a); }
+      else tv.textContent = `${r.video} @ ${r.start}`;
+      tr.append(tv);
+      const ts = document.createElement('td'); const s = document.createElement('span');
+      s.className = 'tag ' + (r.status === 'strong' ? 'ok' : 'warn'); s.textContent = r.status === 'strong' ? 'strong' : 'check first';
+      ts.append(s); tr.append(ts);
+      return tr;
+    }));
+  });
+}
+</script>

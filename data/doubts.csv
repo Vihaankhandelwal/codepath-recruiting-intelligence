@@ -1,0 +1,9 @@
+id,doubt,evidence,answered_by
+time,Do I have time for this?,51% name time as their top barrier; 42% can give 5 hours a week or less,Email #2 course-fit table (weekly hours per course); course pages' answer block
+get_in,Will I get in?,32% weren't sure they would get in,New page: Can non-CS majors take CodePath courses?; Email #2
+free,Is it really free?,33% weren't sure CodePath is free; only 46% knew it is not a paid bootcamp,New page: Is CodePath legit?; course pages' answer block
+what,What is CodePath?,44% have no clear idea what CodePath is,Is CodePath legit? page; homepage answer block
+jobs,Will it help me get an internship or job?,70% rank landing an internship first or second,Skills Radar proof points on course pages; legit page outcome facts
+non_cs,Can non-CS majors take it?,Cyber page says 'no-cost to CS students' though CYB101 is open to all majors,New page: Can non-CS majors take CodePath courses?
+ai_course,Is there a free AI engineering course?,CodePath named on 0 of 5 AI platforms for this search,New page: free AI engineering course
+cyber_course,Is there a free cybersecurity course?,CodePath named on 0 of 5 AI platforms for this search,New page: free cybersecurity course

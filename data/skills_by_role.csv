@@ -1,0 +1,94 @@
+role,skills,share
+AI / ML / Data science,C++,0.40540540540540543
+AI / ML / Data science,Cloud (AWS/GCP/Azure),0.12162162162162163
+AI / ML / Data science,Communication & teamwork,0.9594594594594594
+AI / ML / Data science,Data analysis,0.5135135135135135
+AI / ML / Data science,Data structures & algorithms,0.28378378378378377
+AI / ML / Data science,Git,0.12162162162162163
+AI / ML / Data science,Go,0.02702702702702703
+AI / ML / Data science,Java,0.1891891891891892
+AI / ML / Data science,JavaScript,0.04054054054054054
+AI / ML / Data science,Kotlin,0.02702702702702703
+AI / ML / Data science,LLMs / generative AI,0.44594594594594594
+AI / ML / Data science,Linux,0.013513513513513514
+AI / ML / Data science,Machine learning,0.9324324324324325
+AI / ML / Data science,Networking,0.13513513513513514
+AI / ML / Data science,Node.js,0.04054054054054054
+AI / ML / Data science,Python,0.8783783783783784
+AI / ML / Data science,REST APIs,0.06756756756756757
+AI / ML / Data science,SQL,0.32432432432432434
+AI / ML / Data science,Security fundamentals,0.013513513513513514
+AI / ML / Data science,Testing,0.1891891891891892
+Data / Analytics,Communication & teamwork,1.0
+Data / Analytics,Data analysis,0.75
+Data / Analytics,Git,0.125
+Data / Analytics,LLMs / generative AI,0.125
+Data / Analytics,Machine learning,0.125
+Data / Analytics,Python,0.5
+Data / Analytics,REST APIs,0.5
+Data / Analytics,SQL,0.875
+Data / Analytics,Testing,0.5
+Mobile,Android,0.6666666666666666
+Mobile,Communication & teamwork,1.0
+Mobile,Data structures & algorithms,0.6666666666666666
+Mobile,Git,0.3333333333333333
+Mobile,Kotlin,0.6666666666666666
+Mobile,LLMs / generative AI,0.3333333333333333
+Mobile,Machine learning,0.6666666666666666
+Mobile,REST APIs,0.3333333333333333
+Mobile,Swift,0.6666666666666666
+Mobile,Testing,0.6666666666666666
+Mobile,iOS,0.6666666666666666
+Security,C++,0.2
+Security,Cloud (AWS/GCP/Azure),0.8
+Security,Communication & teamwork,1.0
+Security,Docker/Kubernetes,0.2
+Security,Git,0.4
+Security,Go,0.2
+Security,Java,0.4
+Security,JavaScript,0.4
+Security,LLMs / generative AI,0.4
+Security,Linux,0.4
+Security,Python,0.8
+Security,REST APIs,0.4
+Security,SQL,0.4
+Security,Security fundamentals,0.8
+Software engineering (general),Android,0.005988023952095809
+Software engineering (general),C++,0.5688622754491018
+Software engineering (general),Cloud (AWS/GCP/Azure),0.5329341317365269
+Software engineering (general),Communication & teamwork,0.9281437125748503
+Software engineering (general),Data analysis,0.19161676646706588
+Software engineering (general),Data structures & algorithms,0.5449101796407185
+Software engineering (general),Docker/Kubernetes,0.10179640718562874
+Software engineering (general),Git,0.2754491017964072
+Software engineering (general),Go,0.08383233532934131
+Software engineering (general),HTML/CSS,0.011976047904191617
+Software engineering (general),Java,0.6347305389221557
+Software engineering (general),JavaScript,0.5089820359281437
+Software engineering (general),Kotlin,0.03592814371257485
+Software engineering (general),LLMs / generative AI,0.30538922155688625
+Software engineering (general),Linux,0.041916167664670656
+Software engineering (general),Machine learning,0.18562874251497005
+Software engineering (general),Networking,0.10778443113772455
+Software engineering (general),Node.js,0.03592814371257485
+Software engineering (general),Python,0.7245508982035929
+Software engineering (general),REST APIs,0.2694610778443114
+Software engineering (general),React,0.23952095808383234
+Software engineering (general),SQL,0.10778443113772455
+Software engineering (general),Security fundamentals,0.023952095808383235
+Software engineering (general),Swift,0.017964071856287425
+Software engineering (general),Testing,0.23952095808383234
+Software engineering (general),TypeScript,0.40718562874251496
+Software engineering (general),iOS,0.005988023952095809
+Web / Full-stack,Communication & teamwork,1.0
+Web / Full-stack,Git,0.25
+Web / Full-stack,HTML/CSS,0.75
+Web / Full-stack,Java,0.25
+Web / Full-stack,JavaScript,1.0
+Web / Full-stack,LLMs / generative AI,0.25
+Web / Full-stack,Linux,0.25
+Web / Full-stack,Python,0.25
+Web / Full-stack,REST APIs,0.25
+Web / Full-stack,React,0.75
+Web / Full-stack,Testing,0.5
+Web / Full-stack,TypeScript,0.5

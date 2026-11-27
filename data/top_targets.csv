@@ -1,0 +1,101 @@
+unitid,name,city,state,lat,lon,cs_students,pell_share,msi,two_year,public,fit_score,opportunity,why
+232946,Northern Virginia Community College,Annandale,VA,38.833361,-77.236718,8857.0,0.2226,0,1,1,99.7,8830.429,"large enrollment, strong CS program share"
+163286,University of Maryland-College Park,College Park,MD,38.988178,-76.944721,7595.0,0.2191,0,0,1,99.3,7541.835,"large enrollment, strong CS program share"
+110635,University of California-Berkeley,Berkeley,CA,37.871918,-122.260463,6313.0,0.3195,0,0,1,98.7,6230.931,"large enrollment, strong CS program share"
+186380,Rutgers University-New Brunswick,New Brunswick,NJ,40.498769,-74.446251,6078.0,0.3116,0,0,1,99.2,6029.376,"large enrollment, strong CS program share"
+228787,The University of Texas at Dallas,Richardson,TX,32.984673,-96.749702,5812.0,0.3211,0,0,1,99.8,5800.376,"large enrollment, strong CS program share"
+247834,Collin County Community College District,McKinney,TX,33.16241,-96.63894,5962.0,0.1569,0,1,1,95.8,5711.596,"large enrollment, strong CS program share"
+139755,Georgia Institute of Technology-Main Campus,Atlanta,GA,33.77242,-84.394832,5714.0,0.168,0,0,1,98.1,5605.434,"strong CS program share, large enrollment"
+243780,Purdue University-Main Campus,West Lafayette,IN,40.428206,-86.914435,5550.0,0.1574,0,0,1,96.0,5328.0,"large enrollment, strong CS program share"
+170976,University of Michigan-Ann Arbor,Ann Arbor,MI,42.278374,-83.73481,5465.0,0.2167,0,0,1,96.8,5290.12,"large enrollment, strong CS program share"
+209542,Oregon State University,Corvallis,OR,44.56395,-123.274723,5149.0,0.2722,0,0,1,98.8,5087.2119999999995,"large enrollment, strong CS program share"
+142522,Brigham Young University-Idaho,Rexburg,ID,43.818408,-111.782431,5754.0,0.2358,0,1,0,87.7,5046.258,"large enrollment, strong CS program share"
+222992,Austin Community College District,Austin,TX,30.326304,-97.713778,5057.0,0.2867,0,1,1,97.1,4910.347,"large enrollment, strong CS program share"
+214777,Pennsylvania State University-Main Campus,University Park,PA,40.7965,-77.862848,4791.0,0.1633,0,0,1,96.7,4632.897000000001,"large enrollment, strong CS program share"
+104151,Arizona State University Campus Immersion,Tempe,AZ,33.417721,-111.934383,4644.0,0.3331,0,0,1,99.4,4616.136,large enrollment
+486840,Kennesaw State University,Kennesaw,GA,34.038807,-84.583052,4571.0,0.4088,0,0,1,97.7,4465.867,"large enrollment, strong CS program share"
+182005,College of Southern Nevada,Las Vegas,NV,36.158114,-115.233099,4317.0,0.3335,0,1,1,98.9,4269.513000000001,"large enrollment, strong CS program share"
+229027,The University of Texas at San Antonio,San Antonio,TX,29.583709,-98.620657,4177.0,0.4942,0,0,1,98.4,4110.168000000001,"large enrollment, strong CS program share"
+236948,University of Washington-Seattle Campus,Seattle,WA,47.65538,-122.30514,4162.0,0.1872,0,0,1,96.4,4012.168,"large enrollment, strong CS program share"
+232186,George Mason University,Fairfax,VA,38.83195,-77.307063,4077.0,0.3446,0,0,1,97.0,3954.69,"large enrollment, strong CS program share"
+138187,Valencia College,Orlando,FL,28.520783,-81.464275,4043.0,0.417,0,1,1,97.3,3933.839,"large enrollment, strong CS program share"
+228547,Tarrant County College District,Fort Worth,TX,32.757362,-97.337149,3883.0,0.297,0,1,1,97.3,3778.159,"large enrollment, many first-gen students"
+225511,University of Houston,Houston,TX,29.720393,-95.343537,3800.0,0.4666,0,0,1,99.0,3762.0,"large enrollment, strong CS program share"
+132903,University of Central Florida,Orlando,FL,28.602159,-81.200889,3703.0,0.3682,0,0,1,98.4,3643.7520000000004,large enrollment
+145637,University of Illinois Urbana-Champaign,Champaign,IL,40.104718,-88.229114,3524.0,0.259,0,0,1,93.9,3309.036,"large enrollment, strong CS program share"
+110653,University of California-Irvine,Irvine,CA,33.648434,-117.841248,3310.0,0.3703,0,0,1,98.6,3263.66,"large enrollment, strong CS program share"
+195003,Rochester Institute of Technology,Rochester,NY,43.084188,-77.67386,3329.0,0.3125,0,0,0,97.2,3235.788,"strong CS program share, large enrollment"
+228778,The University of Texas at Austin,Austin,TX,30.282825,-97.738273,3351.0,0.2864,0,0,1,94.4,3163.344,large enrollment
+224615,Dallas College,Dallas,TX,32.766319,-96.794036,3255.0,0.2517,0,1,1,96.1,3128.055,"large enrollment, many first-gen students"
+150987,Ivy Tech Community College,Indianapolis,IN,39.803753,-86.158213,3199.0,0.2328,0,1,1,97.5,3119.025,"large enrollment, many first-gen students"
+174066,University of Minnesota-Twin Cities,Minneapolis,MN,44.972851,-93.235464,3319.0,0.2214,0,0,1,93.6,3106.584,"large enrollment, strong CS program share"
+110714,University of California-Santa Cruz,Santa Cruz,CA,36.995584,-122.058801,3091.0,0.3431,0,0,1,98.7,3050.817,"large enrollment, strong CS program share"
+132709,Broward College,Fort Lauderdale,FL,26.119422,-80.14183,3113.0,0.4115,0,1,1,95.9,2985.367,"large enrollment, strong CS program share"
+199856,Wake Technical Community College,Raleigh,NC,35.650151,-78.706126,3187.0,0.3065,0,1,1,93.0,2963.9100000000003,"large enrollment, strong CS program share"
+190415,Cornell University,Ithaca,NY,42.4472,-76.483084,3013.0,0.2197,0,0,0,94.3,2841.259,"large enrollment, strong CS program share"
+163268,University of Maryland-Baltimore County,Baltimore,MD,39.256686,-76.711607,2864.0,0.3344,0,0,1,96.7,2769.4880000000003,"strong CS program share, large enrollment"
+230764,University of Utah,Salt Lake City,UT,40.762484,-111.846044,2773.0,0.2126,0,0,1,94.2,2612.166,"large enrollment, strong CS program share"
+145600,University of Illinois Chicago,Chicago,IL,41.871837,-87.650503,2645.0,0.5314,0,0,1,97.1,2568.295,"large enrollment, strong CS program share"
+225423,Houston City College,Houston,TX,29.742114,-95.377319,2714.0,0.3926,0,1,1,93.6,2540.3039999999996,"large enrollment, many first-gen students"
+167358,Northeastern University,Boston,MA,42.339992,-71.088782,2770.0,0.1599,0,0,0,91.6,2537.3199999999997,"large enrollment, strong CS program share"
+193900,New York University,New York,NY,40.729452,-73.997264,2892.0,0.201,0,0,0,83.8,2423.496,"large enrollment, strong CS program share"
+228723,Texas A&M University-College Station,College Station,TX,30.618726,-96.336475,2498.0,0.2259,0,0,1,96.5,2410.5699999999997,large enrollment
+137351,University of South Florida,Tampa,FL,28.061458,-82.413232,2493.0,0.3321,0,0,1,96.2,2398.266,large enrollment
+227216,University of North Texas,Denton,TX,33.211178,-97.148422,2469.0,0.4433,0,0,1,96.2,2375.1780000000003,large enrollment
+110680,University of California-San Diego,La Jolla,CA,32.877749,-117.235866,2443.0,0.381,0,0,1,96.6,2359.938,large enrollment
+240444,University of Wisconsin-Madison,Madison,WI,43.075409,-89.404098,2675.0,0.1876,0,0,1,85.7,2292.475,large enrollment
+104717,Grand Canyon University,Phoenix,AZ,33.513231,-112.129929,2289.0,0.5168,0,0,0,97.7,2236.353,large enrollment
+190655,CUNY New York City College of Technology,Brooklyn,NY,40.695483,-73.987856,2223.0,0.5802,0,0,1,98.3,2185.209,"large enrollment, strong CS program share"
+230038,Brigham Young University,Provo,UT,40.250851,-111.649281,2630.0,0.3502,0,0,0,82.6,2172.38,large enrollment
+110565,California State University-Fullerton,Fullerton,CA,33.881506,-117.885446,2205.0,0.5343,0,0,1,98.0,2160.9,"large enrollment, many first-gen students"
+227182,Lone Star College System,The Woodlands,TX,30.18737,-95.488103,2309.0,0.2555,0,1,1,93.3,2154.297,"large enrollment, many first-gen students"
+171100,Michigan State University,East Lansing,MI,42.73212,-84.476111,2255.0,0.2368,0,0,1,93.7,2112.935,large enrollment
+137078,St Petersburg College,St. Petersburg,FL,27.773264,-82.636587,2337.0,0.3697,0,1,1,88.8,2075.256,"large enrollment, strong CS program share"
+201885,University of Cincinnati-Main Campus,Cincinnati,OH,39.131159,-84.51428,2172.0,0.2218,0,0,1,94.9,2061.228,large enrollment
+230746,Salt Lake Community College,Salt Lake City,UT,40.671575,-111.942809,2249.0,0.1923,0,1,1,90.5,2035.345,"large enrollment, strong CS program share"
+104179,University of Arizona,Tucson,AZ,32.232672,-110.950815,2106.0,0.2768,0,0,1,95.8,2017.548,large enrollment
+126614,University of Colorado Boulder,Boulder,CO,40.008781,-105.270823,2322.0,0.1705,0,0,1,85.2,1978.344,large enrollment
+232982,Old Dominion University,Norfolk,VA,36.886418,-76.30666,2058.0,0.4058,0,0,1,94.5,1944.81,"large enrollment, strong CS program share"
+134130,University of Florida,Gainesville,FL,29.64629,-82.347911,2038.0,0.2395,0,0,1,95.2,1940.1760000000002,large enrollment
+234076,University of Virginia-Main Campus,Charlottesville,VA,38.035665,-78.503428,2182.0,0.1925,0,0,1,87.8,1915.796,"large enrollment, strong CS program share"
+228769,The University of Texas at Arlington,Arlington,TX,32.729718,-97.11296,1928.0,0.4843,0,0,1,98.5,1899.08,large enrollment
+164076,Towson University,Towson,MD,39.393622,-76.611164,2025.0,0.3939,0,0,1,92.8,1879.1999999999998,"large enrollment, strong CS program share"
+163426,Montgomery College,Rockville,MD,39.098656,-77.15929,2099.0,0.2898,0,1,1,87.3,1832.427,"large enrollment, strong CS program share"
+190521,CUNY Borough of Manhattan Community College,New York,NY,40.71879,-74.011826,1857.0,0.5846,0,1,1,97.6,1812.432,"large enrollment, many first-gen students"
+230737,Utah Valley University,Orem,UT,40.281078,-111.716456,2057.0,0.2442,0,1,1,86.7,1783.419,"large enrollment, strong CS program share"
+140012,Gwinnett Technical College,Lawrenceville,GA,33.962763,-84.066224,1925.0,0.452,0,1,1,92.0,1771.0,"strong CS program share, large enrollment"
+233921,Virginia Polytechnic Institute and State University,Blacksburg,VA,37.229012,-80.423675,2109.0,0.1743,0,0,1,82.4,1737.816,large enrollment
+110608,California State University-Northridge,Northridge,CA,34.240126,-118.529319,1759.0,0.611,0,0,1,98.5,1732.615,"large enrollment, many first-gen students"
+164748,Berklee College of Music,Boston,MA,42.346646,-71.089405,1851.0,0.1828,0,0,0,90.7,1678.857,"strong CS program share, large enrollment"
+199120,University of North Carolina at Chapel Hill,Chapel Hill,NC,35.911769,-79.050969,1880.0,0.2131,0,0,1,89.2,1676.96,"large enrollment, strong CS program share"
+166629,University of Massachusetts-Amherst,Amherst,MA,42.385999,-72.526728,1818.0,0.2316,0,0,1,91.0,1654.38,large enrollment
+164988,Boston University,Boston,MA,42.351118,-71.107942,1819.0,0.2144,0,0,0,90.9,1653.471,"large enrollment, strong CS program share"
+216339,Temple University,Philadelphia,PA,39.980546,-75.156859,1785.0,0.3864,0,0,1,92.6,1652.9099999999999,large enrollment
+110644,University of California-Davis,Davis,CA,38.539667,-121.749567,1703.0,0.3566,0,0,1,95.7,1629.7710000000002,large enrollment
+113634,Diablo Valley College,Pleasant Hill,CA,37.968516,-122.073142,1769.0,0.2141,0,1,1,89.6,1585.024,"large enrollment, strong CS program share"
+234030,Virginia Commonwealth University,Richmond,VA,37.54962,-77.452697,1696.0,0.3579,0,0,1,91.9,1558.624,large enrollment
+110529,California State Polytechnic University-Pomona,Pomona,CA,34.057912,-117.821476,1615.0,0.5125,0,0,1,96.1,1552.0149999999999,"large enrollment, many first-gen students"
+144865,College of DuPage,Glen Ellyn,IL,41.841577,-88.071635,1726.0,0.2167,0,1,1,89.8,1549.948,"large enrollment, strong CS program share"
+196097,Stony Brook University,Stony Brook,NY,40.91476,-73.12046,1633.0,0.4265,0,0,1,94.8,1548.0839999999998,"large enrollment, strong CS program share"
+178396,University of Missouri-Columbia,Columbia,MO,38.94531,-92.328843,1706.0,0.2275,0,0,1,90.5,1543.93,large enrollment
+190594,CUNY Hunter College,New York,NY,40.768669,-73.964795,1616.0,0.5946,0,0,1,94.7,1530.352,"large enrollment, strong CS program share"
+190512,CUNY Bernard M Baruch College,New York,NY,40.740238,-73.983417,1548.0,0.6086,0,0,1,98.8,1529.424,"large enrollment, many first-gen students"
+209746,Portland Community College,Portland,OR,45.438154,-122.730876,1664.0,0.3471,0,1,1,91.5,1522.56,"large enrollment, strong CS program share"
+218663,University of South Carolina-Columbia,Columbia,SC,33.996788,-81.026935,1670.0,0.2288,0,0,1,90.6,1513.0199999999998,large enrollment
+166683,Massachusetts Institute of Technology,Cambridge,MA,42.359243,-71.093226,1598.0,0.2379,0,0,0,94.6,1511.7079999999999,"strong CS program share, large enrollment"
+243744,Stanford University,Stanford,CA,37.429434,-122.167359,1592.0,0.2189,0,0,0,93.5,1488.52,"strong CS program share, large enrollment"
+110671,University of California-Riverside,Riverside,CA,33.97246,-117.32741,1525.0,0.4887,0,0,1,97.0,1479.25,"large enrollment, many first-gen students"
+196088,University at Buffalo,Buffalo,NY,43.000942,-78.789458,1583.0,0.3666,0,0,1,91.7,1451.611,large enrollment
+110583,California State University-Long Beach,Long Beach,CA,33.782818,-118.11204,1476.0,0.5394,0,0,1,97.6,1440.576,"large enrollment, many first-gen students"
+196060,University at Albany,Albany,NY,42.685489,-73.824662,1576.0,0.4693,0,0,1,91.4,1440.464,"large enrollment, strong CS program share"
+230782,Weber State University,Ogden,UT,41.192591,-111.944845,1667.0,0.1736,0,1,1,86.4,1440.2880000000002,"large enrollment, strong CS program share"
+163657,Prince George's Community College,Largo,MD,38.888689,-76.824623,1551.0,0.3535,0,1,1,89.5,1388.145,"large enrollment, strong CS program share"
+199193,North Carolina State University at Raleigh,Raleigh,NC,35.785111,-78.674517,1522.0,0.2326,0,0,1,90.8,1381.9759999999999,large enrollment
+134097,Florida State University,Tallahassee,FL,30.443147,-84.295064,1472.0,0.2541,0,0,1,93.2,1371.904,large enrollment
+182281,University of Nevada-Las Vegas,Las Vegas,NV,36.106047,-115.138462,1448.0,0.4469,0,0,1,94.6,1369.808,large enrollment
+110617,California State University-Sacramento,Sacramento,CA,38.559415,-121.423549,1389.0,0.5308,0,0,1,98.2,1363.998,"large enrollment, many first-gen students"
+482680,University of North Georgia,Dahlonega,GA,34.530219,-83.985694,1482.0,0.3251,0,0,1,91.6,1357.512,"large enrollment, strong CS program share"
+144740,DePaul University,Chicago,IL,41.877618,-87.62724,1506.0,0.3829,0,0,0,88.5,1332.81,"large enrollment, strong CS program share"
+227368,The University of Texas Rio Grande Valley,Edinburg,TX,26.306759,-98.173567,1356.0,0.6806,0,0,1,97.8,1326.168,"large enrollment, many first-gen students"
+447689,Georgia Gwinnett College,Lawrenceville,GA,33.979409,-84.00459,1432.0,0.559,0,0,1,92.2,1320.304,"large enrollment, strong CS program share"
+190150,Columbia University in the City of New York,New York,NY,40.808286,-73.961885,1438.0,0.2543,0,0,0,91.2,1311.4560000000001,"large enrollment, strong CS program share"
