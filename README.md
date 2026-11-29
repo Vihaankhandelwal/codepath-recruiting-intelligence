@@ -16,6 +16,8 @@ A student consulting project for CodePath (SJSU, Fall 2026). It builds every dat
 | Prove | What does CodePath itself add to internships and pay? | `impact_eval.py` | Anonymized outcomes + waitlist (simulated until shared) |
 | Plan | How many applications, sections and TAs next term? | `demand_forecast.py` | Application counts by term (simulated until shared) |
 
+**See the results:** `web/` is a standalone website of every result (no login, no Claude account). `cd web && npm install && npm run dev` runs it locally; `npm run build:single` makes one HTML file anyone can open; `.github/workflows/pages.yml` publishes it with GitHub Pages. See `web/README.md`.
+
 `validate.py` checks every CodePath file before any tool touches it. `tests/` holds 103 automated tests. `run_all.sh` rebuilds every output and runs them. `export_dashboard.py` feeds the live dashboard.
 
 Every tool that needs CodePath's data runs today on **simulated data where the right answer is known**, and the tests check that it finds that answer. That is the honest way to show a tool works before the real data exists; none of those numbers describe CodePath.
