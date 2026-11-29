@@ -180,6 +180,9 @@ if (D / "all_scored.csv").exists():
         m["tj"] = [int(j.tech_jobs.get(u)) if pd.notna(j.tech_jobs.get(u)) else 0 for u in a.unitid]
         m["ji"] = [float(j.job_index.get(u, 0)) for u in a.unitid]
         m["jw"] = [int(j.sw_dev_median_wage.get(u)) if pd.notna(j.sw_dev_median_wage.get(u)) else 0 for u in a.unitid]
+        occ = int(j["occupations"].max()) if "occupations" in j and j["occupations"].notna().any() else 1
+        dump("job_meta", pd.DataFrame([{"label": "software developer jobs" if occ <= 1 else "tech jobs",
+                                        "occupations": occ, "metros": int(j.cbsa.nunique()), "matched": int(j.tech_jobs.notna().sum())}]))
     dump("map", m)
 
 # ---------------------------------------------------------------- portfolio optimizer

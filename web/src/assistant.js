@@ -100,7 +100,7 @@ function schoolAnswer(s) {
       `Fit score **${s.f}** of 100 (range ${s.fl}–${s.fh} over 40 refits${s.st ? ', stable' : ''}): how closely it resembles CodePath's current partners. About ${n0(s.cs)} CS students; ${Math.round(+s.pe * 100)}% of its students get Pell grants${s.m ? '; minority-serving' : ''}.`,
       `Why: ${s.w}.`,
       topDrivers(s) ? `In the model, its score is ${topDrivers(s)}.` : '',
-      s.tj ? `Local hiring: the ${s.jm} metro has about ${n0(s.tj)} tech jobs (BLS OEWS).` : '',
+      s.tj ? `Local hiring: the ${s.jm} metro has about ${n0(s.tj)} ${(D.job_meta || [{}])[0].label || 'software developer jobs'} (BLS OEWS).` : '',
       cl ? `It's part of the **${cl.cluster}** cluster (${cl.schools} target schools close together), a good fit for a regional deal.` : ''].filter(Boolean),
     sources: ['College Scorecard (Nov 2026)', 'Campus engine scores'],
     followups: [`Best schools in ${ABBR[s.s] || s.s}?`, 'How does the fit score work?'],

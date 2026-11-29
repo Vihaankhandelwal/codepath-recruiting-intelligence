@@ -111,7 +111,8 @@ def mismatches(claims_by_page: dict) -> list:
         vals = {p: c[claim] for p, c in claims_by_page.items() if claim in c}
         distinct = sorted({v for vs in vals.values() for v in vs})
         if len(distinct) > 1:
-            where = "; ".join(f"{p}: {', '.join(v)}" for p, v in vals.items())
+            show = (lambda x: f"${x}K") if claim.startswith("salary") else (lambda x: x)
+            where = "; ".join(f"{p}: {', '.join(map(show, v))}" for p, v in vals.items())
             out.append({"severity": "medium", "check": "number_mismatch", "page": "several", "url": "",
                         "detail": f"{claim} differs across pages ({where})"})
     return out

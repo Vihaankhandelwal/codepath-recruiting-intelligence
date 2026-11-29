@@ -25,6 +25,7 @@ const HS = parseCsv(hubspotCsv)
 const DOMAIN = Object.fromEntries(HS.slice(1).map((r) => [r[0], r[1]]))
 
 const ALL = D.map || []
+const JOBS = (D.job_meta || [{}])[0].label || 'software developer jobs'
 const PARTNERS = ALL.filter((s) => s.p)
 export const TARGETS = ALL.filter((s) => !s.p && s.r > 0).sort((a, b) => a.r - b.r)
 const NONPARTNERS = TARGETS.length
@@ -63,7 +64,7 @@ export function kitFor(s) {
     `**Fit score ${Math.round(s.f)} of 100** (range ${Math.round(s.fl)}–${Math.round(s.fh)} over 40 refits): ${name} looks like CodePath's current partners on size, Pell share, first-generation share, CS share, and type.`,
     mission(s) ? `**Mission match.** ${s.m ? 'Minority-serving' : 'Broad-access'}, with ${pct(s.pe)} of students on Pell grants. 74% of CodePath students are low-income, first-generation or from underrepresented groups.` : `**Pell share ${pct(s.pe)}.** Lead with career outcomes and the AI curriculum rather than the access mission.`,
     near ? `**Nearest partner: ${near}.** A peer reference ${np.d < 60 ? 'close enough for a joint info session or shared Tech Fellow' : 'in the same network to cite in the pitch'}.` : '',
-    s.tj ? `**Local hiring:** the ${s.jm} metro has about ${n0(s.tj)} tech jobs${s.jw ? `, with a software developer median wage of $${n0(s.jw)}` : ''} (BLS OEWS), so graduates can get hired nearby.` : '',
+    s.tj ? `**Local hiring:** the ${s.jm} metro has about ${n0(s.tj)} ${JOBS}${s.jw ? `, with a software developer median wage of $${n0(s.jw)}` : ''} (BLS OEWS), so graduates can get hired nearby.` : '',
     cl ? `**Part of the ${cl.cluster} cluster** (${cl.schools} target colleges within 35 km). Pitch it alongside its neighbors as a regional cohort.` : '',
   ].filter(Boolean)
 

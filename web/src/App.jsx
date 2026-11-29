@@ -113,22 +113,23 @@ function Context() {
 }
 
 const HAS_JOBS = (D.map || []).some((s) => s.tj > 0)
+const JOBS = (D.job_meta || [{}])[0].label || 'software developer jobs'
 function Where() {
   const [list, setList] = useState('mission')
   const [by, setBy] = useState('opp')
   const jobRows = (D.map || []).filter((s) => !s.p && s.o > 0 && (list === 'all' || s.m || +s.pe >= 0.4))
     .map((s) => ({ name: s.n, state: s.s, opportunity: Math.round(s.o * (0.75 + 0.5 * (s.ji || 0))), fit_score: s.f, fit_low: s.fl, fit_high: s.fh, stable: s.st,
-      why: s.jm ? `${s.jm}: ${fmt.n(s.tj)} tech jobs${s.jw ? `, software developer median ${fmt.usd(s.jw)}` : ''}` : 'no metro tech job data nearby' }))
+      why: s.jm ? `${s.jm}: ${fmt.n(s.tj)} ${JOBS}${s.jw ? `, software developer median ${fmt.usd(s.jw)}` : ''}` : 'no metro tech job data nearby' }))
     .sort((a, b) => b.opportunity - a.opportunity).slice(0, 12)
   const rows = by === 'jobs' && HAS_JOBS ? jobRows : (D.targets || []).filter((r) => r.list === list).sort((a, b) => b.opportunity - a.opportunity).slice(0, 12)
   return (
     <Stage id="where" stage="Where to recruit" question="Which colleges should CodePath partner with next?"
-      lede={`Each college gets a fit score (how closely it resembles CodePath's current partners) and an opportunity score (fit × estimated CS students). The range is the fit score's spread over 40 refits; stable schools stay in the top 100 in at least 80% of them. The mission list keeps minority-serving colleges and colleges where 40%+ of students get Pell grants.${HAS_JOBS ? ' "+ local tech jobs" re-weights each college by the tech employment in its metro area (BLS OEWS), up to 25% either way, so colleges whose graduates can get hired nearby rise.' : ''}`}>
+      lede={`Each college gets a fit score (how closely it resembles CodePath's current partners) and an opportunity score (fit × estimated CS students). The range is the fit score's spread over 40 refits; stable schools stay in the top 100 in at least 80% of them. The mission list keeps minority-serving colleges and colleges where 40%+ of students get Pell grants.${HAS_JOBS ? ` "+ local jobs" re-weights each college by the ${JOBS.replace(' jobs', '')} employment in its metro area (BLS OEWS), up to 25% either way, so colleges whose graduates can get hired nearby rise.` : ''}`}>
       <div className="grid two">
         <Panel title="Top 12 by opportunity">
           <div className="tab-row">
             <Tabs label="Which list" value={list} onChange={setList} options={[{ v: 'mission', label: 'Mission list' }, { v: 'all', label: 'All colleges' }]} />
-            {HAS_JOBS && <Tabs label="Rank by" value={by} onChange={setBy} options={[{ v: 'opp', label: 'Opportunity' }, { v: 'jobs', label: '+ local tech jobs' }]} />}
+            {HAS_JOBS && <Tabs label="Rank by" value={by} onChange={setBy} options={[{ v: 'opp', label: 'Opportunity' }, { v: 'jobs', label: '+ local jobs' }]} />}
           </div>
           <Bars rows={rows} label={(r) => `${r.name}, ${r.state}`} value={(r) => r.opportunity} text={(r) => fmt.n(r.opportunity)}
             note={(r) => `Fit ${Math.round(r.fit_score)} (range ${Math.round(r.fit_low)}–${Math.round(r.fit_high)}), ${+r.stable ? 'stable' : 'less stable'}. ${r.why}.`} />

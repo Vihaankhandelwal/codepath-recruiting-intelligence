@@ -52,7 +52,8 @@ def tech_by_metro(oews: pd.DataFrame) -> pd.DataFrame:
     o = o[o["OCC_CODE"].isin(TECH)].copy()
     o["AREA"] = o["AREA"].astype(str).str.zfill(5)
     o["TOT_EMP"], o["JOBS_1000"], o["A_MEDIAN"] = num(o["TOT_EMP"]).values, num(o["JOBS_1000"]).values, num(o["A_MEDIAN"]).values
-    g = o.groupby(["AREA", "AREA_TITLE"], as_index=False).agg(tech_jobs=("TOT_EMP", "sum"), tech_jobs_per_1000=("JOBS_1000", "sum"))
+    g = o.groupby(["AREA", "AREA_TITLE"], as_index=False).agg(tech_jobs=("TOT_EMP", "sum"), tech_jobs_per_1000=("JOBS_1000", "sum"),
+                                                              occupations=("TOT_EMP", lambda x: int(x.notna().sum())))
     sw = o[o["OCC_CODE"] == "15-1252"][["AREA", "A_MEDIAN"]].rename(columns={"A_MEDIAN": "sw_dev_median_wage"})
     return g.merge(sw, on="AREA", how="left").rename(columns={"AREA": "cbsa", "AREA_TITLE": "metro"})
 
