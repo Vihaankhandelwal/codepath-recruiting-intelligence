@@ -69,7 +69,7 @@ def test_hubspot_domains_are_clean():
 
 def test_real_all_known_partners_found(real_campus):
     campus, _ = real_campus
-    assert campus.partner.sum() == 11      # 12 seeds, Perimeter College is merged into Georgia State
+    assert campus.partner.sum() == 14      # 15 current seeds; Perimeter College is merged into Georgia State
 
 
 def test_real_enrollment_based_msi_fixes_blank_flags(real_campus):
@@ -102,3 +102,15 @@ def test_real_output_files_are_consistent(root):
     dom = hs["Company Domain Name"].dropna()
     assert dom.str.fullmatch(r"[a-z0-9.-]+\.[a-z]{2,}").all()
     assert (hs["Why this school"].str.len() > 20).all()
+
+
+def test_real_blind_test_on_later_found_partners(root):
+    import blind_test
+    raw = pd.read_csv(root / "raw/Most-Recent-Cohorts-Institution.csv", low_memory=False,
+                      na_values=["NULL", "PrivacySuppressed"]) if (root / "raw/Most-Recent-Cohorts-Institution.csv").exists() else None
+    if raw is None:
+        import pytest; pytest.skip("Scorecard file not available")
+    res = blind_test.run(raw, pd.read_csv(root / "data/partners_seed.csv"), boot=3)
+    assert len(res) == 3
+    assert (res.fit_score > 80).all()          # model trained without them still rates them as strong fits
+    assert res.fit_minus_size.mean() > 10      # and better than size alone would

@@ -288,6 +288,8 @@ def main():
     ap.add_argument("--partners", default="data/partners_seed.csv")
     ap.add_argument("--out", default="data/")
     ap.add_argument("--demo", action="store_true")
+    ap.add_argument("--include-old-partners", action="store_true",
+                    help="also train on partners only reported in older sources (confidence 'low')")
     a = ap.parse_args()
 
     if a.demo:
@@ -295,6 +297,8 @@ def main():
     else:
         raw = pd.read_csv(a.scorecard, low_memory=False, na_values=["NULL", "PrivacySuppressed"])
         partners = pd.read_csv(a.partners)
+        if "confidence" in partners and not a.include_old_partners:
+            partners = partners[~partners["confidence"].astype(str).str.startswith("low")]
 
     campus = mark_partners(build_campus_table(raw), partners)
     print(f"Campus table: {len(campus):,} schools with CS programs; {campus.partner.sum()} known partners matched; "

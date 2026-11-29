@@ -1,33 +1,51 @@
 [
 {
 "partner": "Merritt College",
-"fit_percentile_when_hidden": 55.8,
+"fit_percentile_when_hidden": 48.0,
 "cs_size_percentile": 44.4,
-"fit_minus_size": 11.4
+"fit_minus_size": 3.6
+},
+{
+"partner": "Florida Memorial University",
+"fit_percentile_when_hidden": 83.7,
+"cs_size_percentile": 51.3,
+"fit_minus_size": 32.4
 },
 {
 "partner": "Johnson C Smith University",
-"fit_percentile_when_hidden": 75.4,
+"fit_percentile_when_hidden": 88.6,
 "cs_size_percentile": 51.5,
-"fit_minus_size": 23.9
+"fit_minus_size": 37.1
+},
+{
+"partner": "Delaware State University",
+"fit_percentile_when_hidden": 91.3,
+"cs_size_percentile": 56.4,
+"fit_minus_size": 34.9
 },
 {
 "partner": "Howard University",
-"fit_percentile_when_hidden": 89.6,
+"fit_percentile_when_hidden": 93.0,
 "cs_size_percentile": 78.5,
-"fit_minus_size": 11.1
+"fit_minus_size": 14.5
 },
 {
 "partner": "Bowie State University",
-"fit_percentile_when_hidden": 95.5,
+"fit_percentile_when_hidden": 96.2,
 "cs_size_percentile": 85.4,
-"fit_minus_size": 10.1
+"fit_minus_size": 10.8
 },
 {
 "partner": "California State University-Monterey Bay",
-"fit_percentile_when_hidden": 93.2,
+"fit_percentile_when_hidden": 95.4,
 "cs_size_percentile": 89.5,
-"fit_minus_size": 3.7
+"fit_minus_size": 5.9
+},
+{
+"partner": "Florida Atlantic University",
+"fit_percentile_when_hidden": 97.6,
+"cs_size_percentile": 92.2,
+"fit_minus_size": 5.4
 },
 {
 "partner": "Texas State University",
@@ -43,26 +61,26 @@
 },
 {
 "partner": "Miami Dade College",
-"fit_percentile_when_hidden": 95.2,
+"fit_percentile_when_hidden": 91.5,
 "cs_size_percentile": 98.2,
-"fit_minus_size": -3.0
+"fit_minus_size": -6.7
 },
 {
 "partner": "Florida International University",
-"fit_percentile_when_hidden": 99.5,
+"fit_percentile_when_hidden": 99.6,
 "cs_size_percentile": 98.8,
-"fit_minus_size": 0.7
+"fit_minus_size": 0.8
 },
 {
 "partner": "University of North Carolina at Charlotte",
-"fit_percentile_when_hidden": 87.6,
+"fit_percentile_when_hidden": 84.1,
 "cs_size_percentile": 98.9,
-"fit_minus_size": -11.3
+"fit_minus_size": -14.8
 },
 {
 "partner": "Georgia State University",
-"fit_percentile_when_hidden": 99.9,
+"fit_percentile_when_hidden": 99.8,
 "cs_size_percentile": 99.3,
-"fit_minus_size": 0.6
+"fit_minus_size": 0.5
 }
 ]

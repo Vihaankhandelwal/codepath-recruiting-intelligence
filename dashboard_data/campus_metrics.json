@@ -5,7 +5,7 @@
 },
 {
 "metric": "partners_matched",
-"value": 11.0
+"value": 14.0
 },
 {
 "metric": "msi_schools",
@@ -13,35 +13,35 @@
 },
 {
 "metric": "pu_c",
-"value": 0.04
+"value": 0.059
 },
 {
 "metric": "recovery_median_v2",
-"value": 0.943
+"value": 0.953
 },
 {
 "metric": "recovery_p10_v2",
-"value": 0.888
+"value": 0.912
 },
 {
 "metric": "recovery_p90_v2",
-"value": 0.989
+"value": 0.979
 },
 {
 "metric": "recovery_median_fit_x_size",
-"value": 0.978
+"value": 0.946
 },
 {
 "metric": "recovery_median_raw_cs_share",
-"value": 0.943
+"value": 0.953
 },
 {
 "metric": "recovery_median_baseline_cs_size",
-"value": 0.975
+"value": 0.935
 },
 {
 "metric": "loo_small_partners_fit_minus_size_pts",
-"value": 12.0
+"value": 19.9
 },
 {
 "metric": "stable_in_top100",

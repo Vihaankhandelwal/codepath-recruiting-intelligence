@@ -63,6 +63,9 @@ TITLES = {
     "0NE11sxYUTU": "CodePath Student Stories", "o9ElAXXyLtQ": "FIU x CodePath",
 }
 
+# Videos about other programs: they can mention "apply" or "free" without being about CodePath courses.
+EXCLUDE = {"v5rVW3VnVEM": "Claude Corps fellowship info session, not about CodePath courses"}
+
 # Anchor phrases: a window must say at least one of these to count as answering the doubt.
 ANCHORS = {
     "time": [r"hours? (a|per) week", r"time commitment", r"\bpart[- ]time\b", r"how much time"],
@@ -160,6 +163,9 @@ def main():
     rows = []
     for f in sorted(Path(a.vtt).glob("*.en.vtt")):
         vid = f.name.split(".")[0]
+        if vid in EXCLUDE:
+            print(f"  skipping {vid}: {EXCLUDE[vid]}")
+            continue
         for s, e, txt in windows(parse_vtt(f)):
             rows.append({"video": vid, "start": s, "end": e, "text": txt})
     win = pd.DataFrame(rows, columns=["video", "start", "end", "text"])

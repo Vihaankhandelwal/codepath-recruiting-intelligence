@@ -1,0 +1,101 @@
+unitid,name,state,cs_students_eb,msi,size_band,stratum,arm
+232946,Northern Virginia Community College,VA,8852.0,1,large,large/msi,treat
+163286,University of Maryland-College Park,MD,7592.0,0,large,large/non-msi,treat
+110635,University of California-Berkeley,CA,6311.0,0,large,large/non-msi,holdout
+228787,The University of Texas at Dallas,TX,5809.0,0,large,large/non-msi,holdout
+186380,Rutgers University-New Brunswick,NJ,6076.0,0,large,large/non-msi,treat
+139755,Georgia Institute of Technology-Main Campus,GA,5710.0,0,large,large/non-msi,treat
+170976,University of Michigan-Ann Arbor,MI,5461.0,0,large,large/non-msi,holdout
+222992,Austin Community College District,TX,5055.0,1,large,large/msi,treat
+243780,Purdue University-Main Campus,IN,5548.0,0,large,large/non-msi,holdout
+209542,Oregon State University,OR,5146.0,0,large,large/non-msi,holdout
+104151,Arizona State University Campus Immersion,AZ,4643.0,1,large,large/msi,holdout
+142522,Brigham Young University-Idaho,ID,5751.0,0,large,large/non-msi,treat
+182005,College of Southern Nevada,NV,4315.0,1,large,large/msi,treat
+229027,The University of Texas at San Antonio,TX,4176.0,1,large,large/msi,holdout
+486840,Kennesaw State University,GA,4570.0,0,large,large/non-msi,holdout
+214777,Pennsylvania State University-Main Campus,PA,4790.0,0,large,large/non-msi,holdout
+247834,Collin County Community College District,TX,5960.0,0,large,large/non-msi,treat
+138187,Valencia College,FL,4042.0,1,large,large/msi,holdout
+225511,University of Houston,TX,3799.0,1,large,large/msi,treat
+132903,University of Central Florida,FL,3703.0,1,large,large/msi,holdout
+228547,Tarrant County College District,TX,3882.0,1,large,large/msi,treat
+232186,George Mason University,VA,4075.0,0,large,large/non-msi,holdout
+236948,University of Washington-Seattle Campus,WA,4161.0,0,large,large/non-msi,holdout
+228778,The University of Texas at Austin,TX,3351.0,1,large,large/msi,holdout
+110653,University of California-Irvine,CA,3309.0,1,large,large/msi,treat
+224615,Dallas College,TX,3255.0,1,large,large/msi,holdout
+110714,University of California-Santa Cruz,CA,3089.0,1,large,large/msi,treat
+145637,University of Illinois Urbana-Champaign,IL,3523.0,0,large,large/non-msi,treat
+195003,Rochester Institute of Technology,NY,3325.0,0,large,large/non-msi,treat
+132709,Broward College,FL,3112.0,1,large,large/msi,holdout
+174066,University of Minnesota-Twin Cities,MN,3318.0,0,large,large/non-msi,holdout
+163268,University of Maryland-Baltimore County,MD,2861.0,0,mid,mid/non-msi,holdout
+145600,University of Illinois Chicago,IL,2644.0,1,mid,mid/msi,holdout
+225423,Houston City College,TX,2714.0,1,mid,mid/msi,holdout
+228723,Texas A&M University-College Station,TX,2498.0,1,mid,mid/msi,treat
+167358,Northeastern University,MA,2769.0,0,mid,mid/non-msi,holdout
+193900,New York University,NY,2891.0,0,mid,mid/non-msi,treat
+227216,University of North Texas,TX,2469.0,1,mid,mid/msi,treat
+110680,University of California-San Diego,CA,2443.0,1,mid,mid/msi,treat
+190415,Cornell University,NY,3010.0,0,mid,mid/non-msi,treat
+230038,Brigham Young University,UT,2629.0,0,mid,mid/non-msi,treat
+240444,University of Wisconsin-Madison,WI,2673.0,0,mid,mid/non-msi,holdout
+230764,University of Utah,UT,2771.0,0,mid,mid/non-msi,holdout
+190655,CUNY New York City College of Technology,NY,2221.0,1,mid,mid/msi,holdout
+137351,University of South Florida,FL,2493.0,0,mid,mid/non-msi,treat
+110565,California State University-Fullerton,CA,2205.0,1,mid,mid/msi,holdout
+199856,Wake Technical Community College,NC,3183.0,0,large,large/non-msi,treat
+230746,Salt Lake Community College,UT,2246.0,1,mid,mid/msi,treat
+104179,University of Arizona,AZ,2106.0,1,mid,mid/msi,holdout
+104717,Grand Canyon University,AZ,2290.0,0,mid,mid/non-msi,treat
+227182,Lone Star College System,TX,2309.0,1,mid,mid/msi,holdout
+126614,University of Colorado Boulder,CO,2321.0,0,mid,mid/non-msi,treat
+228769,The University of Texas at Arlington,TX,1928.0,1,mid,mid/msi,treat
+163426,Montgomery College,MD,2098.0,1,mid,mid/msi,treat
+234076,University of Virginia-Main Campus,VA,2180.0,0,mid,mid/non-msi,holdout
+171100,Michigan State University,MI,2255.0,0,mid,mid/non-msi,treat
+140012,Gwinnett Technical College,GA,1922.0,1,mid,mid/msi,holdout
+190521,CUNY Borough of Manhattan Community College,NY,1856.0,1,small,small/msi,holdout
+232982,Old Dominion University,VA,2056.0,0,mid,mid/non-msi,holdout
+110608,California State University-Northridge,CA,1759.0,1,small,small/msi,holdout
+150987,Ivy Tech Community College,IN,3199.0,0,large,large/non-msi,treat
+164076,Towson University,MD,2024.0,0,mid,mid/non-msi,treat
+110644,University of California-Davis,CA,1703.0,1,small,small/msi,holdout
+201885,University of Cincinnati-Main Campus,OH,2171.0,0,mid,mid/non-msi,treat
+233921,Virginia Polytechnic Institute and State University,VA,2109.0,0,mid,mid/non-msi,holdout
+110529,California State Polytechnic University-Pomona,CA,1615.0,1,small,small/msi,holdout
+190594,CUNY Hunter College,NY,1615.0,1,small,small/msi,holdout
+113634,Diablo Valley College,CA,1768.0,1,small,small/msi,treat
+134130,University of Florida,FL,2038.0,0,mid,mid/non-msi,treat
+190512,CUNY Bernard M Baruch College,NY,1547.0,1,small,small/msi,treat
+144865,College of DuPage,IL,1725.0,1,small,small/msi,treat
+110671,University of California-Riverside,CA,1525.0,1,small,small/msi,holdout
+199120,University of North Carolina at Chapel Hill,NC,1879.0,0,mid,mid/non-msi,holdout
+216339,Temple University,PA,1784.0,0,small,small/non-msi,treat
+163657,Prince George's Community College,MD,1549.0,1,small,small/msi,treat
+110583,California State University-Long Beach,CA,1476.0,1,small,small/msi,treat
+182281,University of Nevada-Las Vegas,NV,1448.0,1,small,small/msi,holdout
+447689,Georgia Gwinnett College,GA,1431.0,1,small,small/msi,treat
+166629,University of Massachusetts-Amherst,MA,1818.0,0,small,small/non-msi,holdout
+178396,University of Missouri-Columbia,MO,1705.0,0,small,small/non-msi,holdout
+164988,Boston University,MA,1819.0,0,small,small/non-msi,treat
+110617,California State University-Sacramento,CA,1389.0,1,small,small/msi,treat
+196097,Stony Brook University,NY,1632.0,0,small,small/non-msi,holdout
+165112,Bunker Hill Community College,MA,1459.0,1,small,small/msi,treat
+227368,The University of Texas Rio Grande Valley,TX,1356.0,1,small,small/msi,treat
+166683,Massachusetts Institute of Technology,MA,1593.0,0,small,small/non-msi,holdout
+190664,CUNY Queens College,NY,1346.0,1,small,small/msi,treat
+218663,University of South Carolina-Columbia,SC,1669.0,0,small,small/non-msi,treat
+164748,Berklee College of Music,MA,1848.0,0,small,small/non-msi,treat
+122409,San Diego State University,CA,1316.0,1,small,small/msi,treat
+234030,Virginia Commonwealth University,VA,1695.0,0,small,small/non-msi,holdout
+198534,Fayetteville Technical Community College,NC,1388.0,1,small,small/msi,holdout
+230852,Champlain College,VT,1252.0,0,small,small/non-msi,holdout
+230737,Utah Valley University,UT,2056.0,0,mid,mid/non-msi,holdout
+229115,Texas Tech University,TX,1244.0,1,small,small/msi,holdout
+129367,Connecticut State Community College,CT,1300.0,1,small,small/msi,holdout
+137078,St Petersburg College,FL,2336.0,0,mid,mid/non-msi,holdout
+122597,San Francisco State University,CA,1245.0,1,small,small/msi,holdout
+153603,Iowa State University,IA,1465.0,0,small,small/non-msi,treat
+199193,North Carolina State University at Raleigh,NC,1522.0,0,small,small/non-msi,treat

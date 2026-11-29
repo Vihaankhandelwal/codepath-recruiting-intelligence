@@ -126,6 +126,42 @@ def design_holdout(schools: pd.DataFrame, frac=0.5, seed=0, strata="size_band") 
     return out
 
 
+def plan_school_holdout(targets: pd.DataFrame, n_schools: int = 120, seed: int = 2027) -> pd.DataFrame:
+    """Real holdout plan on the campus target list: take the top n non-partner schools, stratify by
+    CS-program size (thirds) and minority-serving status, and split each stratum 50/50 into
+    'treat' (gets the new outreach, e.g. the .edu kit and career-center email) and 'holdout'
+    (business as usual for one term). Fixed seed, so the split can be published before the term."""
+    t = targets.sort_values("opportunity", ascending=False).head(n_schools).copy()
+    t["size_band"] = pd.qcut(t["cs_students_eb"].rank(method="first"), 3, labels=["small", "mid", "large"]).astype(str)
+    t["stratum"] = t["size_band"] + "/" + np.where(t["msi"] == 1, "msi", "non-msi")
+    rng = np.random.default_rng(seed)
+    t["arm"] = "treat"
+    for _, g in t.groupby("stratum"):
+        idx = rng.permutation(g.index.to_numpy())
+        t.loc[idx[: len(idx) // 2], "arm"] = "holdout"
+        if len(idx) % 2:                       # odd stratum: coin flip for the extra school
+            t.loc[idx[-1], "arm"] = rng.choice(["treat", "holdout"])
+    return t[["unitid", "name", "state", "cs_students_eb", "msi", "size_band", "stratum", "arm"]].reset_index(drop=True)
+
+
+def holdout_power(n_per_arm=(30, 50, 100, 150), sd=(1.0, 1.5, 2.0), lifts=(0.5, 1.0, 1.5), reps=400, seed=0) -> pd.DataFrame:
+    """Chance a one-term holdout detects a given lift (enrollments per 100 CS students), by
+    schools per arm and school-to-school spread (sd). CodePath's real spread is unknown until
+    its data is in, so this shows a range; pick the row that matches once a term of data exists."""
+    rng = np.random.default_rng(seed)
+    rows = []
+    for n in n_per_arm:
+        for s in sd:
+            for lift in lifts:
+                hits = 0
+                for _ in range(reps):
+                    y_t, y_h = rng.normal(3 + lift, s, n), rng.normal(3, s, n)
+                    se = np.sqrt(y_t.var(ddof=1) / n + y_h.var(ddof=1) / n)
+                    hits += abs(y_t.mean() - y_h.mean()) / se > 1.96
+                rows.append({"schools_per_arm": n, "school_sd": s, "true_lift": lift, "power": round(hits / reps, 3)})
+    return pd.DataFrame(rows)
+
+
 def holdout_lift(res: pd.DataFrame, metric="enrollments_per_100_cs", reps=10000, seed=0, strata="size_band") -> dict:
     """Permutation test on school-level outcomes (treat vs holdout). If the split was stratified
     (size_band column present), labels are shuffled within each stratum, matching how schools
@@ -188,10 +224,22 @@ def main():
     ap.add_argument("--demo", action="store_true")
     ap.add_argument("--touchpoints"); ap.add_argument("--holdout")
     ap.add_argument("--out", default="data/phase4/")
+    ap.add_argument("--plan-holdout", help="campus target list (data/top_targets.csv) to split into a real holdout plan")
+    ap.add_argument("--n-schools", type=int, default=100)
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     tag = "demo_" if a.demo else ""
 
+    if a.plan_holdout:
+        out.mkdir(parents=True, exist_ok=True)
+        plan = plan_school_holdout(pd.read_csv(a.plan_holdout), n_schools=a.n_schools)
+        plan.to_csv(out / "holdout_plan.csv", index=False)
+        pw = holdout_power()
+        pw.to_csv(out / "holdout_power.csv", index=False)
+        print(plan.groupby(["stratum", "arm"]).size().unstack(fill_value=0).to_string())
+        print("\nPower (chance of detecting the lift) by schools per arm, school spread and true lift:")
+        print(pw.pivot_table(index=["school_sd", "true_lift"], columns="schools_per_arm", values="power").to_string())
+        return
     if a.holdout and not a.demo:
         h = holdout_lift(validate.holdout(a.holdout))
         pd.DataFrame([h]).to_csv(out / "holdout_readout.csv", index=False)

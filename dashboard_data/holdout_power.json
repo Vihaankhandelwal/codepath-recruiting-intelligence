@@ -1,0 +1,62 @@
+[
+{
+"schools_per_arm": 30,
+"school_sd": 1.0,
+"power": 0.965
+},
+{
+"schools_per_arm": 30,
+"school_sd": 1.5,
+"power": 0.738
+},
+{
+"schools_per_arm": 30,
+"school_sd": 2.0,
+"power": 0.495
+},
+{
+"schools_per_arm": 50,
+"school_sd": 1.0,
+"power": 1.0
+},
+{
+"schools_per_arm": 50,
+"school_sd": 1.5,
+"power": 0.928
+},
+{
+"schools_per_arm": 50,
+"school_sd": 2.0,
+"power": 0.698
+},
+{
+"schools_per_arm": 100,
+"school_sd": 1.0,
+"power": 1.0
+},
+{
+"schools_per_arm": 100,
+"school_sd": 1.5,
+"power": 1.0
+},
+{
+"schools_per_arm": 100,
+"school_sd": 2.0,
+"power": 0.958
+},
+{
+"schools_per_arm": 150,
+"school_sd": 1.0,
+"power": 1.0
+},
+{
+"schools_per_arm": 150,
+"school_sd": 1.5,
+"power": 1.0
+},
+{
+"schools_per_arm": 150,
+"school_sd": 2.0,
+"power": 0.985
+}
+]

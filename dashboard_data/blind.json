@@ -1,0 +1,26 @@
+[
+{
+"partner_found_later": "Florida Memorial University",
+"fit_score": 85.9,
+"size_percentile": 51.3,
+"fit_minus_size": 34.6,
+"target_list_rank": 760,
+"schools_ranked": 2074
+},
+{
+"partner_found_later": "Florida Atlantic University",
+"fit_score": 97.7,
+"size_percentile": 92.2,
+"fit_minus_size": 5.5,
+"target_list_rank": 126,
+"schools_ranked": 2074
+},
+{
+"partner_found_later": "Delaware State University",
+"fit_score": 91.3,
+"size_percentile": 56.4,
+"fit_minus_size": 34.9,
+"target_list_rank": 672,
+"schools_ranked": 2074
+}
+]

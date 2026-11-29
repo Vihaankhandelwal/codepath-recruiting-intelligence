@@ -1,12 +1,15 @@
 partner,fit_percentile_when_hidden,cs_size_percentile,fit_minus_size
-Merritt College,55.8,44.4,11.4
-Johnson C Smith University,75.4,51.5,23.9
-Howard University,89.6,78.5,11.1
-Bowie State University,95.5,85.4,10.1
-California State University-Monterey Bay,93.2,89.5,3.7
+Merritt College,48.0,44.4,3.6
+Florida Memorial University,83.7,51.3,32.4
+Johnson C Smith University,88.6,51.5,37.1
+Delaware State University,91.3,56.4,34.9
+Howard University,93.0,78.5,14.5
+Bowie State University,96.2,85.4,10.8
+California State University-Monterey Bay,95.4,89.5,5.9
+Florida Atlantic University,97.6,92.2,5.4
 Texas State University,98.7,96.7,2.0
 New Jersey Institute of Technology,99.7,98.2,1.5
-Miami Dade College,95.2,98.2,-3.0
-Florida International University,99.5,98.8,0.7
-University of North Carolina at Charlotte,87.6,98.9,-11.3
-Georgia State University,99.9,99.3,0.6
+Miami Dade College,91.5,98.2,-6.7
+Florida International University,99.6,98.8,0.8
+University of North Carolina at Charlotte,84.1,98.9,-14.8
+Georgia State University,99.8,99.3,0.5

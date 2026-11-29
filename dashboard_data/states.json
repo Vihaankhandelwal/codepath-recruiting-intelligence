@@ -3,72 +3,72 @@
 "state": "TX",
 "schools": 21,
 "cs_students": 56244.0,
-"opportunity": 53662.756
+"opportunity": 52262.926
 },
 {
 "state": "CA",
 "schools": 33,
 "cs_students": 50841.0,
-"opportunity": 48225.897
+"opportunity": 47616.199
 },
 {
 "state": "NY",
-"schools": 21,
-"cs_students": 32658.0,
-"opportunity": 29626.42
+"schools": 22,
+"cs_students": 33803.0,
+"opportunity": 29622.719
 },
 {
 "state": "FL",
 "schools": 13,
-"cs_students": 25442.0,
-"opportunity": 22593.326
+"cs_students": 25054.0,
+"opportunity": 21378.285
 },
 {
 "state": "VA",
 "schools": 8,
 "cs_students": 23669.0,
-"opportunity": 21113.761
-},
-{
-"state": "GA",
-"schools": 9,
-"cs_students": 19383.0,
-"opportunity": 17725.409
+"opportunity": 20949.862
 },
 {
 "state": "MD",
 "schools": 8,
 "cs_students": 19147.0,
-"opportunity": 17404.038
+"opportunity": 17166.99
 },
 {
-"state": "MA",
-"schools": 9,
-"cs_students": 14918.0,
-"opportunity": 12601.843
+"state": "GA",
+"schools": 8,
+"cs_students": 18524.0,
+"opportunity": 16677.599
 },
 {
 "state": "AZ",
 "schools": 7,
 "cs_students": 13323.0,
-"opportunity": 12506.153
+"opportunity": 12597.412
 },
 {
-"state": "PA",
-"schools": 7,
-"cs_students": 13328.0,
-"opportunity": 10957.065
+"state": "MA",
+"schools": 9,
+"cs_students": 14918.0,
+"opportunity": 12185.6
 },
 {
 "state": "IL",
-"schools": 7,
-"cs_students": 12173.0,
-"opportunity": 10828.008
+"schools": 8,
+"cs_students": 13134.0,
+"opportunity": 11533.341
+},
+{
+"state": "PA",
+"schools": 6,
+"cs_students": 12027.0,
+"opportunity": 9836.442
 },
 {
 "state": "UT",
 "schools": 5,
 "cs_students": 11367.0,
-"opportunity": 9192.378
+"opportunity": 8749.903
 }
 ]

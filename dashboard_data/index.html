@@ -94,7 +94,7 @@
   <section class="sec" id="trust">
     <span class="eyebrow">01 · Where — model check</span>
     <h2>How far to trust the campus ranking</h2>
-    <p class="sub">Known partners are hidden from training and the test checks where they land; this is repeated over 20 random splits. Size alone already finds most known partners, because most are big CS schools. The fit score earns its place at smaller schools: hidden one at a time, the smaller partners rank <b data-draw="loo_small" data-source="campus_metrics" data-field="value" data-where="metric=loo_small_partners_fit_minus_size_pts" class="dash-skeleton">—</b> points higher on fit than on size.</p>
+    <p class="sub">Known partners are hidden from training and the test checks where they land; this is repeated over 20 random splits. With the 3 partners we found in public sources on Nov 29 added (14 in all), the fit model now beats ranking by size alone. It earns its place at smaller schools: hidden one at a time, the smaller partners rank <b data-draw="loo_small" data-source="campus_metrics" data-field="value" data-where="metric=loo_small_partners_fit_minus_size_pts" class="dash-skeleton">—</b> points higher on fit than on size.</p>
     <div class="two">
       <div class="card" id="recovery-card">
         <h2>Where hidden partners land (median percentile)</h2>
@@ -107,6 +107,14 @@
           <tbody data-draw="loo"></tbody>
         </table>
       </div>
+    </div>
+    <div class="card scroll" id="blind-card" style="margin-top:var(--cds-gap-lg)">
+      <h2>Blind test: partners the model had never seen</h2>
+      <p class="sub">A model trained only on the original 11 partners, before these 3 were found, already rated them as strong fits. Size alone would have put two of them mid-list.</p>
+      <table data-source="blind" data-row-key="partner_found_later" id="blind-table">
+        <thead><tr><th data-field="partner_found_later">Partner found later</th><th class="n" data-field="fit_score">Fit (0–100)</th><th class="n" data-field="size_percentile">Size pct.</th><th class="n" data-field="fit_minus_size">Gain</th></tr></thead>
+        <tbody data-draw="blind"></tbody>
+      </table>
     </div>
   </section>
 
@@ -132,10 +140,10 @@
   <section class="sec" id="doubts">
     <span class="eyebrow">02 · What — student doubts</span>
     <h2>Which doubts to answer, and the clip that answers each</h2>
-    <p class="sub">Each doubt comes from our student survey or AI-answer audit. The clip is the best one-minute moment found in CodePath's own videos. A person watches every clip before anything is cut or posted. "Likely miss" marks a v1 pick that the v2 matcher's answer-phrase rule would reject; those need a rerun on fresh captions.</p>
+    <p class="sub">Each doubt comes from our student survey or AI-answer audit. The clip is the best one-minute moment found in CodePath's own videos. Rerun Nov 29 on 8 CodePath videos' transcripts. "Match" is our first-pass review: good, partial (usable with a caption) or record a new clip. A person at CodePath confirms every clip before anything is cut or posted.</p>
     <div class="card scroll" id="doubts-card">
       <table id="doubts-table" data-source="doubts" data-row-key="id">
-        <thead><tr><th data-field="doubt">Doubt</th><th data-field="evidence">Evidence</th><th data-field="answered_by">Answered by</th><th data-field="video">Best clip</th><th data-field="status">Match</th></tr></thead>
+        <thead><tr><th data-field="doubt">Doubt</th><th data-field="evidence">Evidence</th><th data-field="answered_by">Answered by</th><th data-field="video">Best clip</th><th data-field="review">Match</th></tr></thead>
         <tbody data-draw="doubts"></tbody>
       </table>
     </div>
@@ -186,6 +194,24 @@
           <div><div class="big dash-skeleton" data-draw="ho_ci" data-source="p4_holdout" data-row="0">—</div><div class="lab">90% interval</div></div>
           <div><div class="big dash-skeleton" data-draw="ho_p" data-source="p4_holdout" data-field="p_value_text" data-row="0">—</div><div class="lab">p-value (permutation test)</div></div>
         </div>
+      </div>
+    </div>
+    <div class="two" style="margin-top:var(--cds-gap-lg)">
+      <div class="card scroll" id="plan-card">
+        <h2>Ready-to-run holdout plan (real schools)</h2>
+        <p class="sub">The top 100 target schools, split 50/50 within each size and minority-serving group with a fixed seed. The full list is in data/phase4/holdout_plan.csv.</p>
+        <table data-source="holdout_plan" data-row-key="stratum" id="plan-table">
+          <thead><tr><th data-field="stratum">Group</th><th class="n" data-field="treat">Treat</th><th class="n" data-field="holdout">Holdout</th></tr></thead>
+          <tbody data-draw="plan"></tbody>
+        </table>
+      </div>
+      <div class="card scroll" id="power-card">
+        <h2>Chance of detecting a lift of 1 per 100 CS students</h2>
+        <p class="sub">By schools per arm and how much schools vary (an assumption until one term of data exists).</p>
+        <table data-source="holdout_power" data-row-key="schools_per_arm,school_sd" id="power-table">
+          <thead><tr><th class="n" data-field="schools_per_arm">Schools per arm</th><th class="n" data-field="school_sd">School spread</th><th class="n" data-field="power">Power</th></tr></thead>
+          <tbody data-draw="power"></tbody>
+        </table>
       </div>
     </div>
   </section>
@@ -322,6 +348,10 @@
   table('states', 'states', [['state'], ['schools', n0], ['cs_students', n0]], 'States did not load.');
   table('loo', 'loo', [['partner'], ['fit_percentile_when_hidden', p1], ['cs_size_percentile', p1], ['fit_minus_size', (v) => d3.format('+.1f')(+v)]], 'The check did not load.');
   table('attr', 'p4_attr', [['channel'], ['true_share', sh], ['exposure_share', sh], ['markov_share', sh], ['last_touch_enrollments', n0]], 'Attribution did not load.');
+  table('blind', 'blind', [['partner_found_later'], ['fit_score', p1], ['size_percentile', p1], ['fit_minus_size', (v) => d3.format('+.1f')(+v)]], 'The blind test did not load.');
+  table('plan', 'holdout_plan', [['stratum'], ['treat', n0], ['holdout', n0]], 'The holdout plan did not load.');
+  table('power', 'holdout_power', [['schools_per_arm', n0], ['school_sd', (v) => d3.format('.1f')(+v)], ['power', (v) => pct(+v)]], 'The power table did not load.',
+    (tr, r) => tr.setAttribute('data-key', `${enc(r.schools_per_arm)},${enc(r.school_sd)}`));
   table('tests', 'tests', [['area'], ['tests', n0], ['passed', n0], ['skipped', n0]], 'Test results did not load.');
 
   const roleOrder = (rows) => {
@@ -365,7 +395,7 @@
     }));
   });
 
-  const statusTag = { 'ready to review': ['ok', 'ready to review'], 'check first': ['warn', 'check first'] };
+  const statusTag = { good: ['ok', 'good'], partial: ['warn', 'partial: add caption'], miss: ['bad', 'record a new clip'] };
   dash.draw('doubts', (el) => {
     const d = dash.data('doubts');
     if (d.status === 'error') { const tr = document.createElement('tr'); const td = document.createElement('td'); td.className = 'err'; td.colSpan = 5; td.textContent = 'Doubts did not load.'; tr.append(td); el.replaceChildren(tr); return; }
@@ -378,8 +408,8 @@
       else tv.textContent = `${r.video} @ ${r.start}`;
       tr.append(tv);
       const ts = document.createElement('td'); const s = document.createElement('span');
-      const [cls, word] = statusTag[r.status] || ['bad', 'likely miss: rerun'];
-      s.className = 'tag ' + cls; s.textContent = word;
+      const [cls, word] = statusTag[r.review] || ['warn', r.status || 'not reviewed'];
+      s.className = 'tag ' + cls; s.textContent = word; if (r.review_note) s.title = r.review_note;
       ts.append(s); tr.append(ts);
       return tr;
     }));

@@ -61,3 +61,17 @@ def test_holdout_ci_coverage_and_false_alarms():
 def test_p_value_is_never_zero():
     h = p4.holdout_lift(p4.demo_holdout(true_lift=5.0), reps=1000)
     assert 0 < h["p_value"] < 0.01
+
+
+def test_real_holdout_plan_is_balanced_and_reproducible(root):
+    targets = pd.read_csv(root / "data/top_targets.csv")
+    a, b = p4.plan_school_holdout(targets, 100), p4.plan_school_holdout(targets, 100)
+    assert a.arm.tolist() == b.arm.tolist()
+    counts = a.groupby(["stratum", "arm"]).size().unstack(fill_value=0)
+    assert (abs(counts.treat - counts.holdout) <= 1).all()
+    assert a.unitid.is_unique and len(a) == 100
+
+
+def test_holdout_power_grows_with_schools():
+    pw = p4.holdout_power(n_per_arm=(20, 80), sd=(1.5,), lifts=(1.0,), reps=300)
+    assert pw.power.iloc[1] > pw.power.iloc[0]

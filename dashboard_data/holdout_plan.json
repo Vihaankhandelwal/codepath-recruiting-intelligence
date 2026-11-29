@@ -1,0 +1,32 @@
+[
+{
+"stratum": "large/msi",
+"holdout": 7,
+"treat": 7
+},
+{
+"stratum": "large/non-msi",
+"holdout": 10,
+"treat": 9
+},
+{
+"stratum": "mid/msi",
+"holdout": 7,
+"treat": 6
+},
+{
+"stratum": "mid/non-msi",
+"holdout": 10,
+"treat": 10
+},
+{
+"stratum": "small/msi",
+"holdout": 11,
+"treat": 11
+},
+{
+"stratum": "small/non-msi",
+"holdout": 6,
+"treat": 6
+}
+]

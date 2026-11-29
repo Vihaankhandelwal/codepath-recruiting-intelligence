@@ -23,3 +23,20 @@ def test_empty_caption_folder_gives_clear_message(root, tmp_path):
     r = subprocess.run([sys.executable, str(root / "doubts_and_clips.py"), "--vtt", str(tmp_path), "--out", str(tmp_path)],
                        capture_output=True, text=True)
     assert r.returncode != 0 and "No caption windows" in r.stderr
+
+
+def test_excluded_videos_are_skipped(root, tmp_path):
+    src = root / "tests/fixtures/demo.en.vtt"
+    (tmp_path / "v").mkdir()
+    (tmp_path / "v" / "demo.en.vtt").write_text(src.read_text())
+    (tmp_path / "v" / "v5rVW3VnVEM.en.vtt").write_text(src.read_text())
+    r = subprocess.run([sys.executable, str(root / "doubts_and_clips.py"), "--vtt", str(tmp_path / "v"), "--out", str(tmp_path)],
+                       capture_output=True, text=True, check=True)
+    assert "skipping v5rVW3VnVEM" in r.stdout
+    assert not pd.read_csv(tmp_path / "clip_candidates.csv").video.str.contains("Claude Corps").any()
+
+
+def test_review_file_covers_every_doubt(root):
+    rev = pd.read_csv(root / "data/clip_review.csv")
+    assert set(rev.doubt_id) == {d[0] for d in dc.DOUBTS}
+    assert rev.verdict.isin(["good", "partial", "miss"]).all()

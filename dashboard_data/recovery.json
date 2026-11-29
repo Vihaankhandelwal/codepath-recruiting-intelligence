@@ -5,14 +5,14 @@
 },
 {
 "method": "Fit model",
-"median_percentile": 0.943
+"median_percentile": 0.953
 },
 {
 "method": "Biggest CS program first",
-"median_percentile": 0.975
+"median_percentile": 0.935
 },
 {
 "method": "Fit × size (target list)",
-"median_percentile": 0.978
+"median_percentile": 0.946
 }
 ]

@@ -44,8 +44,11 @@ dump("hubspot", pd.DataFrame([{"schools": len(hs), "with_domain": int(hs["Compan
 doubts = pd.read_csv(D / "doubts.csv")
 clips = pd.read_csv(D / "clip_candidates.csv")
 best = clips[clips["rank"] == 1].set_index("doubt_id")
+rev = pd.read_csv(D / "clip_review.csv").set_index("doubt_id") if (D / "clip_review.csv").exists() else None
 dump("doubts", doubts.assign(video=doubts.id.map(best.video), start=doubts.id.map(best.start),
-                             link=doubts.id.map(best.link), status=doubts.id.map(best.status)))
+                             link=doubts.id.map(best.link), status=doubts.id.map(best.status),
+                             review=doubts.id.map(rev.verdict) if rev is not None else None,
+                             review_note=doubts.id.map(rev.note) if rev is not None else None))
 
 P3, P4 = D / "phase3", D / "phase4"
 dump("p3_funnel", pd.read_csv(P3 / "demo_funnel.csv").fillna(1.0))
@@ -72,3 +75,12 @@ if x.exists():
     names = {"campus": "Campus engine", "clips": "Clip finder", "phase3": "Phase 3 reminders and tests",
              "phase4": "Phase 4 attribution", "validate": "Input checks", "cli": "Command line", "skills": "Skills radar"}
     dump("tests", pd.DataFrame([dict(v, area=names.get(k, k)) for k, v in rows.items()]))
+
+if (D / "new_partner_blind_test.csv").exists():
+    dump("blind", pd.read_csv(D / "new_partner_blind_test.csv").drop(columns=["why"]))
+P4 = D / "phase4"
+if (P4 / "holdout_plan.csv").exists():
+    hp = pd.read_csv(P4 / "holdout_plan.csv")
+    dump("holdout_plan", hp.groupby(["stratum", "arm"]).size().unstack(fill_value=0).reset_index())
+    pw = pd.read_csv(P4 / "holdout_power.csv")
+    dump("holdout_power", pw[pw.true_lift == 1.0].drop(columns="true_lift"))

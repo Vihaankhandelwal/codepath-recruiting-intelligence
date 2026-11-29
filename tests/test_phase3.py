@@ -97,3 +97,15 @@ def test_demo_plan_obeys_caps_every_day():
     assert s.groupby("applicant_id").size().max() <= p3.MAX_PER_TERM
     assert (s.groupby("applicant_id").sent_at.diff().dropna().dt.days >= p3.MIN_GAP_DAYS).all()
     assert not s.duplicated(["applicant_id", "rule_id"]).any()
+
+
+def test_every_rule_has_an_email_and_variant_only_where_defined(root):
+    em = pd.read_csv(root / "templates/reminder_emails.csv")
+    rules = {r[0] for r in p3.RULES} | {r[1] for r in p3.DEADLINE_RULES}
+    assert rules == set(em.loc[em.variant == "control", "rule_id"])
+    assert not em.body.str.contains("@").any()          # no real addresses in templates
+    t = pd.DataFrame({"applicant_id": ["a", "b", "c"], "rule_id": ["finish_app", "finish_app", "confirm_spot"],
+                      "test_group": ["variant", "control", "variant"]})
+    out = p3.attach_email(t)
+    assert out.email_variant.tolist() == ["variant", "control", "control"]
+    assert out.subject.notna().all()

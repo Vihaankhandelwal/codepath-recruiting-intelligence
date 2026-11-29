@@ -96,6 +96,22 @@ def plan(app: pd.DataFrame, today: pd.Timestamp, deadline: pd.Timestamp, sent: p
     return pd.DataFrame(rows, columns=["applicant_id", "stuck_at", "days_stuck", "rule_id", "message", "asset", "test_group"])
 
 
+EMAILS = Path(__file__).resolve().parent / "templates/reminder_emails.csv"
+
+
+def attach_email(todays: pd.DataFrame, emails_path=EMAILS) -> pd.DataFrame:
+    """Add the subject line each applicant gets. The test variant is used only for rules that
+    have one; everyone else gets the control email, whatever their test group."""
+    if todays.empty or not Path(emails_path).exists():
+        return todays.assign(email_variant=None, subject=None)
+    em = pd.read_csv(emails_path)
+    has_variant = set(em.loc[em.variant == "variant", "rule_id"])
+    variant = [("variant" if (r in has_variant and g == "variant") else "control") for r, g in zip(todays.rule_id, todays.test_group)]
+    out = todays.assign(email_variant=variant)
+    return out.merge(em[["rule_id", "variant", "subject"]].rename(columns={"variant": "email_variant"}),
+                     on=["rule_id", "email_variant"], how="left")
+
+
 def assign(applicant_id: str, test: str, groups=("control", "variant")) -> str:
     """Deterministic assignment: same applicant + same test always gives the same group."""
     h = int(hashlib.sha256(f"{test}:{applicant_id}".encode()).hexdigest(), 16)
@@ -220,7 +236,7 @@ def main():
     funnel["share_of_started"] = (funnel.applicants / max(funnel.applicants.iloc[0], 1)).round(3)
     funnel["step_conversion"] = (funnel.applicants / funnel.applicants.shift(1)).round(3)
     funnel.to_csv(out / f"{tag}funnel.csv", index=False)
-    todays = plan(app, today, deadline, sent)
+    todays = attach_email(plan(app, today, deadline, sent))
     todays.to_csv(out / f"{tag}reminders_today.csv", index=False)
     n_need = sample_size(0.55, 0.05)
     pd.DataFrame([{"test": "finish_app reminder wording", "metric": "started -> submitted", "base_rate": 0.55,

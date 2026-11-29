@@ -4,20 +4,24 @@
 "doubt": "Do I have time for this?",
 "evidence": "51% name time as their top barrier; 42% can give 5 hours a week or less",
 "answered_by": "Email #2 course-fit table (weekly hours per course); course pages' answer block",
-"video": "EES2024 Verizon: Cybersecurity Threat Intelligence Pro (AMA)",
-"start": "35:00",
-"link": "https://youtu.be/zjKmLoIZcBE?t=2100",
-"status": "likely miss - rerun v2"
+"video": "EES 2025: I Landed Internships at Top Tech Companies (AMA)",
+"start": "53:30",
+"link": "https://youtu.be/KypqNmnpYcE?t=3210",
+"status": "ready to review",
+"review": "partial",
+"review_note": "Alum explains prioritizing around a part-time job; pair with a caption giving CodePath's 4-9 hours/week"
 },
 {
 "id": "get_in",
 "doubt": "Will I get in?",
 "evidence": "32% weren't sure they would get in",
 "answered_by": "New page: Can non-CS majors take CodePath courses?; Email #2",
-"video": "EES2024 Google: From CodePath to Three Top Internships (AMA)",
-"start": "27:30",
-"link": "https://youtu.be/9zbp746dUZM?t=1650",
-"status": "check first"
+"video": "CodePath: Build Your First AI Agent",
+"start": "87:30",
+"link": "https://youtu.be/_o4M809OPug?t=5250",
+"status": "ready to review",
+"review": "good",
+"review_note": "Explains applying early and getting accepted; says 'pre-work', so check the current application wording before posting"
 },
 {
 "id": "free",
@@ -25,9 +29,11 @@
 "evidence": "33% weren't sure CodePath is free; only 46% knew it is not a paid bootcamp",
 "answered_by": "New page: Is CodePath legit?; course pages' answer block",
 "video": "CodePath: Build Your First AI Agent",
-"start": "87:30",
-"link": "https://youtu.be/_o4M809OPug?t=5250",
-"status": "likely miss - rerun v2"
+"start": "88:00",
+"link": "https://youtu.be/_o4M809OPug?t=5280",
+"status": "ready to review",
+"review": "good",
+"review_note": "States the courses are 'no cost, totally free if you're a student in the US'"
 },
 {
 "id": "what",
@@ -37,7 +43,9 @@
 "video": "CodePath: Build Your First AI Agent",
 "start": "86:00",
 "link": "https://youtu.be/_o4M809OPug?t=5160",
-"status": "likely miss - rerun v2"
+"status": "ready to review",
+"review": "good",
+"review_note": "States CodePath is a nonprofit that runs free technical courses for college students"
 },
 {
 "id": "jobs",
@@ -45,9 +53,11 @@
 "evidence": "70% rank landing an internship first or second",
 "answered_by": "Skills Radar proof points on course pages; legit page outcome facts",
 "video": "EES2024 Google: From CodePath to Three Top Internships (AMA)",
-"start": "5:00",
-"link": "https://youtu.be/9zbp746dUZM?t=300",
-"status": "likely miss - rerun v2"
+"start": "35:00",
+"link": "https://youtu.be/9zbp746dUZM?t=2100",
+"status": "ready to review",
+"review": "miss",
+"review_note": "Talks about internship offer timing, not whether CodePath helps you get one; record a 30-second alum clip"
 },
 {
 "id": "non_cs",
@@ -57,7 +67,9 @@
 "video": "CodePath: Build Your First AI Agent",
 "start": "5:00",
 "link": "https://youtu.be/_o4M809OPug?t=300",
-"status": "check first"
+"status": "ready to review",
+"review": "miss",
+"review_note": "Speaker describes their own interdisciplinary major; does not say non-CS majors can enroll"
 },
 {
 "id": "ai_course",
@@ -67,7 +79,9 @@
 "video": "CodePath: Build Your First AI Agent",
 "start": "88:00",
 "link": "https://youtu.be/_o4M809OPug?t=5280",
-"status": "check first"
+"status": "ready to review",
+"review": "good",
+"review_note": "Same moment as 'free', said while promoting the AI course; works for the free-AI-course doubt"
 },
 {
 "id": "cyber_course",
@@ -77,6 +91,8 @@
 "video": "EES2024 Verizon: Cybersecurity Threat Intelligence Pro (AMA)",
 "start": "40:30",
 "link": "https://youtu.be/zjKmLoIZcBE?t=2430",
-"status": "check first"
+"status": "ready to review",
+"review": "miss",
+"review_note": "About threat-intelligence work, not about a free CodePath cybersecurity course"
 }
 ]

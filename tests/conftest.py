@@ -21,6 +21,8 @@ def real_campus():
     if not path.exists():
         pytest.skip("College Scorecard file not available; set SCORECARD=/path/to/Most-Recent-Cohorts-Institution.csv")
     raw = pd.read_csv(path, low_memory=False, na_values=["NULL", "PrivacySuppressed"])
-    campus = ce.mark_partners(ce.build_campus_table(raw), pd.read_csv(ROOT / "data/partners_seed.csv"))
+    partners = pd.read_csv(ROOT / "data/partners_seed.csv")
+    partners = partners[~partners.confidence.astype(str).str.startswith("low")]
+    campus = ce.mark_partners(ce.build_campus_table(raw), partners)
     scored, c = ce.pu_fit_scores(campus, boot=10)
     return campus, scored

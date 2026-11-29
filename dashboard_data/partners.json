@@ -3,66 +3,84 @@
 "unitid": 118772,
 "name": "Merritt College",
 "state": "CA",
-"fit_score": 46.9
+"fit_score": 44.4
+},
+{
+"unitid": 130934,
+"name": "Delaware State University",
+"state": "DE",
+"fit_score": 90.5
 },
 {
 "unitid": 131520,
 "name": "Howard University",
 "state": "DC",
-"fit_score": 88.5
+"fit_score": 93.3
+},
+{
+"unitid": 133669,
+"name": "Florida Atlantic University",
+"state": "FL",
+"fit_score": 96.6
 },
 {
 "unitid": 133951,
 "name": "Florida International University",
 "state": "FL",
-"fit_score": 99.1
+"fit_score": 99.3
+},
+{
+"unitid": 133979,
+"name": "Florida Memorial University",
+"state": "FL",
+"fit_score": 85.9
 },
 {
 "unitid": 135717,
 "name": "Miami Dade College",
 "state": "FL",
-"fit_score": 95.1
+"fit_score": 94.1
 },
 {
 "unitid": 139940,
 "name": "Georgia State University",
 "state": "GA",
-"fit_score": 99.6
+"fit_score": 99.9
 },
 {
 "unitid": 162007,
 "name": "Bowie State University",
 "state": "MD",
-"fit_score": 95.1
+"fit_score": 95.8
 },
 {
 "unitid": 185828,
 "name": "New Jersey Institute of Technology",
 "state": "NJ",
-"fit_score": 99.3
+"fit_score": 99.2
 },
 {
 "unitid": 198756,
 "name": "Johnson C Smith University",
 "state": "NC",
-"fit_score": 77.4
+"fit_score": 86.0
 },
 {
 "unitid": 199139,
 "name": "University of North Carolina at Charlotte",
 "state": "NC",
-"fit_score": 87.2
+"fit_score": 81.5
 },
 {
 "unitid": 228459,
 "name": "Texas State University",
 "state": "TX",
-"fit_score": 97.7
+"fit_score": 98.7
 },
 {
 "unitid": 409698,
 "name": "California State University-Monterey Bay",
 "state": "CA",
-"fit_score": 95.2
+"fit_score": 95.3
 }
 ]

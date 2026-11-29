@@ -1,0 +1,9 @@
+doubt_id,verdict,use_clip,note
+time,partial,yes - with caption,"Alum explains prioritizing around a part-time job; pair with a caption giving CodePath's 4-9 hours/week"
+get_in,good,yes,"Explains applying early and getting accepted; says 'pre-work', so check the current application wording before posting"
+free,good,yes,"States the courses are 'no cost, totally free if you're a student in the US'"
+what,good,yes,"States CodePath is a nonprofit that runs free technical courses for college students"
+jobs,miss,no - record one,"Talks about internship offer timing, not whether CodePath helps you get one; record a 30-second alum clip"
+non_cs,miss,no - record one,"Speaker describes their own interdisciplinary major; does not say non-CS majors can enroll"
+ai_course,good,yes,"Same moment as 'free', said while promoting the AI course; works for the free-AI-course doubt"
+cyber_course,miss,no - record one,"About threat-intelligence work, not about a free CodePath cybersecurity course"
