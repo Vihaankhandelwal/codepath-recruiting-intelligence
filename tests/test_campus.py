@@ -114,3 +114,15 @@ def test_real_blind_test_on_later_found_partners(root):
     assert len(res) == 3
     assert (res.fit_score > 80).all()          # model trained without them still rates them as strong fits
     assert res.fit_minus_size.mean() > 10      # and better than size alone would
+
+
+def test_explanations_add_up_to_the_model_log_odds():
+    df = demo()
+    scored, _ = ce.pu_fit_scores(df, boot=3)
+    expl, rho = ce.explain_fit(scored)
+    m = ce._model().fit(scored[ce.FEATURES].to_numpy(), scored["partner"].to_numpy())
+    logit = m.decision_function(scored[ce.FEATURES].to_numpy())
+    intercept = m.named_steps["logisticregression"].intercept_[0]
+    total = expl.filter(like="c_").sum(axis=1).to_numpy() + intercept
+    assert np.allclose(total, logit, atol=0.01)            # exact decomposition (up to rounding)
+    assert rho > 0.8                                       # the explained model tracks the published score

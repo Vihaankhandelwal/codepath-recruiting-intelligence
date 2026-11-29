@@ -2,6 +2,8 @@ pandas>=2.0
 numpy>=1.24
 scipy>=1.10
 scikit-learn>=1.3
+pulp>=2.8,<3            # portfolio optimizer (with highspy)
+highspy>=1.7            # HiGHS MIP solver
 pytest>=8.0             # tests
 # optional
 onnxruntime>=1.17       # clip finder: embedding scoring (--embed-model)

@@ -1,0 +1,80 @@
+[
+{
+"mission_weight": 0.0,
+"reach_value": 67353.9,
+"mission_share": 0.4,
+"colleges": "Northern Virginia Community College | University of Maryland-College Park | University of California-Berkeley | The University of Texas at Dallas | Rutgers University-New Brunswick | Georgia Institute of Technology-Main Campus | University of Michigan-Ann Arbor | Arizona State University Campus Immersion | University of Houston | University of California-Irvine"
+},
+{
+"mission_weight": 0.25,
+"reach_value": 66203.4,
+"mission_share": 0.6,
+"colleges": "Northern Virginia Community College | University of Maryland-College Park | University of California-Berkeley | The University of Texas at Dallas | University of Michigan-Ann Arbor | Austin Community College District | Arizona State University Campus Immersion | Valencia College | University of Houston | University of California-Irvine"
+},
+{
+"mission_weight": 0.5,
+"reach_value": 63174.1,
+"mission_share": 0.8,
+"colleges": "Northern Virginia Community College | University of Maryland-College Park | The University of Texas at Dallas | Austin Community College District | Arizona State University Campus Immersion | College of Southern Nevada | The University of Texas at San Antonio | Valencia College | University of Houston | University of California-Irvine"
+},
+{
+"mission_weight": 0.75,
+"reach_value": 59000.1,
+"mission_share": 1.0,
+"colleges": "Northern Virginia Community College | Austin Community College District | Arizona State University Campus Immersion | College of Southern Nevada | The University of Texas at San Antonio | Kennesaw State University | Valencia College | University of Houston | Tarrant County College District | University of California-Irvine"
+},
+{
+"mission_weight": 1.0,
+"reach_value": 59000.1,
+"mission_share": 1.0,
+"colleges": "Northern Virginia Community College | Austin Community College District | Arizona State University Campus Immersion | College of Southern Nevada | The University of Texas at San Antonio | Kennesaw State University | Valencia College | University of Houston | Tarrant County College District | University of California-Irvine"
+},
+{
+"mission_weight": 1.25,
+"reach_value": 59000.1,
+"mission_share": 1.0,
+"colleges": "Northern Virginia Community College | Austin Community College District | Arizona State University Campus Immersion | College of Southern Nevada | The University of Texas at San Antonio | Kennesaw State University | Valencia College | University of Houston | Tarrant County College District | University of California-Irvine"
+},
+{
+"mission_weight": 1.5,
+"reach_value": 59000.1,
+"mission_share": 1.0,
+"colleges": "Northern Virginia Community College | Austin Community College District | Arizona State University Campus Immersion | College of Southern Nevada | The University of Texas at San Antonio | Kennesaw State University | Valencia College | University of Houston | Tarrant County College District | University of California-Irvine"
+},
+{
+"mission_weight": 1.75,
+"reach_value": 59000.1,
+"mission_share": 1.0,
+"colleges": "Northern Virginia Community College | Austin Community College District | Arizona State University Campus Immersion | College of Southern Nevada | The University of Texas at San Antonio | Kennesaw State University | Valencia College | University of Houston | Tarrant County College District | University of California-Irvine"
+},
+{
+"mission_weight": 2.0,
+"reach_value": 59000.1,
+"mission_share": 1.0,
+"colleges": "Northern Virginia Community College | Austin Community College District | Arizona State University Campus Immersion | College of Southern Nevada | The University of Texas at San Antonio | Kennesaw State University | Valencia College | University of Houston | Tarrant County College District | University of California-Irvine"
+},
+{
+"mission_weight": 2.25,
+"reach_value": 59000.1,
+"mission_share": 1.0,
+"colleges": "Northern Virginia Community College | Austin Community College District | Arizona State University Campus Immersion | College of Southern Nevada | The University of Texas at San Antonio | Kennesaw State University | Valencia College | University of Houston | Tarrant County College District | University of California-Irvine"
+},
+{
+"mission_weight": 2.5,
+"reach_value": 59000.1,
+"mission_share": 1.0,
+"colleges": "Northern Virginia Community College | Austin Community College District | Arizona State University Campus Immersion | College of Southern Nevada | The University of Texas at San Antonio | Kennesaw State University | Valencia College | University of Houston | Tarrant County College District | University of California-Irvine"
+},
+{
+"mission_weight": 2.75,
+"reach_value": 59000.1,
+"mission_share": 1.0,
+"colleges": "Northern Virginia Community College | Austin Community College District | Arizona State University Campus Immersion | College of Southern Nevada | The University of Texas at San Antonio | Kennesaw State University | Valencia College | University of Houston | Tarrant County College District | University of California-Irvine"
+},
+{
+"mission_weight": 3.0,
+"reach_value": 59000.1,
+"mission_share": 1.0,
+"colleges": "Northern Virginia Community College | Austin Community College District | Arizona State University Campus Immersion | College of Southern Nevada | The University of Texas at San Antonio | Kennesaw State University | Valencia College | University of Houston | Tarrant County College District | University of California-Irvine"
+}
+]

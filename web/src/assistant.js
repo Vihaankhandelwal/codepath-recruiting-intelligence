@@ -4,6 +4,7 @@
 import D, { metric, find, ordinal } from './data'
 import { RESEARCH } from './research'
 import { kitFor } from './outreach'
+import { topDrivers } from './Plan'
 
 const nf = new Intl.NumberFormat('en-US')
 const n0 = (v) => nf.format(Math.round(+v))
@@ -98,6 +99,8 @@ function schoolAnswer(s) {
     text: [`**${s.n}** (${s.c}, ${s.s}), a ${kind(s)} school. ${verdict}`,
       `Fit score **${s.f}** of 100 (range ${s.fl}–${s.fh} over 40 refits${s.st ? ', stable' : ''}): how closely it resembles CodePath's current partners. About ${n0(s.cs)} CS students; ${Math.round(+s.pe * 100)}% of its students get Pell grants${s.m ? '; minority-serving' : ''}.`,
       `Why: ${s.w}.`,
+      topDrivers(s) ? `In the model, its score is ${topDrivers(s)}.` : '',
+      s.tj ? `Local hiring: the ${s.jm} metro has about ${n0(s.tj)} tech jobs (BLS OEWS).` : '',
       cl ? `It's part of the **${cl.cluster}** cluster (${cl.schools} target schools close together), a good fit for a regional deal.` : ''].filter(Boolean),
     sources: ['College Scorecard (Nov 2026)', 'Campus engine scores'],
     followups: [`Best schools in ${ABBR[s.s] || s.s}?`, 'How does the fit score work?'],
@@ -195,6 +198,7 @@ function researchSearch(q) {
   return best && best.s > 0 ? { ...best, second } : null
 }
 const researchReply = (r) => ({
+  key: `research:${r.id}`,
   text: r.a,
   links: (r.links || []).map(([label, href]) => ({ label, href })),
   tag: `${r.w}: ${r.t}`,
@@ -238,7 +242,21 @@ export function answer(question) {
   if (!schools.length && !researchy && has(qn, 'codepath', 'code path', 'they', 'their', 'organization', 'nonprofit', 'founder', 'ceo', 'funding', 'revenue', 'budget', 'donor', 'employees', 'staff', 'eligib', 'who can apply', 'annual report', 'impact report', 'salary', 'alumni', 'milken', 'anthropic', 'claude')
       && !has(qn, 'target', 'partner with next', 'recruit', 'rank', 'fit score', 'our ', 'model', 'skills? (do|employ)')) {
     const cp = faqSearch(q, CP_IDX) || (toks(q).filter((t) => !STOP.has(t) && !['codepath', 'code', 'path'].includes(t)).length === 0 ? CP_IDX[0] : null)
-    if (cp) return { text: cp.a, links: (cp.src || []).map(([label, href]) => ({ label, href })), followups: ['What did CodePath achieve in 2025?', 'How is CodePath funded?', 'Where should CodePath recruit first?'] }
+    if (cp) return { key: `codepath:${cp.k}`, weak: true, text: cp.a, links: (cp.src || []).map(([label, href]) => ({ label, href })), followups: ['What did CodePath achieve in 2025?', 'How is CodePath funded?', 'Where should CodePath recruit first?'] }
+  }
+
+  // portfolio optimizer: the best set of new partners
+  if (!schools.length && has(qn, 'portfolio', 'optimi', 'best set', 'which \\d+ (schools|colleges)', 'sign next', 'next \\d+', 'plan the next', 'how many partners', 'regional hubs?')) {
+    const k = +((qn.match(/\b(\d{1,2})\b/) || [])[1]) || 10
+    const r = (D.portfolio || []).find((x) => x.k === Math.min(30, Math.max(1, k)) && x.radius_mi === 50 && x.mission_weight === 1 && x.alpha === 0.25)
+    if (r) return { text: [`The optimal set of **${r.k} new partners** (50-mile hubs, reach plus mission), solved exactly as a maximal-covering integer program:`, ...r.colleges.split(' | ').map((n, i) => `${i + 1}. ${n}`), `Together: ${n0(r.cs_students_partnered)} CS students at the new partners and ${n0(r.cs_students_nearby)} more at ${r.nearby_colleges} nearby colleges a hub can reach. That's ${(r.gain_vs_top_k * 100).toFixed(1)}% more reach than taking the top ${r.k} one by one. Change the number and settings in the Plan section.`], sources: ['Portfolio optimizer (HiGHS)', 'College Scorecard (Nov 2026)'], followups: ['Plan the next 20 partners', 'How do we know the ranking works?'] }
+  }
+  // live monitors
+  if (has(qn, 'website (health|check)', 'site check', 'monitor', 'is (the|codepath.?s) (web)?site broken', 'dead (button|link)', 'broken link')) {
+    const sc = D.site_check || []
+    if (!sc.length) return { text: ['The website checker runs every Monday on GitHub Actions and hasn\'t posted its first result yet. It tests codepath.org\'s apply path for dead Apply buttons, broken links, out-of-date terms, mismatched numbers and internal wording.'], sources: ['Weekly monitors'] }
+    const real = sc.filter((r) => r.check !== 'none')
+    return { text: [`Website check from ${sc[0].checked}: ${real.length ? `${real.length} issue${real.length > 1 ? 's' : ''} found.` : 'no issues found.'}`, ...real.slice(0, 8).map((r) => `- **${r.page}**: ${r.detail}`)], sources: ['Weekly website checker (GitHub Actions)'], followups: ["What's wrong with the website?"] }
   }
 
   // the team's weekly research: answer when the question is clearly about it
@@ -361,8 +379,19 @@ export function answer(question) {
   }
 
   const f = faqSearch(q)
-  if (f) return { text: f.a, links: (f.src || []).map(([label, href]) => ({ label, href })), sources: f.src ? undefined : ['Project documentation'], followups: SUGGESTIONS.slice(0, 3) }
-  if (rs && rs.s >= 1.6) return researchReply(rs.r)
+  if (f) return { key: `faq:${f.k}`, text: f.a, links: (f.src || []).map(([label, href]) => ({ label, href })), sources: f.src ? undefined : ['Project documentation'], followups: SUGGESTIONS.slice(0, 3), weak: true }
+  if (rs && rs.s >= 1.6) return { ...researchReply(rs.r), weak: true }
 
-  return { text: ['I don\'t have an answer for that in the project data. I can answer questions about a specific college or state, the target list, the team\'s weekly research (survey, SWOT, SEO and AI visibility, website, content, creators), employer skills, student doubts, and how the model was built, or draft an outreach email to a college.'], followups: START }
+  return { text: ['I don\'t have an answer for that in the project data. I can answer questions about a specific college or state, the target list, the team\'s weekly research (survey, SWOT, SEO and AI visibility, website, content, creators), employer skills, student doubts, and how the model was built, or draft an outreach email to a college.'], followups: START, fallback: true }
+}
+
+// Every written answer, for search by meaning (ai.js). Each item carries the reply to show when it is the best match.
+const plain = (t) => String(t).replace(/\*\*/g, '')
+export function knowledgeItems() {
+  const items = []
+  for (const r of RS) items.push({ key: `research:${r.id}`, text: `${r.t}. ${r.k}. ${r.a.map(plain).join(' ')}`.slice(0, 1200), reply: researchReply(r) })
+  for (const f of FAQ_IDX) items.push({ key: `faq:${f.k}`, text: `${f.k}. ${f.a.map(plain).join(' ')}`.slice(0, 1200), reply: { text: f.a, sources: ['Project documentation'] } })
+  for (const f of CP_IDX) items.push({ key: `codepath:${f.k}`, text: `${f.k}. ${f.a.map(plain).join(' ')}`.slice(0, 1200), reply: { text: f.a, links: (f.src || []).map(([label, href]) => ({ label, href })) } })
+  for (const d of D.doubts || []) items.push({ key: `doubt:${d.id}`, text: `Student doubt: ${d.doubt} ${d.query || ''}. Survey evidence: ${d.evidence}.`, reply: { text: [`**"${d.doubt}"**: ${d.evidence}.`, `Best answer in CodePath's videos: ${d.video} at ${d.start}. ${d.review_note || ''}`, `Where to answer it: ${d.answered_by}.`], links: /^https:\/\//.test(d.link) ? [{ href: d.link, label: `Watch at ${d.start}` }] : [] } })
+  return items
 }

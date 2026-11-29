@@ -1,0 +1,22 @@
+[
+{
+"alpha": 0.0,
+"overlap_with_default": 0.9,
+"colleges": "Northern Virginia Community College | Austin Community College District | Arizona State University Campus Immersion | College of Southern Nevada | The University of Texas at San Antonio | Kennesaw State University | Valencia College | University of Houston | University of Central Florida | Tarrant County College District"
+},
+{
+"alpha": 0.1,
+"overlap_with_default": 1.0,
+"colleges": "Northern Virginia Community College | Austin Community College District | Arizona State University Campus Immersion | College of Southern Nevada | The University of Texas at San Antonio | Kennesaw State University | Valencia College | University of Houston | Tarrant County College District | University of California-Irvine"
+},
+{
+"alpha": 0.25,
+"overlap_with_default": 1.0,
+"colleges": "Northern Virginia Community College | Austin Community College District | Arizona State University Campus Immersion | College of Southern Nevada | The University of Texas at San Antonio | Kennesaw State University | Valencia College | University of Houston | Tarrant County College District | University of California-Irvine"
+},
+{
+"alpha": 0.4,
+"overlap_with_default": 0.8,
+"colleges": "Northern Virginia Community College | Austin Community College District | Arizona State University Campus Immersion | College of Southern Nevada | The University of Texas at San Antonio | Valencia College | University of Houston | Tarrant County College District | University of Illinois Chicago | California State University-Fullerton"
+}
+]

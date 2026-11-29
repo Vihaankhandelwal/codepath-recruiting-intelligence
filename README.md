@@ -26,6 +26,19 @@ No names, emails or other personal data are used anywhere. Every tool refuses a 
 
 ---
 
+
+## Added in the final round (all on public data, ready now)
+
+| Module | What it does | How it's checked |
+| --- | --- | --- |
+| `portfolio.py` | **Partnership portfolio optimizer.** Picks the best *set* of K new partners as a maximal-covering location problem (Church & ReVelle), solved exactly with HiGHS: a new partner also reaches colleges within 25 or 50 miles (shared Tech Fellow, joint info sessions, regional cohort), colleges already near a partner get no extra credit, and a mission weight trades reach against minority-serving and high-Pell colleges. Reports the gain over ranking one by one (+8% for 10 partners at 50 miles), the greedy heuristic's gap (within 0.5% of optimal everywhere), the reach-versus-mission frontier and sensitivity to the spillover assumption. | Brute-force equality on small instances, baselines never beat the optimum, coverage rules (`tests/test_portfolio.py`) |
+| `campus_engine.py: explain_fit` | **Why this score.** Exact per-college decomposition of the fit model's log-odds into one term per trait (exact SHAP for a linear model), shown as bars in each outreach brief. The full-data model tracks the published out-of-fold score at Spearman 0.977. | Terms sum to the model's log-odds (`tests/test_campus.py`) |
+| `job_market.py` | **Local job-market layer.** Places every college in its Census metro area (point in polygon) and joins BLS OEWS tech employment and software-developer wages, then offers a job-aware ranking (±25%). Data is fetched by the weekly workflow. | Real file formats, suppressed values, polygon and nearest matching (`tests/test_job_market.py`) |
+| `site_check.py` | **Website checker.** The Week 8 review as automated tests for codepath.org: dead Apply buttons, broken links, out-of-date terms, numbers that disagree across pages, internal wording. | Each Week 8 problem caught on fixtures (`tests/test_site_check.py`) |
+| `ai_visibility.py` | **AI-visibility tracker.** The Week 10 benchmark automated: 15 student prompts × 3 repeats per provider through the official APIs, logging mentions, rank and competitors. Runs for any provider whose key is a repository secret (`OPENAI_API_KEY`, `GEMINI_API_KEY`, `ANTHROPIC_API_KEY`). | Parsing and fake-provider runs (`tests/test_ai_visibility.py`) |
+| `.github/workflows/monitors.yml` | Runs the website checker, the skills radar snapshot, the job-market refresh and the AI-visibility tracker every Monday, commits the results and redeploys the site. | |
+| `web/src/ai.js` | **In-browser AI for "Ask the project".** Search by meaning with all-MiniLM-L6-v2 (per-channel int8, 23 MB, cosine 0.99 to the original, served from the site), plus optional AI answers from a small local language model that writes only from retrieved project data. A button deletes the cached models. Nothing is sent to a server. | `web/scripts/check_assistant.py` and paraphrase tests in headless Chrome |
+
 ## Results
 
 ### Where to recruit (real data, College Scorecard Nov 2, 2026 release)

@@ -73,7 +73,9 @@ if x.exists():
         a = rows.setdefault(area, {"area": area, "tests": 0, "passed": 0, "skipped": 0})
         a["tests"] += 1; a["passed"] += ok and not skip; a["skipped"] += skip
     names = {"campus": "Campus engine", "clips": "Clip finder", "phase3": "Phase 3 reminders and tests",
-             "phase4": "Phase 4 attribution", "validate": "Input checks", "cli": "Command line", "skills": "Skills radar"}
+             "phase4": "Phase 4 attribution", "validate": "Input checks", "cli": "Command line", "skills": "Skills radar",
+             "portfolio": "Portfolio optimizer", "job_market": "Job-market layer", "site_check": "Website checker",
+             "ai_visibility": "AI-visibility tracker"}
     dump("tests", pd.DataFrame([dict(v, area=names.get(k, k)) for k, v in rows.items()]))
 
 if (D / "new_partner_blind_test.csv").exists():
@@ -167,4 +169,37 @@ if (D / "all_scored.csv").exists():
                       "y2": a.two_year.astype(int), "pu": a.public.astype(int), "w": a.why.fillna(""),
                       "r": a["rank"].fillna(0).astype(int), "p": a.partner.fillna(0).astype(int),
                       "t": a.unitid.isin(top).astype(int)})
+    # exact per-trait explanation of each fit score (log-odds terms x 100), in FEATURES order
+    if (D / "fit_explanations.csv").exists():
+        e = pd.read_csv(D / "fit_explanations.csv").set_index("unitid")
+        m["e"] = [[int(round(v * 100)) for v in e.loc[u]] if u in e.index else [] for u in a.unitid]
+    # local tech job market (written by job_market.py in the weekly GitHub Actions run)
+    if (D / "job_market.csv").exists():
+        j = pd.read_csv(D / "job_market.csv", dtype={"cbsa": str}).set_index("unitid")
+        m["jm"] = [j.metro.get(u) if isinstance(j.metro.get(u), str) else "" for u in a.unitid]
+        m["tj"] = [int(j.tech_jobs.get(u)) if pd.notna(j.tech_jobs.get(u)) else 0 for u in a.unitid]
+        m["ji"] = [float(j.job_index.get(u, 0)) for u in a.unitid]
+        m["jw"] = [int(j.sw_dev_median_wage.get(u)) if pd.notna(j.sw_dev_median_wage.get(u)) else 0 for u in a.unitid]
     dump("map", m)
+
+# ---------------------------------------------------------------- portfolio optimizer
+P = D / "portfolio"
+if (P / "scenarios.csv").exists():
+    dump("portfolio", pd.read_csv(P / "scenarios.csv"))
+    dump("portfolio_frontier", pd.read_csv(P / "frontier.csv"))
+    dump("portfolio_sensitivity", pd.read_csv(P / "sensitivity.csv"))
+
+# ---------------------------------------------------------------- weekly monitors (GitHub Actions)
+MO = D / "monitors"
+if (MO / "site_check.json").exists():
+    sc = json.loads((MO / "site_check.json").read_text())
+    dump("site_check", pd.DataFrame(sc["issues"]).assign(checked=sc["checked"]) if sc["issues"] else pd.DataFrame([{"checked": sc["checked"], "check": "none"}]))
+opt("site_check_history", MO / "site_check_history.csv")
+opt("ai_visibility", MO / "ai_visibility_summary.csv")
+if (D / "skills_history").exists():
+    files = sorted((D / "skills_history").glob("*.csv"))
+    if files:
+        h = pd.concat([pd.read_csv(f) for f in files])
+        h["share"] = (h.postings_with_skill / h.total_postings).round(3)
+        dump("skills_weekly", h[["date", "skill", "share", "total_postings"]])
+opt("skill_trends_real", D / "skill_trends.csv")

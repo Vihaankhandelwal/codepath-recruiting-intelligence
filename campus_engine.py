@@ -165,6 +165,28 @@ def pu_fit_scores(df: pd.DataFrame, seed: int = 0, boot: int = N_BOOT):
     return out, c
 
 
+LABELS = {"log_undergrads": "Size (undergraduates)", "pell_share": "Pell share", "firstgen_share": "First-generation share",
+          "cs_share_eb": "CS share of graduates", "msi": "Minority-serving", "public": "Public", "two_year": "Two-year college"}
+
+
+def explain_fit(df: pd.DataFrame) -> tuple[pd.DataFrame, float]:
+    """Exact per-school explanation of the fit model.
+
+    The model is a logistic regression on standardized traits, so its log-odds split exactly into one term per trait:
+    coef_k * (x_k - mean_k) / sd_k, measured against the average college (this is the exact SHAP value for a linear
+    model with independent features). The published scores are out-of-fold, so this uses one model fit on all schools;
+    the Spearman correlation between its log-odds and the published score is returned to show how close they are."""
+    X, s = df[FEATURES].to_numpy(), df["partner"].to_numpy()
+    m = _model().fit(X, s)
+    sc, lr = m.named_steps["standardscaler"], m.named_steps["logisticregression"]
+    contrib = ((X - sc.mean_) / sc.scale_) * lr.coef_[0]
+    out = pd.DataFrame(contrib, columns=[f"c_{f}" for f in FEATURES]).round(3)
+    out.insert(0, "unitid", df["unitid"].to_numpy())
+    logit = contrib.sum(axis=1) + lr.intercept_[0]
+    rho = pd.Series(logit).corr(pd.Series(df["fit_score"].to_numpy()), method="spearman") if "fit_score" in df else float("nan")
+    return out, float(rho)
+
+
 def reason(r) -> str:
     """Plain-English reason with numbers, for the partnerships team."""
     bits = []
@@ -323,6 +345,9 @@ def main():
             "hsi_elig", "pbi_elig", "two_year", "public", "fit_score", "fit_low", "fit_high", "top100_share",
             "stable", "opportunity", "why"]
     scored[cols + ["partner"]].to_csv(out / f"{tag}all_scored.csv", index=False)
+    expl, rho = explain_fit(scored)
+    expl.to_csv(out / f"{tag}fit_explanations.csv", index=False)
+    print(f"Per-school explanations written; full-data model vs published score: Spearman {rho:.3f}")
     top = scored[scored.partner == 0].sort_values("opportunity", ascending=False)
     top[cols].head(100).to_csv(out / f"{tag}top_targets.csv", index=False)
     mission = top[(top["msi"] == 1) | (top["pell_share"] >= 0.40)]

@@ -1,0 +1,56 @@
+name: Weekly monitors
+# Runs the live parts of the project every week and commits the results, which redeploys the website:
+#   website checker (codepath.org apply path), skills radar snapshot, local job-market data (BLS + Census),
+#   and the AI-visibility tracker (only for providers whose API key is set as a repository secret).
+on:
+  schedule:
+    - cron: "17 15 * * 1"        # Mondays 15:17 UTC (7:17 Pacific)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [site_check.py, ai_visibility.py, job_market.py, skills_radar.py, .github/workflows/monitors.yml]
+permissions:
+  contents: write
+concurrency:
+  group: monitors
+  cancel-in-progress: false
+jobs:
+  monitors:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt shapely pyshp openpyxl requests beautifulsoup4
+      - name: Website checker
+        continue-on-error: true
+        run: python3 site_check.py --out data/monitors
+      - name: Skills radar (live job boards) and weekly snapshot
+        continue-on-error: true
+        run: |
+          python3 skills_radar.py --cache raw/jobs --out data/
+          python3 skill_trends.py --snapshot
+          python3 skill_trends.py --history data/skills_history --out data/
+      - name: Local job market (BLS OEWS + Census metro areas)
+        continue-on-error: true
+        run: python3 job_market.py --download --cache raw/job_market --out data/
+      - name: AI-visibility tracker
+        continue-on-error: true
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python3 ai_visibility.py --out data/monitors
+      - name: Rebuild dashboard data
+        run: python3 export_dashboard.py
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data dashboard_data
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "Weekly monitors: $(date -u +%F)"
+          git pull --rebase origin main
+          git push
