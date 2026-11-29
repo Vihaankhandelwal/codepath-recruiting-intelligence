@@ -24,46 +24,6 @@
 "checked": "2026-11-29"
 },
 {
-"severity": "high",
-"check": "dead_apply_link",
-"page": "Courses FAQ",
-"url": "https://www.codepath.org/courses-faq",
-"detail": "\"Who can apply for your courses?\" button has no link (href=\"#\")",
-"checked": "2026-11-29"
-},
-{
-"severity": "high",
-"check": "dead_apply_link",
-"page": "Courses FAQ",
-"url": "https://www.codepath.org/courses-faq",
-"detail": "\"Who can apply to Applied AI Engineering Pathway?\" button has no link (href=\"#\")",
-"checked": "2026-11-29"
-},
-{
-"severity": "high",
-"check": "dead_apply_link",
-"page": "Courses FAQ",
-"url": "https://www.codepath.org/courses-faq",
-"detail": "\"Who can apply to the Technical Interview Prep Pathway?\" button has no link (href=\"#\")",
-"checked": "2026-11-29"
-},
-{
-"severity": "high",
-"check": "dead_apply_link",
-"page": "Courses FAQ",
-"url": "https://www.codepath.org/courses-faq",
-"detail": "\"Who can apply to Cybersecurity (CYB)?\" button has no link (href=\"#\")",
-"checked": "2026-11-29"
-},
-{
-"severity": "high",
-"check": "dead_apply_link",
-"page": "Courses FAQ",
-"url": "https://www.codepath.org/courses-faq",
-"detail": "\"Who can apply to the WEB pathway?\" button has no link (href=\"#\")",
-"checked": "2026-11-29"
-},
-{
 "severity": "low",
 "check": "internal_label",
 "page": "Courses FAQ",
