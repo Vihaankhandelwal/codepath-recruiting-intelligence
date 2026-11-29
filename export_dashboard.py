@@ -12,7 +12,7 @@ OUT.mkdir(exist_ok=True)
 
 def dump(name, df):
     rows = json.loads(df.to_json(orient="records"))
-    (OUT / f"{name}.json").write_text(json.dumps(rows, ensure_ascii=False, indent=0))
+    (OUT / f"{name}.json").write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")) if name == "map" else json.dumps(rows, ensure_ascii=False, indent=0))
     print(f"{name}.json: {len(rows)} rows")
 
 
@@ -154,3 +154,17 @@ if x.exists():   # finer test areas for the extended modules
         a = rows.setdefault(area, {"area": area, "tests": 0, "passed": 0, "skipped": 0})
         a["tests"] += 1; a["passed"] += ok and not skip; a["skipped"] += skip
     dump("tests", pd.DataFrame(list(rows.values())))
+
+# ---------------------------------------------------------------- map of every scored college (for the website hero)
+if (D / "all_scored.csv").exists():
+    a = pd.read_csv(D / "all_scored.csv").dropna(subset=["lat", "lon"])
+    top = set(pd.read_csv(D / "top_targets.csv").unitid) if (D / "top_targets.csv").exists() else set()
+    a = a.assign(rank=a.where(a.partner != 1).opportunity.rank(ascending=False, method="min"))
+    m = pd.DataFrame({"n": a.name, "c": a.city, "s": a.state, "la": a.lat.round(3), "lo": a.lon.round(3),
+                      "o": a.opportunity.fillna(0).round(0), "f": a.fit_score.round(0),
+                      "fl": a.fit_low.round(0), "fh": a.fit_high.round(0), "st": a.stable.fillna(0).astype(int),
+                      "cs": a.cs_students.round(0), "pe": a.pell_share.round(2), "m": a.msi.fillna(0).astype(int),
+                      "y2": a.two_year.astype(int), "pu": a.public.astype(int), "w": a.why.fillna(""),
+                      "r": a["rank"].fillna(0).astype(int), "p": a.partner.fillna(0).astype(int),
+                      "t": a.unitid.isin(top).astype(int)})
+    dump("map", m)

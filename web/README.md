@@ -1,6 +1,6 @@
 # CodePath Recruiting Intelligence: website
 
-A standalone React site that shows every result from the project. It needs no Claude account, no login and no server.
+A standalone React site that shows the project's finished, real-data results. It needs no Claude account, no login and no server.
 
 ## Three ways to use it
 
@@ -17,4 +17,10 @@ Every command first copies the latest results from `../dashboard_data/` (made by
 - **GitHub Pages.** The workflow in `.github/workflows/pages.yml` builds and publishes the site on every push to `main`. Turn it on in the repository under Settings → Pages → Source: GitHub Actions. Pages on a private repository needs a paid or education GitHub plan; on a public repository it is free.
 - **Netlify Drop.** Run `npm run build`, then drag the `dist` folder onto https://app.netlify.com/drop to get a public link in seconds.
 
-Sections marked "simulated" run on synthetic data where the right answer is known. They show that the tool finds that answer; they are not findings about CodePath.
+## What's on the page
+
+CodePath today (sourced 2025 numbers), where to recruit (map, target lists, clusters, states), why the ranking can be trusted, employer skills and pathway coverage, student doubts with matching clips, **Ask the project**, and downloadable deliverables (HubSpot import, target lists, outreach test plan, reminder emails, course-choice survey).
+
+## Ask the project
+
+`src/assistant.js` answers questions in the browser from the bundled datasets plus a short set of sourced public facts about CodePath (impact report, Form 990 via ProPublica, partner announcements). It routes each question to a college, a state, a topic or a written answer, and says so when it doesn't know. There is no language model, API key or server, so it can't invent facts. To add an answer, add an entry to `FAQ` (project) or `CODEPATH` (public facts, with its source link).
