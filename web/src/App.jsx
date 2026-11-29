@@ -3,6 +3,7 @@ import D, { metric, find, fmt, ordinal } from './data'
 import { Stage, Panel, Bars, Table, Tag, Tabs, CollegeMap, C } from './ui'
 import Chat from './Chat'
 import { answer } from './assistant'
+import { TARGETS, kitFor, kitsCsv, kitsMarkdown, findTarget } from './outreach'
 import hubspotCsv from './files/hubspot_import.csv?raw'
 import holdoutCsv from './files/holdout_plan.csv?raw'
 import topCsv from './files/top_targets.csv?raw'
@@ -12,7 +13,7 @@ import surveyMd from './files/choice_survey.md?raw'
 
 if (typeof window !== 'undefined') window.__ask = answer // lets the test script query the assistant
 
-const NAV = [['context', 'CodePath today'], ['where', 'Where to recruit'], ['trust', 'Why trust it'], ['what', 'Skills'], ['doubts', 'Doubts & clips'], ['ask', 'Ask the project'], ['ready', 'Ready to use']]
+const NAV = [['context', 'CodePath today'], ['where', 'Where to recruit'], ['trust', 'Why trust it'], ['what', 'Skills'], ['doubts', 'Doubts & clips'], ['kit', 'Outreach kit'], ['ask', 'Ask the project'], ['ready', 'Ready to use']]
 const SHOWN_TESTS = ['Campus engine', 'Skills radar', 'Clip finder', 'Clip cutting + learning', 'Input checks', 'Command line']
 const IDS = NAV.map((n) => n[0])
 const tests = (D.tests || []).filter((t) => SHOWN_TESTS.includes(t.area))
@@ -49,6 +50,7 @@ export default function App() {
         <Trust />
         <What />
         <Doubts />
+        <Kit />
         <Ask />
         <Ready />
         <footer className="foot">
@@ -201,10 +203,69 @@ function Doubts() {
   )
 }
 
+function Rich({ text }) {
+  return String(text).split(/(\*\*[^*]+\*\*)/g).map((p, i) => (p.startsWith('**') ? <b key={i}>{p.slice(2, -2)}</b> : <span key={i}>{p}</span>))
+}
+function CopyButton({ text, label = 'Copy' }) {
+  const [done, setDone] = useState(false)
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(text) } catch { const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove() }
+    setDone(true); setTimeout(() => setDone(false), 1600)
+  }
+  return <button className="btn small ghost" onClick={copy} aria-live="polite">{done ? 'Copied' : label}</button>
+}
+function Kit() {
+  const [name, setName] = useState(TARGETS[0]?.n || '')
+  const [q, setQ] = useState('')
+  const [tab, setTab] = useState('brief')
+  const s = findTarget(name) || TARGETS[0]
+  const k = s ? kitFor(s) : null
+  const pick = (v) => { const hit = TARGETS.find((t) => t.n.toLowerCase() === v.trim().toLowerCase()); if (hit) { setName(hit.n); setQ('') } else setQ(v) }
+  if (!k) return null
+  const mail = tab === 'dept' ? k.dept : tab === 'career' ? k.career : null
+  return (
+    <Stage id="kit" stage="Outreach kit" question="A ready-to-send pitch for every target college"
+      lede="Pick any of the 2,071 non-partner colleges. You get a one-page brief and two emails, one to the CS department about a for-credit cohort and one asking the career center to list CodePath (the Week 10 pitch kit). Each one is personalized with that college's numbers, its nearest CodePath partner and its regional cluster. Fill the bracketed fields and send.">
+      <div className="kit-pick">
+        <label htmlFor="kit-school" className="kit-label">College</label>
+        <input id="kit-school" list="kit-list" value={q || name} onChange={(e) => pick(e.target.value)} onFocus={(e) => e.target.select()} autoComplete="off" />
+        <datalist id="kit-list">{TARGETS.map((t) => <option key={t.n} value={t.n}>{`#${t.r} · ${t.c}, ${t.s}`}</option>)}</datalist>
+        <div className="kit-quick">{TARGETS.slice(0, 5).map((t) => <button key={t.n} className={`chip${t.n === name ? ' on' : ''}`} onClick={() => { setName(t.n); setQ('') }}>#{t.r} {t.n.replace(/-Main Campus$/, '')}</button>)}</div>
+      </div>
+      <div className="panel kit">
+        <Tabs label="Kit part" value={tab} onChange={setTab} options={[{ v: 'brief', label: 'One-page brief' }, { v: 'dept', label: 'Email to the department' }, { v: 'career', label: 'Email to the career center' }]} />
+        {tab === 'brief' ? (
+          <div className="kit-brief">
+            {k.brief.map((l, i) => (l.startsWith('- ') ? null : <p key={i}><Rich text={l} /></p>)).filter(Boolean).slice(0, 2)}
+            <ul>{k.brief.filter((l) => l.startsWith('- ')).map((l, i) => <li key={i}><Rich text={l.slice(2)} /></li>)}</ul>
+            {k.brief.filter((l) => !l.startsWith('- ')).slice(2).map((l, i) => <p key={i}><Rich text={l} /></p>)}
+            <div className="kit-actions"><CopyButton text={k.brief.join('\n').replace(/\*\*/g, '')} label="Copy brief" /></div>
+          </div>
+        ) : (
+          <div className="kit-mail">
+            <p className="kit-meta"><span>To</span>{mail.to}</p>
+            <p className="kit-meta"><span>Subject</span>{mail.subject}</p>
+            <pre>{mail.body}</pre>
+            <div className="kit-actions">
+              <CopyButton text={`Subject: ${mail.subject}\n\n${mail.body}`} label="Copy email" />
+              <a className="btn small ghost" href={`mailto:?subject=${encodeURIComponent(mail.subject)}&body=${encodeURIComponent(mail.body)}`}>Open in email app</a>
+            </div>
+          </div>
+        )}
+      </div>
+      <div className="kit-bulk">
+        <p>All top 100 at once: the CSV loads into a mail merge or HubSpot sequence, and the document is for reading.</p>
+        <button className="btn small" onClick={() => download('codepath_outreach_kits_top100.csv', kitsCsv(100), 'text/csv')}>Download CSV (100 kits)</button>
+        <button className="btn small ghost" onClick={() => download('codepath_outreach_kits_top100.md', kitsMarkdown(100), 'text/markdown')}>Download document</button>
+      </div>
+    </Stage>
+  )
+}
+
 function Ask() {
   return (
     <Stage id="ask" stage="Ask the project" question="Ask anything about the research"
-      lede="This assistant answers only from the project's data and CodePath's public record, so it can't make things up. It knows all 2,085 colleges, the states and clusters, the skills data, the student doubts, how the model was built and tested, and CodePath's own reported numbers. It runs in your browser, and each answer shows its source.">
+      lede="This assistant answers only from the project's data, the team's 11 weeks of research (SWOT, survey, SEO and AI-visibility audits, website review, content, email and creator plans) and CodePath's public record, so it can't make things up. It knows all 2,085 colleges and can draft an outreach email to any of them. It runs in your browser, and each answer shows its source.">
       <Chat />
     </Stage>
   )
@@ -218,6 +279,7 @@ function download(name, text, type) {
 function Ready() {
   const rows = (t) => Math.max(0, t.trim().split('\n').length - 1)
   const items = [
+    ['Outreach kits for the top 100', 'A one-page brief and two personalized emails (CS department, career center) for each top-100 target, as a mail-merge CSV. Pick any single college in the Outreach kit section above.', 'codepath_outreach_kits_top100.csv', kitsCsv(100), 'text/csv'],
     ['HubSpot import file', `${rows(hubspotCsv)} target colleges as HubSpot companies, each with its web domain, fit and opportunity scores, CS students, mission-list flag and a one-line reason to call.`, 'codepath_hubspot_import.csv', hubspotCsv, 'text/csv'],
     ['Top 100 targets', 'The full ranked list with fit range, stability, CS students, Pell share and minority-serving status.', 'codepath_top_100_targets.csv', topCsv, 'text/csv'],
     ['Top 100 mission-list targets', 'The same ranking, keeping only minority-serving colleges and colleges where 40%+ of students get Pell grants.', 'codepath_top_100_mission_targets.csv', missionCsv, 'text/csv'],

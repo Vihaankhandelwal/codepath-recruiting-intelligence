@@ -159,6 +159,22 @@ tr.pick td { font-weight: 600; background: var(--green-wash); }
 .dl p { margin: 0; color: #34445C; font-size: 15px; max-width: 72ch; }
 ul.plain { margin: 0; padding-left: 18px; } ul.plain li { margin: 0 0 10px; }
 
+/* Outreach kit */
+.kit-pick { display: grid; gap: 10px; margin-bottom: 16px; max-width: 900px; }
+.kit-label { font: 600 14px var(--sans); color: var(--slate); }
+#kit-school { font: 500 18px var(--sans); padding: 12px 14px; border: 1px solid var(--rule); border-radius: 5px; background: #fff; color: var(--ink); max-width: 560px; }
+.kit-quick { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+.panel.kit { max-width: 900px; }
+.kit-brief p, .kit-brief li { font-size: 15.5px; line-height: 1.55; max-width: 76ch; }
+.kit-brief ul { padding-left: 20px; margin: 10px 0 14px; } .kit-brief li { margin: 6px 0; }
+.kit-meta { margin: 0 0 6px; font-size: 15px; } .kit-meta span { display: inline-block; width: 5.5em; color: var(--slate); font-weight: 600; }
+.kit-mail pre, .msg-pre { white-space: pre-wrap; font: 400 15px/1.55 var(--sans); background: var(--chalk); border: 1px solid var(--rule-soft); border-radius: 5px; padding: 16px 18px; margin: 12px 0; max-width: 76ch; }
+.msg-pre { font-size: 14.5px; padding: 12px 14px; }
+.kit-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.kit-bulk { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px; max-width: 900px; }
+.kit-bulk p { margin: 0 12px 0 0; color: #34445C; font-size: 15px; flex: 1 1 320px; }
+
 .foot { border-top: 1px solid var(--rule); margin-top: 64px; padding: 28px 0 64px; color: var(--slate); font-size: 14px; max-width: 90ch; }
 
 @media (max-width: 1000px) {

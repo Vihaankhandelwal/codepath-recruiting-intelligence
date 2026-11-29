@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { answer, SUGGESTIONS } from './assistant'
+import { answer, START } from './assistant'
 
 // Renders the assistant's light markdown: **bold**, "- " bullets and "1. " numbered lines.
 function Rich({ text }) {
@@ -23,6 +23,8 @@ function Reply({ r }) {
         ? <p key={i}><Rich text={b} /></p>
         : b.ordered ? <ol key={i}>{b.items.map((t, j) => <li key={j}><Rich text={t} /></li>)}</ol>
           : <ul key={i}>{b.items.map((t, j) => <li key={j}><Rich text={t} /></li>)}</ul>))}
+      {r.tag && <p className="msg-src">From the team's research: {r.tag}</p>}
+      {r.pre && <pre className="msg-pre">{r.pre}</pre>}
       {r.links?.length > 0 && (
         <p className="msg-src">Source: {r.links.map((l, i) => <span key={l.href}>{i ? ' · ' : ''}<a href={l.href} target="_blank" rel="noreferrer">{l.label}</a></span>)}</p>
       )}
@@ -32,7 +34,7 @@ function Reply({ r }) {
 }
 
 export default function Chat() {
-  const [log, setLog] = useState([{ who: 'bot', r: { text: ['Ask me about any of the 2,085 colleges, a state, CodePath\'s partners, the skills employers want, student doubts, how the model was built, or CodePath itself. Every answer comes from the project\'s data or CodePath\'s public record, with its source.'], followups: SUGGESTIONS.slice(0, 4) } }])
+  const [log, setLog] = useState([{ who: 'bot', r: { text: ['Ask me about any of the 2,085 colleges, a state, the team\'s research from all 11 weeks (survey, SWOT, SEO and AI visibility, website, content, creators), the skills employers want, or CodePath itself. I can also draft an outreach email to any college. Every answer comes from the project\'s data or CodePath\'s public record, with its source.'], followups: START } }])
   const [q, setQ] = useState('')
   const box = useRef(null)
   useEffect(() => { const el = box.current; if (el && log.length > 1) el.scrollTop = el.scrollHeight }, [log])

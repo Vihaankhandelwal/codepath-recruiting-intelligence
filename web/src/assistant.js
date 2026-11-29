@@ -2,6 +2,8 @@
 // No API key, no server, no made-up answers: every reply is built from the datasets bundled with the site,
 // and says where it came from. If it doesn't know, it says so and suggests what it can answer.
 import D, { metric, find, ordinal } from './data'
+import { RESEARCH } from './research'
+import { kitFor } from './outreach'
 
 const nf = new Intl.NumberFormat('en-US')
 const n0 = (v) => nf.format(Math.round(+v))
@@ -31,7 +33,7 @@ const GENERIC = new Set(['university', 'college', 'community', 'of', 'the', 'at'
 const STOP = new Set(['is', 'a', 'an', 'the', 'of', 'what', 'which', 'who', 'how', 'why', 'does', 'do', 'did', 'are', 'for', 'to', 'in', 'on', 'and', 'or', 'it', 'its', 'about', 'me', 'tell', 'should', 'we', 'you', 'your', 'our', 'can', 'there', 'any', 'with', 'be', 'this', 'that', 'from', 'by', 'at', 'as', 'was', 'were', 'i', 'my'])
 
 // topic words that are only a college match when the college's whole name is in the question
-const TOPIC = new Set(['metro', 'mission', 'cluster', 'clusters', 'target', 'targets', 'best', 'top', 'partner', 'partners', 'skills', 'data', 'number', 'pathway', 'jobs', 'cost', 'eastern', 'western', 'northern', 'southern', 'central', 'north', 'south', 'east', 'west', 'national', 'american', 'technology', 'applied', 'career', 'regional', 'new', 'first', 'big', 'team', 'time', 'free', 'work', 'help', 'job', 'next', 'today', 'use', 'score', 'model'])
+const TOPIC = new Set(['metro', 'mission', 'cluster', 'clusters', 'target', 'targets', 'best', 'top', 'partner', 'partners', 'skills', 'data', 'number', 'pathway', 'jobs', 'cost', 'eastern', 'western', 'northern', 'southern', 'central', 'north', 'south', 'east', 'west', 'national', 'american', 'technology', 'applied', 'career', 'regional', 'new', 'first', 'big', 'team', 'time', 'free', 'work', 'help', 'job', 'next', 'today', 'use', 'score', 'model', 'programs', 'program', 'professional', 'online', 'global', 'hear', 'legit', 'social', 'media', 'review'])
 
 export const norm = (s) => String(s).toLowerCase().replace(/&/g, ' and ').replace(/[–—-]/g, ' ').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim()
 const toks = (s) => norm(s).split(' ').filter(Boolean)
@@ -120,7 +122,7 @@ function findState(q) {
 const FAQ = [
   { k: 'what is this project about overview summary purpose', a: ['This project gives CodePath a data-driven answer to "which colleges should we partner with next?", plus the material to win students there.', 'We scored every U.S. public or nonprofit college with a computer science program (2,085 schools) on how much it resembles CodePath\'s current partners and how many students it could reach. We also mapped the skills employers ask for and the doubts that stop students from applying. Everything shown on this site runs on real public data.'] },
   { k: 'who built team made consulting sjsu', a: ['Built by Vihaan Khandelwal (B.S. Data Science, San José State University) as part of the SJSU Marketing Association\'s student consulting engagement with CodePath, Fall 2026.'] },
-  { k: 'data sources where data come from scorecard ipeds job feeds youtube', a: ['College data: the U.S. Department of Education\'s College Scorecard (Nov 2, 2026 release): enrollment, Pell share, first-generation share, CS completions, minority-serving status, location.', 'Partners: the 15 current CodePath partners named in public sources (14 match a school in Scorecard).', 'Skills: 261 early-career tech postings from 27 companies\' public Greenhouse and Lever job boards (Nov 26, 2026).', 'Doubts: our team\'s Fall 2026 student survey (1,316 responses) and AI-answer audit. Clips: YouTube captions of 8 CodePath videos.'] },
+  { k: 'data sources where data come from scorecard ipeds job feeds youtube', a: ['College data: the U.S. Department of Education\'s College Scorecard (Nov 2, 2026 release): enrollment, Pell share, first-generation share, CS completions, minority-serving status, location.', 'Partners: the 15 current CodePath partners named in public sources (14 match a school in Scorecard).', 'Skills: 261 early-career tech postings from 27 companies\' public Greenhouse and Lever job boards (Nov 26, 2026).', 'Doubts: our team\'s Fall 2026 SJSU student survey (about 1,300 responses, directional; 87 verified written answers) and AI-answer audit. Clips: YouTube captions of 8 CodePath videos.'] },
   { k: 'fit score how does model work positive unlabeled learning pu method algorithm', a: ['The fit score (0–100) measures how closely a college resembles CodePath\'s known partners on 7 traits: size, Pell share, first-generation share, CS share, minority-serving status, public/private, and 2-year/4-year.', 'Because a school without a partnership is "unknown", not "no", we use positive-unlabeled learning (Elkan–Noto): partners are the positives and every other school is unlabeled, so the model doesn\'t learn that non-partners are bad fits.'] },
   { k: 'opportunity score ranking how ranked rank', a: ['Opportunity = fit score × estimated CS students. A school ranks high if it looks like a CodePath partner and has many students to reach. The target list is sorted by opportunity, and each school carries a one-line reason.'] },
   { k: 'stable range refits uncertainty bootstrap', a: ['We refit the model on 40 resampled versions of the data. The fit range is the 10th–90th percentile across those refits. "Stable" means the school stays in the top 100 in at least 80% of them: 91 of the top 100 are stable.'] },
@@ -174,12 +176,40 @@ function faqSearch(q, idx = [...FAQ_IDX, ...CP_IDX]) {
 }
 
 // ------------------------------------------------------------------ intents
+// ------------------------------------------------------------------ the team's weekly research (Google Drive deliverables)
+const RS = RESEARCH.map((r) => ({ ...r, tt: new Set(toks(r.t)), ks: new Set([...toks(r.k), ...toks(r.t)].filter((x) => !STOP.has(x) && !['codepath', 'code', 'path'].includes(x))) }))
+const RDF = {}
+for (const r of RS) for (const x of r.ks) RDF[x] = (RDF[x] || 0) + 1
+const ridf = (x) => Math.log(1 + RS.length / (RDF[x] || RS.length))
+function researchSearch(q) {
+  const qt = [...new Set(toks(q).filter((x) => !STOP.has(x) && !['codepath', 'code', 'path', 'students', 'student'].includes(x)))]
+  if (!qt.length) return null
+  let best = null, second = 0
+  for (const r of RS) {
+    let s = 0, hits = 0
+    for (const x of qt) {
+      if (r.ks.has(x)) { s += ridf(x) * (r.tt.has(x) ? 1.5 : 1); hits++ } else if (x.length > 4 && [...r.ks].some((k) => k.length > 4 && (k.startsWith(x) || x.startsWith(k)))) { s += 0.5 * ridf(x); hits++ }
+    }
+    if (!best || s > best.s) { second = best ? best.s : 0; best = { r, s, hits } } else if (s > second) second = s
+  }
+  return best && best.s > 0 ? { ...best, second } : null
+}
+const researchReply = (r) => ({
+  text: r.a,
+  links: (r.links || []).map(([label, href]) => ({ label, href })),
+  tag: `${r.w}: ${r.t}`,
+  followups: RS.filter((x) => x.w === r.w && x.id !== r.id).slice(0, 2).map((x) => `Tell me about ${x.t.toLowerCase()}`).concat(['What did the team do each week?']).slice(0, 3),
+})
+const RESEARCH_WORDS = ['swot', 'strength', 'weakness', 'opportunit', 'threat', 'survey', 'respond', 'seo', 'geo', 'backlink', 'ai visibility', 'chatgpt', 'gemini', 'perplexity', 'google ai', 'overview', 'competitor', 'forage', 'colorstack', 'break through', 'social', 'instagram', 'tiktok', 'youtube', 'linkedin', 'reel', 'shorts', 'content', 'post', 'website', 'site', 'button', 'apply link', 'countdown', 'portal', 'signup', 'sign up', 'waitlist', 'interest list', 'email', 'newsletter', 'creator', 'influencer', 'wikipedia', 'edu', 'career center', 'legit', 'reddit', 'review', 'trust', 'messag', 'position', 'journey', 'funnel', 'friction', 'midpoint', 'week', 'team', 'recommend', 'fact template', 'tracking', 'benchmark', 'channel', 'tech fellow', 'ambassador', 'champion', 'referral', 'enrollment', 'enrolment', 'info session', 'hypothes', 'bots', 'funding mix', 'familiar', 'heard', 'aware', 'knew', 'scam', 'value', 'hear about']
+
 const has = (q, ...words) => words.some((w) => new RegExp(`\\b${w}`, 'i').test(q))
 
+export const START = ['Where should CodePath recruit first?', 'What did the survey find?', 'Is CodePath legit?', 'Write a pitch email to UC Riverside']
 export const SUGGESTIONS = [
   'Where should CodePath recruit first?', 'What did CodePath achieve in 2025?', 'Is Florida International University a target?', 'Best schools in Texas?',
   'Why is Northern Virginia #1?', 'Which skills do employers want most?', 'What stops students from applying?',
   'How do we know the ranking works?', 'What can CodePath use today?',
+  'What did the survey find?', 'How visible is CodePath in ChatGPT and Gemini?', 'Is CodePath legit?', 'Write a pitch email to UC Riverside',
 ]
 
 export function answer(question) {
@@ -188,25 +218,32 @@ export function answer(question) {
   const qn = norm(q)
 
   if (/^(hi|hey|hello|yo|sup|help)\b/.test(qn) || has(qn, 'what can you', 'what do you know')) {
-    return { text: ['Hi! I answer from the project\'s own data only. Ask me about:', '- any of the 2,085 colleges ("Is UC Riverside a target?")', '- a state ("Best schools in Georgia?")', '- regional clusters, CodePath\'s partners, the skills employers want, student doubts and clips', '- how the model works and how we tested it'], followups: SUGGESTIONS.slice(0, 4) }
+    return { text: ['Hi! I answer from the project\'s own data only. Ask me about:', '- any of the 2,085 colleges ("Is UC Riverside a target?")', '- a state ("Best schools in Georgia?")', '- the team\'s research from all 11 weeks: survey, SWOT, SEO and AI visibility, website fixes, content, email and creators', '- regional clusters, CodePath\'s partners, the skills employers want, student doubts and clips', '- an outreach email to any college ("Write a pitch email to UC Riverside")'], followups: START }
   }
 
   const schools = findSchools(q)
   const st = findState(q)
+  const rs = researchSearch(q)
+  const researchy = rs && rs.s >= 3 && has(qn, ...RESEARCH_WORDS.filter((w) => !['recommend', 'team', 'week'].includes(w)))
   if (!schools.length && has(qn, 'partner') && has(qn, 'which', 'who', 'list', 'current', 'existing', 'known', 'how many', 'partners', 'have')) {
     const p = SCHOOLS.filter((s) => s.p)
     return { text: [`We found **15 current CodePath partners** named in public sources; 14 match a college in Scorecard. CodePath reports for-credit cohorts at 65 institutions (2025), so its full list would sharpen every pick:`, ...p.map((s) => `- ${s.n} (${s.s})`)], sources: ['Public CodePath partner announcements'], followups: ['How do we know the ranking works?'] }
   }
-  if (has(qn, 'next step', 'do next', 'should codepath do', 'recommend', 'recommendation', 'what do you need', 'need from')) {
+  if (!researchy && has(qn, 'next step', 'do next', 'should codepath do', 'recommend', 'recommendation', 'what do you need', 'need from')) {
     return { text: ['Our recommendations:', '1. **Start with the top of the mission list.** Use the HubSpot file to work the top targets, beginning with the metro clusters, where one regional deal can bring in several colleges at once (CodePath\'s 2026 roadmap calls for exactly these regional ecosystems).', '2. **Run the outreach test for one term.** Contact half the top targets now and hold the other half, so CodePath can measure how many students targeted outreach adds.', '3. **Answer the top doubts.** Post the reviewed clips for time, getting in and cost, and record short new clips for the doubts with no good match (jobs, non-CS majors).', '4. **Field the course-choice survey** to learn which course changes win the most applicants.', 'Three things from CodePath would make it sharper: its full partner list, its video files for clip cutting, and a yes on the outreach test.'], sources: ['Project findings'], followups: ['Where should CodePath recruit first?', 'What are the regional clusters?'] }
   }
   const qLeft = toks(q).filter((t) => !STOP.has(t) && !['schools', 'colleges', 'targets', 'state'].includes(t))
   const onlyState = st && !schools.length && qLeft.length && qLeft.join(' ') === (ABBR[st] || '').toLowerCase()
   // questions about CodePath itself (mission, impact, funding, courses...) answer from its public record
-  if (!schools.length && has(qn, 'codepath', 'code path', 'they', 'their', 'organization', 'nonprofit', 'founder', 'ceo', 'funding', 'revenue', 'budget', 'donor', 'employees', 'staff', 'eligib', 'who can apply', 'annual report', 'impact report', 'salary', 'alumni', 'milken', 'anthropic', 'claude')
+  if (!schools.length && !researchy && has(qn, 'codepath', 'code path', 'they', 'their', 'organization', 'nonprofit', 'founder', 'ceo', 'funding', 'revenue', 'budget', 'donor', 'employees', 'staff', 'eligib', 'who can apply', 'annual report', 'impact report', 'salary', 'alumni', 'milken', 'anthropic', 'claude')
       && !has(qn, 'target', 'partner with next', 'recruit', 'rank', 'fit score', 'our ', 'model', 'skills? (do|employ)')) {
     const cp = faqSearch(q, CP_IDX) || (toks(q).filter((t) => !STOP.has(t) && !['codepath', 'code', 'path'].includes(t)).length === 0 ? CP_IDX[0] : null)
     if (cp) return { text: cp.a, links: (cp.src || []).map(([label, href]) => ({ label, href })), followups: ['What did CodePath achieve in 2025?', 'How is CodePath funded?', 'Where should CodePath recruit first?'] }
+  }
+
+  // the team's weekly research: answer when the question is clearly about it
+  if (rs && !schools.length && !st && has(qn, ...RESEARCH_WORDS) && rs.s >= 2.2 && rs.hits >= 1 && !has(qn, 'skills? (do|employ)', 'employers? want', 'which skills', 'stop students', 'what stops', 'doubts?', 'clip', 'outreach test', 'test plan', 'holdout', 'hubspot', 'mission list', 'target list', 'download')) {
+    return researchReply(rs.r)
   }
 
   // school and state questions
@@ -227,6 +264,11 @@ export function answer(question) {
     }
   }
 
+  if (schools.length === 1 && !schools[0].p && has(qn, 'email', 'pitch', 'outreach', 'reach out', 'contact', 'write to', 'draft', 'brief', 'kit')) {
+    const k = kitFor(schools[0]); const career = has(qn, 'career')
+    const m = career ? k.career : k.dept
+    return { text: [`Here's a ready-to-send email to the ${career ? 'career center' : 'CS department'} at **${schools[0].n}**. Fill the [bracketed] fields. The Outreach kit section has the full brief and both emails.`], pre: `Subject: ${m.subject}\n\n${m.body}`, sources: ['College Scorecard (Nov 2026)', 'CodePath 2025 impact report'], followups: [career ? `Write a pitch email to ${schools[0].n}` : `Write a career center email to ${schools[0].n}`, `Tell me about ${schools[0].n}`] }
+  }
   if (schools.length === 1) return schoolAnswer(schools[0])
   if (schools.length > 1 && !has(qn, 'top', 'best', 'list')) {
     return {
@@ -265,7 +307,7 @@ export function answer(question) {
     const one = (D.doubts || []).find((d) => (DOUBT_SYN[d.id] || []).some((w) => ` ${qn} `.includes(` ${w}`)))
     if (one) {
       const tag = { good: 'good match', partial: 'usable with a caption', miss: 'no good clip yet; record a short new one' }
-      return { text: [`**"${one.doubt}"**: ${one.evidence}.`, `Best answer in CodePath's videos: ${one.video} at ${one.start} (${tag[one.review] || 'not reviewed'}). ${one.review_note || ''}`, `Where to answer it: ${one.answered_by}.`], links: /^https:\/\//.test(one.link) ? [{ href: one.link, label: `Watch at ${one.start}` }] : [], sources: ['Fall 2026 student survey (1,316 responses)', 'CodePath YouTube captions'], followups: ['What stops students from applying?'] }
+      return { text: [`**"${one.doubt}"**: ${one.evidence}.`, `Best answer in CodePath's videos: ${one.video} at ${one.start} (${tag[one.review] || 'not reviewed'}). ${one.review_note || ''}`, `Where to answer it: ${one.answered_by}.`], links: /^https:\/\//.test(one.link) ? [{ href: one.link, label: `Watch at ${one.start}` }] : [], sources: ['SJSU student survey, Fall 2026 (directional)', 'CodePath YouTube captions'], followups: ['What stops students from applying?'] }
     }
   }
 
@@ -294,12 +336,12 @@ export function answer(question) {
     const ds = D.doubts || []
     const one = ds.find((d) => toks(d.doubt).filter((t) => !STOP.has(t) && t.length > 2).some((t) => ` ${qn} `.includes(` ${t} `)) && !has(qn, 'doubts', 'what stops', 'barriers'))
     const tag = { good: 'good match', partial: 'usable with a caption', miss: 'no good clip yet; record a short new one' }
-    if (one) return { text: [`**"${one.doubt}"**: ${one.evidence}.`, `Best answer in CodePath's videos: ${one.video} at ${one.start} (${tag[one.review] || 'not reviewed'}). ${one.review_note || ''}`, `Where to answer it: ${one.answered_by}.`], links: /^https:\/\//.test(one.link) ? [{ href: one.link, label: `Watch at ${one.start}` }] : [], sources: ['Fall 2026 student survey (1,316 responses)', 'CodePath YouTube captions'] }
-    return { text: ['The doubts that stop students from applying, from our survey and AI-answer audit, with the best clip we found in CodePath\'s own videos:', ...ds.map((d) => `- **${d.doubt}** ${d.evidence}. Clip: ${tag[d.review] || 'not reviewed'}.`)], sources: ['Fall 2026 student survey (1,316 responses)', 'CodePath YouTube captions'], followups: ['Do I have time for this?', 'Is it really free?'] }
+    if (one) return { text: [`**"${one.doubt}"**: ${one.evidence}.`, `Best answer in CodePath's videos: ${one.video} at ${one.start} (${tag[one.review] || 'not reviewed'}). ${one.review_note || ''}`, `Where to answer it: ${one.answered_by}.`], links: /^https:\/\//.test(one.link) ? [{ href: one.link, label: `Watch at ${one.start}` }] : [], sources: ['SJSU student survey, Fall 2026 (directional)', 'CodePath YouTube captions'] }
+    return { text: ['The doubts that stop students from applying, from our survey and AI-answer audit, with the best clip we found in CodePath\'s own videos:', ...ds.map((d) => `- **${d.doubt}** ${d.evidence}. Clip: ${tag[d.review] || 'not reviewed'}.`)], sources: ['SJSU student survey, Fall 2026 (directional)', 'CodePath YouTube captions'], followups: ['Do I have time for this?', 'Is it really free?'] }
   }
 
   if (has(qn, 'today', 'use now', 'ready', 'deliverable', 'download', 'hand', 'give', 'get from')) {
-    return { text: ['Ready to use today (download them in "Ready to use"):', `- **HubSpot import file**: ${n0((D.hubspot || [{}])[0].schools)} target schools with domains, scores and a reason to call`, '- **Holdout plan**: the top 100 targets split into "reach out now" and "hold for one term", to measure what outreach adds', '- **Reminder emails**: one per application step, plus a test version', '- **Student choice survey**: ready to paste into Google Forms', '- **The target map and lists** on this site, refreshable with one command'], followups: ['What do we need from CodePath?'] }
+    return { text: ['Ready to use today (download them in "Ready to use"):', `- **HubSpot import file**: ${n0((D.hubspot || [{}])[0].schools)} target schools with domains, scores and a reason to call`, '- **Holdout plan**: the top 100 targets split into "reach out now" and "hold for one term", to measure what outreach adds', '- **Reminder emails**: one per application step, plus a test version', '- **Student choice survey**: ready to paste into Google Forms', '- **Outreach kits**: a brief plus department and career-center emails for each of the top 100 targets', '- **The target map and lists** on this site, refreshable with one command'], followups: ['What do we need from CodePath?'] }
   }
 
   if (has(qn, 'how many', 'number of', 'count')) {
@@ -320,6 +362,7 @@ export function answer(question) {
 
   const f = faqSearch(q)
   if (f) return { text: f.a, links: (f.src || []).map(([label, href]) => ({ label, href })), sources: f.src ? undefined : ['Project documentation'], followups: SUGGESTIONS.slice(0, 3) }
+  if (rs && rs.s >= 1.6) return researchReply(rs.r)
 
-  return { text: ['I don\'t have an answer for that in the project data. I can answer questions about a specific college or state, the target list, regional clusters, CodePath\'s partners, employer skills, student doubts and clips, and how the model was built and tested.'], followups: SUGGESTIONS.slice(0, 4) }
+  return { text: ['I don\'t have an answer for that in the project data. I can answer questions about a specific college or state, the target list, the team\'s weekly research (survey, SWOT, SEO and AI visibility, website, content, creators), employer skills, student doubts, and how the model was built, or draft an outreach email to a college.'], followups: START }
 }
