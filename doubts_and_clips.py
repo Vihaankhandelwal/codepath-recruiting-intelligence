@@ -5,12 +5,20 @@ Doubts table: the questions that stop students from applying, each with the evid
 behind it (our Fall 2026 survey, n=1,316, and the AI-answer audit) and the asset that
 answers it (new page, email, or clip).
 
-Clip finder: reads YouTube auto-captions (.vtt) of CodePath's own videos, cuts them into
-60-second windows (30 s stride), and ranks windows against each doubt with TF-IDF cosine
-similarity. Output = timestamped candidate clips a person reviews before anything is cut.
-v1 swaps TF-IDF for sentence embeddings + a cross-encoder reranker, per the plan.
+Clip finder v2: reads YouTube auto-captions (.vtt) of CodePath's own videos, cuts them into
+60-second windows (30 s stride) and ranks windows against each doubt.
 
-Usage: python3 doubts_and_clips.py --vtt raw/clips --out data/
+v2 scoring (Phase 2):
+  * Hybrid relevance = 0.5 x BM25-style TF-IDF + 0.5 x sentence-embedding similarity when an
+    ONNX MiniLM model folder is given (--embed-model); TF-IDF only otherwise.
+  * A window must contain an "answer phrase" for the doubt (e.g. "hours a week" for the time
+    doubt) to be marked ready; host logistics ("drop it in the chat", "next question") are penalized.
+  * The excerpt is centered on the answer phrase, so the reviewer sees why it was picked.
+  * Status: "ready to review" (answer phrase + good score), "check first", or "no good clip -
+    record one" when no window says an answer phrase at all.
+A person still watches every clip before anything is cut or posted.
+
+Usage: python3 doubts_and_clips.py --vtt raw/clips --out data/ [--embed-model models/all-MiniLM-L6-v2]
 """
 import argparse
 import re
@@ -66,7 +74,47 @@ ANCHORS = {
     "ai_course": [r"\bfree\b", r"no cost"],   # the AI course doubt is about it being free; query adds AI terms
     "cyber_course": [r"cyber ?security", r"threat", r"\bsoc\b", r"security analyst"],
 }
-WEAK = 0.12   # below this, the candidate is flagged for a person to check first
+READY = 0.35   # hybrid score (0-1, rescaled per doubt) needed for "ready to review"
+FILLER = re.compile(r"(drop (it|that|this) in the chat|next question|let's see|q ?& ?a|we have about \d+ minutes|"
+                    r"thank you so much|welcome everyone|can you hear|i'll take (maybe )?one more)", re.I)
+
+
+def embed(texts, model_dir):
+    """Mean-pooled MiniLM sentence embeddings via ONNX Runtime (no PyTorch needed).
+    model_dir holds model.onnx and tokenizer.json from sentence-transformers/all-MiniLM-L6-v2."""
+    import onnxruntime as ort
+    from tokenizers import Tokenizer
+    tok = Tokenizer.from_file(str(Path(model_dir) / "tokenizer.json"))
+    tok.enable_truncation(256); tok.enable_padding()
+    sess = ort.InferenceSession(str(Path(model_dir) / "model.onnx"))
+    names = {i.name for i in sess.get_inputs()}
+    vecs = []
+    for i in range(0, len(texts), 64):
+        enc = tok.encode_batch(list(texts[i:i + 64]))
+        ids = np.array([e.ids for e in enc]); mask = np.array([e.attention_mask for e in enc])
+        feed = {"input_ids": ids, "attention_mask": mask}
+        if "token_type_ids" in names:
+            feed["token_type_ids"] = np.zeros_like(ids)
+        h = sess.run(None, feed)[0]
+        v = (h * mask[..., None]).sum(1) / mask.sum(1, keepdims=True)
+        vecs.append(v / np.linalg.norm(v, axis=1, keepdims=True))
+    return np.vstack(vecs)
+
+
+def excerpt_around(text, anchors, n=45):
+    words = text.split()
+    for p in anchors:
+        m = p.search(text)
+        if m:
+            k = len(text[:m.start()].split())
+            lo = max(0, k - n // 3)
+            return ("... " if lo else "") + " ".join(words[lo:lo + n]) + " ..."
+    return " ".join(words[:n]) + " ..."
+
+
+def rescale(x):
+    lo, hi = np.percentile(x, 5), x.max()
+    return np.clip((x - lo) / (hi - lo + 1e-9), 0, 1)
 
 TS = re.compile(r"(\d+):(\d{2}):(\d{2})\.\d{3} -->")
 
@@ -102,6 +150,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--vtt", default="raw/clips")
     ap.add_argument("--out", default="data/")
+    ap.add_argument("--embed-model", help="folder with model.onnx + tokenizer.json (all-MiniLM-L6-v2)")
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(exist_ok=True, parents=True)
 
@@ -113,13 +162,26 @@ def main():
         vid = f.name.split(".")[0]
         for s, e, txt in windows(parse_vtt(f)):
             rows.append({"video": vid, "start": s, "end": e, "text": txt})
-    win = pd.DataFrame(rows)
+    win = pd.DataFrame(rows, columns=["video", "start", "end", "text"])
+    if win.empty:
+        raise SystemExit(f"No caption windows found in {a.vtt} (expected *.en.vtt files). Download captions first, "
+                         "e.g. yt-dlp --skip-download --write-auto-subs --sub-langs en <video url>")
     print(f"{win.video.nunique()} videos, {len(win):,} transcript windows")
 
     vec = TfidfVectorizer(stop_words="english", ngram_range=(1, 2), sublinear_tf=True, min_df=2)
     W = vec.fit_transform(win.text)
     Q = vec.transform(doubts["doubt"] + " " + doubts["query"])
     sim = cosine_similarity(Q, W)
+    if a.embed_model:
+        E = embed(list(win.text), a.embed_model)
+        qe = embed(list(doubts["doubt"] + " " + doubts["query"]), a.embed_model)
+        sim = np.vstack([0.5 * rescale(sim[i]) + 0.5 * rescale(qe[i] @ E.T) for i in range(len(doubts))])
+        print("Scoring: hybrid TF-IDF + MiniLM embeddings")
+    else:
+        sim = np.vstack([rescale(r) for r in sim])
+        print("Scoring: TF-IDF (pass --embed-model for the hybrid)")
+    filler = np.array([len(FILLER.findall(t)) for t in win.text])
+    sim = sim - 0.08 * np.minimum(filler, 3)
 
     picks = []
     for i, d in doubts.iterrows():
@@ -137,11 +199,13 @@ def main():
                 break
         for rank, r in enumerate(chosen, 1):
             sc = round(float(sim[i][r.name]), 3)
-            picks.append({"doubt_id": d.id, "doubt": d.doubt, "rank": rank, "score": sc,
-                          "status": "strong" if sc >= WEAK else "weak - check first",
+            anchored = bool(has[r.name])
+            status = ("ready to review" if anchored and sc >= READY else
+                      "check first" if anchored else "no good clip - record one")
+            picks.append({"doubt_id": d.id, "doubt": d.doubt, "rank": rank, "score": sc, "status": status,
                           "video": TITLES.get(r.video, r.video), "start": f"{r.start // 60}:{r.start % 60:02d}",
                           "link": f"https://youtu.be/{r.video}?t={r.start}",
-                          "excerpt": " ".join(r.text.split()[:45]) + " ..."})
+                          "excerpt": excerpt_around(r.text, anchors)})
     picks = pd.DataFrame(picks)
     picks.to_csv(out / "clip_candidates.csv", index=False)
     for d, g in picks[picks["rank"] == 1].groupby("doubt", sort=False):

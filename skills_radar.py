@@ -35,7 +35,7 @@ LEVER = ["palantir", "spotify", "plaid", "rippling", "attentive", "zoox", "krake
 
 EARLY = re.compile(r"\b(?:intern(?:ship)?|new grad|new graduate|university grad|graduate|early career|entry[- ]level|"
                    r"apprentice|junior|campus|co-?op)\b", re.I)
-TECH = re.compile(r"(engineer|developer|software|data|machine learning|\bml\b|\bai\b|security|cyber|analyst|"
+TECH = re.compile(r"(?:engineer|developer|software|data|machine learning|\bml\b|\bai\b|security|cyber|analyst|"
                   r"scientist|ios|android|mobile|frontend|front-end|backend|back-end|full[- ]stack|devops|sre)", re.I)
 
 # Skill dictionary: canonical skill -> patterns. Grouped so related spellings count once.

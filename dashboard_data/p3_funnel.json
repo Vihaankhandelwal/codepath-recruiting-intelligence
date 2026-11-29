@@ -1,0 +1,32 @@
+[
+{
+"stage": "started",
+"applicants": 4000,
+"share_of_started": 1.0,
+"step_conversion": 1.0
+},
+{
+"stage": "submitted",
+"applicants": 1871,
+"share_of_started": 0.468,
+"step_conversion": 0.468
+},
+{
+"stage": "assessment",
+"applicants": 1131,
+"share_of_started": 0.283,
+"step_conversion": 0.604
+},
+{
+"stage": "admitted",
+"applicants": 559,
+"share_of_started": 0.14,
+"step_conversion": 0.494
+},
+{
+"stage": "enrolled",
+"applicants": 343,
+"share_of_started": 0.086,
+"step_conversion": 0.614
+}
+]

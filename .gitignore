@@ -2,5 +2,7 @@ raw/
 __pycache__/
 *.pyc
 .DS_Store
-data/all_scored.csv
 data/campus_table.csv
+data/demo/
+tests/results.xml
+.pytest_cache/

@@ -1,0 +1,15 @@
+[
+{
+"variant": "variant",
+"control_rate": 0.5495,
+"variant_rate": 0.6095,
+"lift_pts": 6.0,
+"ci95_low_pts": 2.51,
+"ci95_high_pts": 9.48,
+"p_value": "0.0008",
+"p_beats_control": 0.999,
+"unsub_control": 0.0078,
+"unsub_variant": 0.0091,
+"call": "ship variant"
+}
+]

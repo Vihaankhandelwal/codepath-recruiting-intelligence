@@ -1,0 +1,14 @@
+[
+{
+"treat_mean": 4.335,
+"holdout_mean": 3.019,
+"lift": 1.316,
+"ci90_low": 0.954,
+"ci90_high": 1.686,
+"p_value": 0.0001,
+"p_value_text": "<0.0001",
+"schools_treat": 60,
+"schools_holdout": 60,
+"true_lift": 1.2
+}
+]

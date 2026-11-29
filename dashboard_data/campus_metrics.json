@@ -1,0 +1,50 @@
+[
+{
+"metric": "schools",
+"value": 2085.0
+},
+{
+"metric": "partners_matched",
+"value": 11.0
+},
+{
+"metric": "msi_schools",
+"value": 670.0
+},
+{
+"metric": "pu_c",
+"value": 0.04
+},
+{
+"metric": "recovery_median_v2",
+"value": 0.943
+},
+{
+"metric": "recovery_p10_v2",
+"value": 0.888
+},
+{
+"metric": "recovery_p90_v2",
+"value": 0.989
+},
+{
+"metric": "recovery_median_fit_x_size",
+"value": 0.978
+},
+{
+"metric": "recovery_median_raw_cs_share",
+"value": 0.943
+},
+{
+"metric": "recovery_median_baseline_cs_size",
+"value": 0.975
+},
+{
+"metric": "loo_small_partners_fit_minus_size_pts",
+"value": 12.0
+},
+{
+"metric": "stable_in_top100",
+"value": 91.0
+}
+]

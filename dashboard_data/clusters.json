@@ -1,0 +1,92 @@
+[
+{
+"cluster": "New Brunswick, NJ area",
+"states": "NJ/NY",
+"schools": 28,
+"cs_students": 35266,
+"opportunity": 31943.3,
+"msi_schools": 20,
+"members": "Rutgers University-New Brunswick; New York University; CUNY New York City College of Technology; CUNY Borough of Manhattan Community College; CUNY Hunter College; CUNY Bernard M Baruch College; Stony Brook University; CUNY Queens College"
+},
+{
+"cluster": "Annandale, VA area",
+"states": "MD/VA",
+"schools": 12,
+"cs_students": 33336,
+"opportunity": 31046.8,
+"msi_schools": 6,
+"members": "Northern Virginia Community College; University of Maryland-College Park; George Mason University; University of Maryland-Baltimore County; Montgomery College; Towson University; Prince George's Community College; Anne Arundel Community College"
+},
+{
+"cluster": "Irvine, CA area",
+"states": "CA",
+"schools": 17,
+"cs_students": 22059,
+"opportunity": 20964.6,
+"msi_schools": 16,
+"members": "University of California-Irvine; California State University-Fullerton; California State University-Northridge; California State Polytechnic University-Pomona; University of California-Riverside; California State University-Long Beach; California State University-San Bernardino; Mt San Antonio College"
+},
+{
+"cluster": "Richardson, TX area",
+"states": "TX",
+"schools": 5,
+"cs_students": 20834,
+"opportunity": 19344.0,
+"msi_schools": 3,
+"members": "The University of Texas at Dallas; Collin County Community College District; Tarrant County College District; Dallas College; The University of Texas at Arlington"
+},
+{
+"cluster": "Berkeley, CA area",
+"states": "CA",
+"schools": 8,
+"cs_students": 15236,
+"opportunity": 14154.8,
+"msi_schools": 6,
+"members": "University of California-Berkeley; Diablo Valley College; Stanford University; City College of San Francisco; San Francisco State University; San Jose State University; De Anza College; California State University-East Bay"
+},
+{
+"cluster": "Boston, MA area",
+"states": "MA",
+"schools": 11,
+"cs_students": 15062,
+"opportunity": 12142.8,
+"msi_schools": 1,
+"members": "Northeastern University; Boston University; Berklee College of Music; Massachusetts Institute of Technology; Bunker Hill Community College; University of Massachusetts-Lowell; University of Massachusetts-Boston; Wentworth Institute of Technology"
+},
+{
+"cluster": "Tempe, AZ area",
+"states": "AZ",
+"schools": 6,
+"cs_students": 10636,
+"opportunity": 9801.3,
+"msi_schools": 5,
+"members": "Arizona State University Campus Immersion; Grand Canyon University; Mesa Community College; Glendale Community College; Phoenix College; Chandler-Gilbert Community College"
+},
+{
+"cluster": "Chicago, IL area",
+"states": "IL",
+"schools": 10,
+"cs_students": 10977,
+"opportunity": 9561.3,
+"msi_schools": 7,
+"members": "University of Illinois Chicago; College of DuPage; DePaul University; Joliet Junior College; Illinois Institute of Technology; Northwestern University; Moraine Valley Community College; Northeastern Illinois University"
+},
+{
+"cluster": "Houston, TX area",
+"states": "TX",
+"schools": 6,
+"cs_students": 9320,
+"opportunity": 8795.0,
+"msi_schools": 5,
+"members": "University of Houston; Houston City College; San Jacinto Community College; University of Houston-Downtown; University of Houston-Clear Lake; Rice University"
+},
+{
+"cluster": "Orlando, FL area",
+"states": "FL",
+"schools": 3,
+"cs_students": 8667,
+"opportunity": 8476.6,
+"msi_schools": 3,
+"members": "Valencia College; University of Central Florida; Seminole State College of Florida"
+}
+]

@@ -1,0 +1,13 @@
+unitid,size_band,arm,enrollments_per_100_cs
+100000,small,treat,1.8
+100001,mid,holdout,2.3
+100002,large,treat,4.3
+100003,small,holdout,3.5
+100004,mid,treat,1.8
+100005,large,holdout,3.0
+100006,small,treat,3.2
+100007,mid,holdout,2.1
+100008,large,treat,4.1
+100009,small,holdout,1.9
+100010,mid,treat,2.9
+100011,large,holdout,3.3

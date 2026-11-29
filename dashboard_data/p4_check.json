@@ -1,0 +1,11 @@
+[
+{
+"rank_corr_markov_vs_truth": 0.429,
+"rank_corr_exposure_vs_truth": 0.943,
+"avg_error_markov": 0.0665,
+"avg_error_exposure": 0.0252,
+"holdout_true_lift": 1.2,
+"holdout_estimated_lift": 1.316,
+"holdout_ci90": "0.954 to 1.686"
+}
+]

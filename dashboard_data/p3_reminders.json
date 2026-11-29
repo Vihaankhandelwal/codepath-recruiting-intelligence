@@ -1,0 +1,18 @@
+[
+{
+"rule_id": "deadline_7",
+"reminders": 2080
+},
+{
+"rule_id": "do_assessment_2",
+"reminders": 466
+},
+{
+"rule_id": "confirm_spot",
+"reminders": 173
+},
+{
+"rule_id": "do_assessment",
+"reminders": 166
+}
+]

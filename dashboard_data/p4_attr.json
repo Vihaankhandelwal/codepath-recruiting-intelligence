@@ -1,0 +1,74 @@
+[
+{
+"channel": "email",
+"removal_effect": 0.5048,
+"markov_share": 0.2652,
+"markov_enrollments": 220.4,
+"last_touch_enrollments": 236,
+"share_low": 0.2545,
+"share_high": 0.2765,
+"lift_per_exposed_pts": 5.38,
+"exposure_share": 0.2852,
+"true_share": 0.3093
+},
+{
+"channel": "instagram",
+"removal_effect": 0.3869,
+"markov_share": 0.2032,
+"markov_enrollments": 168.9,
+"last_touch_enrollments": 169,
+"share_low": 0.1935,
+"share_high": 0.2124,
+"lift_per_exposed_pts": 4.1,
+"exposure_share": 0.1621,
+"true_share": 0.0928
+},
+{
+"channel": "organic_search",
+"removal_effect": 0.3163,
+"markov_share": 0.1662,
+"markov_enrollments": 138.1,
+"last_touch_enrollments": 128,
+"share_low": 0.1571,
+"share_high": 0.1756,
+"lift_per_exposed_pts": 3.66,
+"exposure_share": 0.1143,
+"true_share": 0.1082
+},
+{
+"channel": "career_center",
+"removal_effect": 0.2796,
+"markov_share": 0.1469,
+"markov_enrollments": 122.1,
+"last_touch_enrollments": 114,
+"share_low": 0.1387,
+"share_high": 0.1554,
+"lift_per_exposed_pts": 6.35,
+"exposure_share": 0.1689,
+"true_share": 0.1856
+},
+{
+"channel": "tech_fellow",
+"removal_effect": 0.2684,
+"markov_share": 0.141,
+"markov_enrollments": 117.2,
+"last_touch_enrollments": 125,
+"share_low": 0.1306,
+"share_high": 0.1493,
+"lift_per_exposed_pts": 9.82,
+"exposure_share": 0.2228,
+"true_share": 0.2577
+},
+{
+"channel": "ai_answer",
+"removal_effect": 0.1475,
+"markov_share": 0.0775,
+"markov_enrollments": 64.4,
+"last_touch_enrollments": 59,
+"share_low": 0.0705,
+"share_high": 0.0852,
+"lift_per_exposed_pts": 3.38,
+"exposure_share": 0.0467,
+"true_share": 0.0464
+}
+]

@@ -1,0 +1,2 @@
+rank_corr_markov_vs_truth,rank_corr_exposure_vs_truth,avg_error_markov,avg_error_exposure,holdout_true_lift,holdout_estimated_lift,holdout_ci90
+0.429,0.943,0.0665,0.0252,1.2,1.316,0.954 to 1.686

@@ -1,0 +1,44 @@
+[
+{
+"area": "Campus engine",
+"tests": 13,
+"passed": 13,
+"skipped": 0
+},
+{
+"area": "Command line",
+"tests": 5,
+"passed": 5,
+"skipped": 0
+},
+{
+"area": "Clip finder",
+"tests": 3,
+"passed": 3,
+"skipped": 0
+},
+{
+"area": "Phase 3 reminders and tests",
+"tests": 13,
+"passed": 13,
+"skipped": 0
+},
+{
+"area": "Phase 4 attribution",
+"tests": 7,
+"passed": 7,
+"skipped": 0
+},
+{
+"area": "Skills radar",
+"tests": 3,
+"passed": 3,
+"skipped": 0
+},
+{
+"area": "Input checks",
+"tests": 12,
+"passed": 12,
+"skipped": 0
+}
+]

@@ -1,0 +1,18 @@
+[
+{
+"method": "Random order",
+"median_percentile": 0.5
+},
+{
+"method": "Fit model",
+"median_percentile": 0.943
+},
+{
+"method": "Biggest CS program first",
+"median_percentile": 0.975
+},
+{
+"method": "Fit × size (target list)",
+"median_percentile": 0.978
+}
+]

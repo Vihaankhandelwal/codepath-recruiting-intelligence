@@ -1,0 +1,68 @@
+[
+{
+"partner": "Merritt College",
+"fit_percentile_when_hidden": 55.8,
+"cs_size_percentile": 44.4,
+"fit_minus_size": 11.4
+},
+{
+"partner": "Johnson C Smith University",
+"fit_percentile_when_hidden": 75.4,
+"cs_size_percentile": 51.5,
+"fit_minus_size": 23.9
+},
+{
+"partner": "Howard University",
+"fit_percentile_when_hidden": 89.6,
+"cs_size_percentile": 78.5,
+"fit_minus_size": 11.1
+},
+{
+"partner": "Bowie State University",
+"fit_percentile_when_hidden": 95.5,
+"cs_size_percentile": 85.4,
+"fit_minus_size": 10.1
+},
+{
+"partner": "California State University-Monterey Bay",
+"fit_percentile_when_hidden": 93.2,
+"cs_size_percentile": 89.5,
+"fit_minus_size": 3.7
+},
+{
+"partner": "Texas State University",
+"fit_percentile_when_hidden": 98.7,
+"cs_size_percentile": 96.7,
+"fit_minus_size": 2.0
+},
+{
+"partner": "New Jersey Institute of Technology",
+"fit_percentile_when_hidden": 99.7,
+"cs_size_percentile": 98.2,
+"fit_minus_size": 1.5
+},
+{
+"partner": "Miami Dade College",
+"fit_percentile_when_hidden": 95.2,
+"cs_size_percentile": 98.2,
+"fit_minus_size": -3.0
+},
+{
+"partner": "Florida International University",
+"fit_percentile_when_hidden": 99.5,
+"cs_size_percentile": 98.8,
+"fit_minus_size": 0.7
+},
+{
+"partner": "University of North Carolina at Charlotte",
+"fit_percentile_when_hidden": 87.6,
+"cs_size_percentile": 98.9,
+"fit_minus_size": -11.3
+},
+{
+"partner": "Georgia State University",
+"fit_percentile_when_hidden": 99.9,
+"cs_size_percentile": 99.3,
+"fit_minus_size": 0.6
+}
+]

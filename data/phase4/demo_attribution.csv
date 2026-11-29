@@ -1,0 +1,7 @@
+channel,removal_effect,markov_share,markov_enrollments,last_touch_enrollments,share_low,share_high,lift_per_exposed_pts,exposure_share,true_share
+email,0.5048,0.2652,220.4,236,0.2545,0.2765,5.38,0.2852,0.3093
+instagram,0.3869,0.2032,168.9,169,0.1935,0.2124,4.1,0.1621,0.0928
+organic_search,0.3163,0.1662,138.1,128,0.1571,0.1756,3.66,0.1143,0.1082
+career_center,0.2796,0.1469,122.1,114,0.1387,0.1554,6.35,0.1689,0.1856
+tech_fellow,0.2684,0.141,117.2,125,0.1306,0.1493,9.82,0.2228,0.2577
+ai_answer,0.1475,0.0775,64.4,59,0.0705,0.0852,3.38,0.0467,0.0464

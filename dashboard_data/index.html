@@ -34,22 +34,34 @@
 .ri a{color:inherit}
 .ri details{margin-top:var(--cds-gap-xl);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
 .ri .err{color:var(--color-bad);font-size:var(--cds-font-size-caption)}
+.ri .eyebrow{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-fg-muted);margin-bottom:4px;font-weight:var(--cds-font-weight-medium)}
+.ri .sec{padding-top:var(--cds-gap-lg);border-top:1px solid var(--color-border-line)}
+.ri .sec > h2{font-family:var(--font-anthropic-serif);font-weight:400;font-size:calc(var(--cds-font-size-heading) * 1.25)}
+.ri .kpis .card{border-top:3px solid var(--cds-chart-reference, var(--color-border-line))}
+.ri .card h2{font-size:var(--cds-font-size-body)}
+.ri .demo{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:400;vertical-align:middle;border:1px solid var(--color-warn);color:var(--color-warn)}
+.ri .three{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--cds-gap-lg)}
+.ri .mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:var(--cds-gap-sm);margin-bottom:var(--cds-gap-md)}
+.ri .mini .big{font-size:var(--cds-font-size-heading)}
+.ri .tag.bad{color:var(--color-bad)}
+.ri .bars.short{min-height:120px}
 </style>
 
 <div class="ri">
-  <h1 id="title">Where to recruit, what to say, and which doubts to answer</h1>
-  <p class="lede" id="takeaway">Phase 1 of the merged CodePath project, built on public data only. CodePath's known partners get a median fit score of <b data-draw="pm" data-source="partner_median" class="dash-skeleton">—</b> out of 100, so the ranking recognizes what a CodePath school looks like. The top new campus on the mission list is <b data-draw="topname" class="dash-skeleton">—</b>.</p>
+  <h1 id="title">CodePath Recruiting Intelligence: where to recruit, what to say, how to remind, and what worked</h1>
+  <p class="lede" id="takeaway">When known CodePath partners are hidden from the model, the target list still ranks them at the <b data-draw="rec_opp" data-source="recovery" data-field="median_percentile" data-where="method=Fit%20%C3%97%20size%20(target%20list)" class="dash-skeleton">—</b> percentile of 2,085 schools, and <b data-draw="stable" data-source="campus_metrics" data-field="value" data-where="metric=stable_in_top100" class="dash-skeleton">—</b> of the top 100 targets hold their place across 40 refits. <b data-draw="tests_line" data-source="tests_passed" class="dash-skeleton">—</b> automated tests pass. Phases 3 and 4 are shown on demo data with a known answer until CodePath shares its own.</p>
 
   <div class="kpis" id="kpis">
-    <div class="card" id="k-schools"><div class="big dash-skeleton" data-draw="k_schools" data-source="schools_total">—</div><div class="lab">U.S. schools with CS programs scored</div></div>
-    <div class="card" id="k-partners"><div class="big dash-skeleton" data-draw="k_partners" data-source="partner_median">—</div><div class="lab">Median fit score of CodePath's 11 known partners (a good model puts them near 100)</div></div>
-    <div class="card" id="k-postings"><div class="big dash-skeleton" data-draw="k_postings" data-source="postings" data-field="postings" data-row="0">—</div><div class="lab">Early-career tech job postings read</div></div>
-    <div class="card" id="k-companies"><div class="big dash-skeleton" data-draw="k_companies" data-source="postings" data-field="companies" data-row="0">—</div><div class="lab">Companies those postings come from</div></div>
+    <div class="card" id="k-schools"><div class="big dash-skeleton" data-draw="k_schools" data-source="campus_metrics" data-field="value" data-where="metric=schools">—</div><div class="lab">U.S. colleges with CS programs scored</div></div>
+    <div class="card" id="k-msi"><div class="big dash-skeleton" data-draw="k_msi" data-source="campus_metrics" data-field="value" data-where="metric=msi_schools">—</div><div class="lab">of them minority-serving</div></div>
+    <div class="card" id="k-hubspot"><div class="big dash-skeleton" data-draw="k_hubspot" data-source="hubspot" data-field="schools" data-row="0">—</div><div class="lab">schools in the HubSpot import file, each with a web domain</div></div>
+    <div class="card" id="k-tests"><div class="big dash-skeleton" data-draw="k_tests" data-source="tests_passed">—</div><div class="lab">automated tests passing</div></div>
   </div>
 
   <section class="sec" id="where">
+    <span class="eyebrow">01 · Where</span>
     <h2>Where: campuses to approach next</h2>
-    <p class="sub">Opportunity = fit score × CS students the school has. Fit is learned from schools CodePath already partners with (positive-unlabeled learning on College Scorecard data). For-profit and adult/online-focused schools are left out. The mission list keeps only minority-serving schools or schools where at least 40% of students get Pell grants.</p>
+    <p class="sub">Opportunity = fit × estimated CS students. Fit is learned from CodePath's known partners (positive-unlabeled learning on College Scorecard, Nov 2026). The range is the 10th–90th percentile of the fit score across 40 refits; "stable" means the school stays in the top 100 in at least 80% of them. The mission list keeps minority-serving schools and schools where 40%+ of students get Pell grants.</p>
     <div class="two">
       <div class="card" id="targets-card">
         <div class="tabs" role="group" aria-label="Which list">
@@ -58,18 +70,48 @@
         </div>
         <div class="bars dash-skeleton" id="targets-chart" data-draw="targets" data-source="targets" role="list" aria-label="Top 12 campuses by opportunity"></div>
       </div>
-      <div class="card" id="states-card">
-        <h2>Where they cluster</h2>
-        <p class="sub">States holding the most opportunity among the top 200 non-partner schools: candidates for a regional or state-system deal.</p>
-        <div class="scroll"><table data-source="states" data-row-key="state" id="states-table">
-          <thead><tr><th data-field="state">State</th><th class="n" data-field="schools">Schools</th><th class="n" data-field="cs_students">CS students</th></tr></thead>
-          <tbody data-draw="states"></tbody>
-        </table></div>
+      <div>
+        <div class="card" id="clusters-card">
+          <h2>Metro clusters for a regional deal</h2>
+          <p class="sub">Groups of 3+ top-300 schools within 35 km of each other.</p>
+          <div class="scroll"><table data-source="clusters" data-row-key="cluster" id="clusters-table">
+            <thead><tr><th data-field="cluster">Area</th><th class="n" data-field="schools">Schools</th><th class="n" data-field="msi_schools">MSI</th><th class="n" data-field="cs_students">CS students</th></tr></thead>
+            <tbody data-draw="clusters"></tbody>
+          </table></div>
+        </div>
+        <div class="card" id="states-card" style="margin-top:var(--cds-gap-lg)">
+          <h2>By state</h2>
+          <p class="sub">Opportunity among the top 200 non-partner schools.</p>
+          <div class="scroll"><table data-source="states" data-row-key="state" id="states-table">
+            <thead><tr><th data-field="state">State</th><th class="n" data-field="schools">Schools</th><th class="n" data-field="cs_students">CS students</th></tr></thead>
+            <tbody data-draw="states"></tbody>
+          </table></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="trust">
+    <span class="eyebrow">01 · Where — model check</span>
+    <h2>How far to trust the campus ranking</h2>
+    <p class="sub">Known partners are hidden from training and the test checks where they land; this is repeated over 20 random splits. Size alone already finds most known partners, because most are big CS schools. The fit score earns its place at smaller schools: hidden one at a time, the smaller partners rank <b data-draw="loo_small" data-source="campus_metrics" data-field="value" data-where="metric=loo_small_partners_fit_minus_size_pts" class="dash-skeleton">—</b> points higher on fit than on size.</p>
+    <div class="two">
+      <div class="card" id="recovery-card">
+        <h2>Where hidden partners land (median percentile)</h2>
+        <div class="bars short dash-skeleton" id="recovery-chart" data-draw="recovery" data-source="recovery" role="list" aria-label="Median percentile of hidden partners by ranking method"></div>
+      </div>
+      <div class="card scroll" id="loo-card">
+        <h2>Each partner hidden on its own</h2>
+        <table data-source="loo" data-row-key="partner" id="loo-table">
+          <thead><tr><th data-field="partner">Partner</th><th class="n" data-field="fit_percentile_when_hidden">Fit pct.</th><th class="n" data-field="cs_size_percentile">Size pct.</th><th class="n" data-field="fit_minus_size">Gain</th></tr></thead>
+          <tbody data-draw="loo"></tbody>
+        </table>
       </div>
     </div>
   </section>
 
   <section class="sec" id="what">
+    <span class="eyebrow">02 · What</span>
     <h2>What: skills employers ask early-career hires for</h2>
     <p class="sub">Share of internship and new-grad tech postings that mention each skill. Soft skills such as communication (in almost every posting) are left out.</p>
     <div class="two">
@@ -88,8 +130,9 @@
   </section>
 
   <section class="sec" id="doubts">
+    <span class="eyebrow">02 · What — student doubts</span>
     <h2>Which doubts to answer, and the clip that answers each</h2>
-    <p class="sub">Each doubt comes from our student survey or AI-answer audit. The clip is the best one-minute moment the clip finder found in CodePath's own videos. A person watches every clip before anything is cut or posted; "check first" means the match is weak.</p>
+    <p class="sub">Each doubt comes from our student survey or AI-answer audit. The clip is the best one-minute moment found in CodePath's own videos. A person watches every clip before anything is cut or posted. "Likely miss" marks a v1 pick that the v2 matcher's answer-phrase rule would reject; those need a rerun on fresh captions.</p>
     <div class="card scroll" id="doubts-card">
       <table id="doubts-table" data-source="doubts" data-row-key="id">
         <thead><tr><th data-field="doubt">Doubt</th><th data-field="evidence">Evidence</th><th data-field="answered_by">Answered by</th><th data-field="video">Best clip</th><th data-field="status">Match</th></tr></thead>
@@ -98,25 +141,80 @@
     </div>
   </section>
 
+  <section class="sec" id="phase3">
+    <span class="eyebrow">03 · How</span>
+    <h2>How: reminders and A/B tests <span class="demo">demo data</span></h2>
+    <p class="sub">A synthetic funnel of 4,000 applicants shows what the tool produces. Reminders follow where each applicant stopped, with at most one every 2 days and 5 per term, none to anyone who unsubscribed or enrolled. Test groups come from a hash of the applicant ID, so a rerun never moves anyone.</p>
+    <div class="three">
+      <div class="card" id="funnel-card">
+        <h2>Funnel</h2>
+        <div class="bars short dash-skeleton" id="funnel-chart" data-draw="funnel" data-source="p3_funnel" role="list" aria-label="Applicants reaching each stage"></div>
+      </div>
+      <div class="card" id="reminders-card">
+        <h2>Today's reminders by rule</h2>
+        <div class="bars short dash-skeleton" id="reminders-chart" data-draw="reminders" data-source="p3_reminders" role="list" aria-label="Reminders planned today by rule"></div>
+      </div>
+      <div class="card" id="kit-card">
+        <h2>Is the test kit honest?</h2>
+        <div class="mini">
+          <div><div class="big dash-skeleton" data-draw="kit_fa" data-source="p3_kit" data-field="false_alarm_rate" data-row="0">—</div><div class="lab">false alarms when nothing changed (target 5%)</div></div>
+          <div><div class="big dash-skeleton" data-draw="kit_pw" data-source="p3_kit" data-field="power" data-row="0">—</div><div class="lab">real lifts caught (target 80%)</div></div>
+          <div><div class="big dash-skeleton" data-draw="kit_n" data-source="p3_kit" data-field="per_group" data-row="0">—</div><div class="lab">applicants per group to detect +5 pts on a 55% step</div></div>
+        </div>
+        <p class="sub">Sample readout: <b data-draw="readout" data-source="p3_readout" class="dash-skeleton">—</b></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="phase4">
+    <span class="eyebrow">04 · Did it work</span>
+    <h2>Did it work: what each channel adds <span class="demo">demo data</span></h2>
+    <p class="sub">6,000 synthetic journeys where each channel's true effect is known, so each method can be graded. Markov and last-touch credit follow reach; the exposure model follows what a channel changes. Exposure model rank match with the truth: <b data-draw="rho_e" data-source="p4_check" data-field="rank_corr_exposure_vs_truth" data-row="0" class="dash-skeleton">—</b>; Markov: <b data-draw="rho_m" data-source="p4_check" data-field="rank_corr_markov_vs_truth" data-row="0" class="dash-skeleton">—</b>.</p>
+    <div class="two">
+      <div class="card scroll" id="attr-card">
+        <h2>Share of enrollments credited to each channel</h2>
+        <table data-source="p4_attr" data-row-key="channel" id="attr-table">
+          <thead><tr><th data-field="channel">Channel</th><th class="n" data-field="true_share">True</th><th class="n" data-field="exposure_share">Exposure model</th><th class="n" data-field="markov_share">Markov</th><th class="n" data-field="last_touch_enrollments">Last-touch enrollments</th></tr></thead>
+          <tbody data-draw="attr"></tbody>
+        </table>
+      </div>
+      <div class="card" id="holdout-card">
+        <h2>School holdout test</h2>
+        <p class="sub">Half the schools, split within size groups, skip one channel for a term. True lift in the demo: 1.2 enrollments per 100 CS students.</p>
+        <div class="mini">
+          <div><div class="big dash-skeleton" data-draw="ho_lift" data-source="p4_holdout" data-field="lift" data-row="0">—</div><div class="lab">estimated lift per 100 CS students</div></div>
+          <div><div class="big dash-skeleton" data-draw="ho_ci" data-source="p4_holdout" data-row="0">—</div><div class="lab">90% interval</div></div>
+          <div><div class="big dash-skeleton" data-draw="ho_p" data-source="p4_holdout" data-field="p_value_text" data-row="0">—</div><div class="lab">p-value (permutation test)</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="testing">
+    <span class="eyebrow">Quality</span>
+    <h2>Testing</h2>
+    <p class="sub">Every script is tested against known answers, edge cases and bad input. Files from CodePath are checked before use: a missing column, a personal-data column (email, name, phone), an email hidden in any cell, out-of-order or future dates, or impossible counts stops the run with a list of problems, and nothing is written.</p>
+    <div class="card scroll" id="tests-card">
+      <table data-source="tests" data-row-key="area" id="tests-table">
+        <thead><tr><th data-field="area">Area</th><th class="n" data-field="tests">Tests</th><th class="n" data-field="passed">Passed</th><th class="n" data-field="skipped">Skipped</th></tr></thead>
+        <tbody data-draw="tests"></tbody>
+      </table>
+    </div>
+  </section>
+
   <details id="method">
     <summary>How this was built and what it can't tell you yet</summary>
-    <p>Campus fit uses College Scorecard (Nov 2, 2026 release) and the 12 CodePath partners named on codepath.org; 11 match a school in the data. CodePath says it has 50+ for-credit partners, so its full list would make the ranking much stronger. Skills come from public Greenhouse and Lever job feeds of 48 companies, pulled Nov 26, 2026, tagged with a skill dictionary (the next version trains a model on hand-labeled postings). Clips come from YouTube captions of 6 CodePath videos. Phase 3 (website messages, reminders) and Phase 4 (channel mix) need CodePath's own data.</p>
+    <p>Campus fit uses College Scorecard (Nov 2, 2026 release) and the 12 CodePath partners named on codepath.org; 11 match a school in the data. CodePath reports 50+ partners, and its full list would make the ranking much stronger. CS share is shrunk toward each state's average so small schools aren't over-read, and minority-serving status also counts enrollment (25%+ Hispanic, 40%+ Black, 20%+ Native) because Scorecard's flag is blank for some schools. Skills come from public Greenhouse and Lever job feeds pulled Nov 26, 2026, tagged with a skill dictionary. Clips come from YouTube captions of 6 CodePath videos. Phase 3 and 4 figures are from synthetic data: they show the tools recover known answers, not how CodePath's funnel or channels perform. The exposure model is only unbiased where exposure isn't driven by interest, so holdouts are the causal answer. All inputs use hashed applicant IDs; no personal data is used.</p>
   </details>
 </div>
 
 <script>
 {
-  dash.calc('partner_median', {
-    title: 'Median fit score of known partners',
-    description: 'Middle fit score (0-100) of the CodePath partners found in the data.',
-    inputs: ['partners'],
-    fn: (partners) => d3.median(partners, (p) => +p.fit_score)
-  });
-  dash.calc('schools_total', {
-    title: 'Schools scored',
-    description: 'All schools in the campus table, partners and non-partners.',
-    inputs: ['schools'],
-    fn: (schools) => d3.sum(schools, (s) => +s.schools)
+  dash.calc('tests_passed', {
+    title: 'Tests passing',
+    description: 'Passed tests out of all tests run, across every area.',
+    inputs: ['tests'],
+    fn: (tests) => tests.length ? `${d3.sum(tests, (t) => +t.passed)} of ${d3.sum(tests, (t) => +t.tests - +t.skipped)}` : null
   });
   window.riList = 'mission';
 }
@@ -124,30 +222,36 @@
 
 <script>
 {
-  const enc = (s) => String(s).replace(/%/g, '%25').replace(/&/g, '%26').replace(/=/g, '%3D');
+  const enc = (s) => encodeURIComponent(String(s));
   const fmt = d3.format(',');
   const pct = d3.format('.0%');
   const busy = (el, st) => { el.classList.toggle('dash-skeleton', st === 'loading'); };
   const fail = (el, st, msg) => { if (st === 'error') { const p = document.createElement('p'); p.className = 'err'; p.textContent = msg; el.replaceChildren(p); return true; } return false; };
+  const metric = (rows, m) => { const r = rows.find((x) => x.metric === m); return r ? +r.value : null; };
 
   const single = (name, id, f) => dash.draw(name, (el) => {
     const d = dash.data(id); busy(el, d.status);
-    el.textContent = d.status === 'ok' && d.data != null ? f(d.data) : '—';
+    const v = d.status === 'ok' && d.data != null ? f(d.data) : null;
+    el.textContent = v == null ? '—' : v;
   });
-  single('pm', 'partner_median', (v) => d3.format('.0f')(v));
-  single('k_partners', 'partner_median', (v) => d3.format('.0f')(v));
-  single('k_schools', 'schools_total', (v) => fmt(v));
-  single('k_postings', 'postings', (r) => fmt(r[0].postings));
-  single('k_companies', 'postings', (r) => fmt(r[0].companies));
-
-  dash.draw('topname', (el) => {
-    const d = dash.data('targets'); busy(el, d.status);
-    if (d.status !== 'ok') { el.textContent = '—'; el.removeAttribute('data-source'); return; }
-    const top = d.data.filter((r) => r.list === 'mission').sort((a, b) => b.opportunity - a.opportunity)[0];
-    el.textContent = top ? `${top.name} (${top.state})` : '—';
-    el.setAttribute('data-source', 'targets'); el.setAttribute('data-field', 'name');
-    if (top) el.setAttribute('data-where', `name=${enc(top.name)}&list=mission`);
-  });
+  const ordinal = (p) => { const n = Math.round(p * 100); const s = (n % 100 >= 11 && n % 100 <= 13) ? 'th' : ({1: 'st', 2: 'nd', 3: 'rd'}[n % 10] || 'th'); return n + s; };
+  single('rec_opp', 'recovery', (r) => { const x = r.find((m) => m.method.startsWith('Fit ×')); return x ? ordinal(+x.median_percentile) : null; });
+  single('stable', 'campus_metrics', (r) => metric(r, 'stable_in_top100') == null ? null : fmt(metric(r, 'stable_in_top100')));
+  single('loo_small', 'campus_metrics', (r) => metric(r, 'loo_small_partners_fit_minus_size_pts') == null ? null : d3.format('.0f')(metric(r, 'loo_small_partners_fit_minus_size_pts')));
+  single('k_schools', 'campus_metrics', (r) => metric(r, 'schools') == null ? null : fmt(metric(r, 'schools')));
+  single('k_msi', 'campus_metrics', (r) => metric(r, 'msi_schools') == null ? null : fmt(metric(r, 'msi_schools')));
+  single('k_hubspot', 'hubspot', (r) => r.length ? fmt(r[0].schools) : null);
+  single('k_tests', 'tests_passed', (v) => v);
+  single('tests_line', 'tests_passed', (v) => v);
+  single('kit_fa', 'p3_kit', (r) => r.length ? d3.format('.1%')(r[0].false_alarm_rate) : null);
+  single('kit_pw', 'p3_kit', (r) => r.length ? pct(r[0].power) : null);
+  single('kit_n', 'p3_kit', (r) => r.length ? fmt(r[0].per_group) : null);
+  single('readout', 'p3_readout', (r) => r.length ? `${d3.format('+.1f')(r[0].lift_pts)} pts (95% CI ${r[0].ci95_low_pts} to ${r[0].ci95_high_pts}), p ${r[0].p_value} → ${r[0].call}` : null);
+  single('rho_e', 'p4_check', (r) => r.length ? d3.format('.2f')(r[0].rank_corr_exposure_vs_truth) : null);
+  single('rho_m', 'p4_check', (r) => r.length ? d3.format('.2f')(r[0].rank_corr_markov_vs_truth) : null);
+  single('ho_lift', 'p4_holdout', (r) => r.length ? d3.format('.2f')(r[0].lift) : null);
+  single('ho_ci', 'p4_holdout', (r) => r.length ? `${d3.format('.2f')(r[0].ci90_low)}–${d3.format('.2f')(r[0].ci90_high)}` : null);
+  single('ho_p', 'p4_holdout', (r) => r.length ? r[0].p_value_text : null);
 
   const barRow = (label, value, max, text, src, field, where, color, note) => {
     const row = document.createElement('div'); row.className = 'bar'; row.setAttribute('role', 'listitem');
@@ -161,19 +265,21 @@
     if (note) { const w = document.createElement('div'); w.className = 'why'; w.textContent = note; row.append(w); }
     return row;
   };
-
-  dash.draw('targets', (el) => {
-    const d = dash.data('targets'); busy(el, d.status);
-    if (fail(el, d.status, 'The campus list did not load.')) return;
+  const bars = (name, id, msg, build) => dash.draw(name, (el) => {
+    const d = dash.data(id); busy(el, d.status);
+    if (fail(el, d.status, msg)) return;
     if (d.status !== 'ok') { el.replaceChildren(); return; }
-    const list = window.riList || 'mission';
-    const rows = d.data.filter((r) => r.list === list).sort((a, b) => b.opportunity - a.opportunity).slice(0, 12);
-    const max = d3.max(rows, (r) => +r.opportunity) || 1;
-    el.replaceChildren(...rows.map((r) => barRow(`${r.name}, ${r.state}`, +r.opportunity, max, fmt(Math.round(r.opportunity)),
-      'targets', 'opportunity', `name=${enc(r.name)}&list=${list}`, dash.colors[0],
-      `${fmt(r.cs_students)} CS students · fit ${Math.round(r.fit_score)} · ${pct(r.pell_share)} Pell${+r.msi ? ' · MSI' : ''} · ${r.why}`)));
+    el.replaceChildren(...build(d.data));
   });
 
+  bars('targets', 'targets', 'The campus list did not load.', (data) => {
+    const list = window.riList || 'mission';
+    const rows = data.filter((r) => r.list === list).sort((a, b) => b.opportunity - a.opportunity).slice(0, 12);
+    const max = d3.max(rows, (r) => +r.opportunity) || 1;
+    return rows.map((r) => barRow(`${r.name}, ${r.state}`, +r.opportunity, max, fmt(Math.round(r.opportunity)),
+      'targets', 'opportunity', `unitid=${enc(r.unitid)}&list=${list}`, dash.colors[0],
+      `fit ${Math.round(r.fit_score)} (range ${Math.round(r.fit_low)}–${Math.round(r.fit_high)}) · ${+r.stable ? 'stable' : 'less stable'} · ${r.why}`));
+  });
   for (const b of document.querySelectorAll('.ri .tab')) {
     b.addEventListener('click', () => {
       window.riList = b.dataset.list;
@@ -182,27 +288,41 @@
     });
   }
 
-  dash.draw('states', (el) => {
-    const d = dash.data('states');
+  bars('recovery', 'recovery', 'The model check did not load.', (data) =>
+    data.map((r) => barRow(r.method, +r.median_percentile, 1, d3.format('.1%')(r.median_percentile), 'recovery', 'median_percentile',
+      `method=${enc(r.method)}`, r.method === 'Random order' ? 'var(--cds-chart-muted)' : dash.colors[0])));
+  bars('funnel', 'p3_funnel', 'The funnel did not load.', (data) => {
+    const max = d3.max(data, (r) => +r.applicants) || 1;
+    return data.map((r) => barRow(r.stage, +r.applicants, max, fmt(r.applicants), 'p3_funnel', 'applicants', `stage=${enc(r.stage)}`, dash.colors[0]));
+  });
+  bars('reminders', 'p3_reminders', 'The reminder plan did not load.', (data) => {
+    const max = d3.max(data, (r) => +r.reminders) || 1;
+    return data.map((r) => barRow(r.rule_id.replace(/_/g, ' '), +r.reminders, max, fmt(r.reminders), 'p3_reminders', 'reminders', `rule_id=${enc(r.rule_id)}`, dash.colors[1] || dash.colors[0]));
+  });
+  bars('skills', 'skills', 'The skills data did not load.', (data) =>
+    data.slice().sort((a, b) => b.share - a.share).map((r) => barRow(r.skills, +r.share, 1, pct(r.share), 'skills', 'share',
+      `skills=${enc(r.skills)}`, dash.colors[1] || dash.colors[0])));
+
+  const table = (name, id, cols, msg, extra) => dash.draw(name, (el) => {
+    const d = dash.data(id);
+    if (d.status === 'error') { const tr = document.createElement('tr'); const td = document.createElement('td'); td.className = 'err'; td.colSpan = cols.length; td.textContent = msg; tr.append(td); el.replaceChildren(tr); return; }
     if (d.status !== 'ok') { el.replaceChildren(); return; }
-    el.replaceChildren(...d.data.slice(0, 8).map((r) => {
+    el.replaceChildren(...d.data.map((r) => {
       const tr = document.createElement('tr');
-      for (const [k, n] of [['state', 0], ['schools', 1], ['cs_students', 1]]) {
-        const td = document.createElement('td'); if (n) td.className = 'n';
-        td.textContent = n ? fmt(Math.round(r[k])) : r[k]; tr.append(td);
-      }
+      for (const [k, f] of cols) { const td = document.createElement('td'); if (f) td.className = 'n'; td.textContent = f ? f(r[k]) : r[k]; tr.append(td); }
+      if (extra) extra(tr, r);
       return tr;
     }));
   });
-
-  dash.draw('skills', (el) => {
-    const d = dash.data('skills'); busy(el, d.status);
-    if (fail(el, d.status, 'The skills data did not load.')) return;
-    if (d.status !== 'ok') { el.replaceChildren(); return; }
-    const rows = d.data.slice().sort((a, b) => b.share - a.share);
-    el.replaceChildren(...rows.map((r) => barRow(r.skills, +r.share, 1, pct(r.share), 'skills', 'share',
-      `skills=${enc(r.skills)}`, dash.colors[1] || dash.colors[0])));
-  });
+  const n0 = (v) => fmt(Math.round(+v));
+  const p1 = (v) => d3.format('.1f')(+v);
+  const sh = (v) => v == null ? '·' : pct(+v);
+  table('clusters', 'clusters', [['cluster'], ['schools', n0], ['msi_schools', n0], ['cs_students', n0]], 'Clusters did not load.',
+    (tr, r) => { tr.title = r.members; });
+  table('states', 'states', [['state'], ['schools', n0], ['cs_students', n0]], 'States did not load.');
+  table('loo', 'loo', [['partner'], ['fit_percentile_when_hidden', p1], ['cs_size_percentile', p1], ['fit_minus_size', (v) => d3.format('+.1f')(+v)]], 'The check did not load.');
+  table('attr', 'p4_attr', [['channel'], ['true_share', sh], ['exposure_share', sh], ['markov_share', sh], ['last_touch_enrollments', n0]], 'Attribution did not load.');
+  table('tests', 'tests', [['area'], ['tests', n0], ['passed', n0], ['skipped', n0]], 'Test results did not load.');
 
   const roleOrder = (rows) => {
     const r = dash.data('roles');
@@ -210,7 +330,6 @@
     return order.length ? order : [...new Set(rows.map((x) => x.role))];
   };
   const short = { 'Software engineering (general)': 'Software eng.', 'AI / ML / Data science': 'AI / ML', 'Data / Analytics': 'Data', 'Web / Full-stack': 'Web', 'Security': 'Security', 'Mobile': 'Mobile' };
-
   dash.draw('covhead', (el) => {
     const d = dash.data('coverage'); const r = dash.data('roles');
     if (d.status !== 'ok') { el.replaceChildren(); return; }
@@ -224,7 +343,6 @@
     }
     el.replaceChildren(tr);
   });
-
   dash.draw('coverage', (el) => {
     const d = dash.data('coverage');
     if (d.status === 'error') { const tr = document.createElement('tr'); const td = document.createElement('td'); td.className = 'err'; td.textContent = 'Coverage did not load.'; tr.append(td); el.replaceChildren(tr); return; }
@@ -247,8 +365,10 @@
     }));
   });
 
+  const statusTag = { 'ready to review': ['ok', 'ready to review'], 'check first': ['warn', 'check first'] };
   dash.draw('doubts', (el) => {
     const d = dash.data('doubts');
+    if (d.status === 'error') { const tr = document.createElement('tr'); const td = document.createElement('td'); td.className = 'err'; td.colSpan = 5; td.textContent = 'Doubts did not load.'; tr.append(td); el.replaceChildren(tr); return; }
     if (d.status !== 'ok') { el.replaceChildren(); return; }
     el.replaceChildren(...d.data.map((r) => {
       const tr = document.createElement('tr'); tr.setAttribute('data-key', enc(r.id));
@@ -258,7 +378,8 @@
       else tv.textContent = `${r.video} @ ${r.start}`;
       tr.append(tv);
       const ts = document.createElement('td'); const s = document.createElement('span');
-      s.className = 'tag ' + (r.status === 'strong' ? 'ok' : 'warn'); s.textContent = r.status === 'strong' ? 'strong' : 'check first';
+      const [cls, word] = statusTag[r.status] || ['bad', 'likely miss: rerun'];
+      s.className = 'tag ' + cls; s.textContent = word;
       ts.append(s); tr.append(ts);
       return tr;
     }));

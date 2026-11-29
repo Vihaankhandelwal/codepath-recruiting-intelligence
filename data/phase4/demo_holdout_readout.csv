@@ -1,0 +1,2 @@
+treat_mean,holdout_mean,lift,ci90_low,ci90_high,p_value,p_value_text,schools_treat,schools_holdout,true_lift
+4.335,3.019,1.316,0.954,1.686,0.0001,<0.0001,60,60,1.2

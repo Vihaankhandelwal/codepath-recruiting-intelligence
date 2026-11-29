@@ -1,0 +1,2 @@
+variant,control_rate,variant_rate,lift_pts,ci95_low_pts,ci95_high_pts,p_value,p_beats_control,unsub_control,unsub_variant,call
+variant,0.5495,0.6095,6.0,2.51,9.48,0.0008,0.999,0.0078,0.0091,ship variant
