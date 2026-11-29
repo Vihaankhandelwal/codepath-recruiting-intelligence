@@ -1,0 +1,106 @@
+[
+{
+"severity": "medium",
+"check": "stale_term",
+"page": "Courses",
+"url": "https://www.codepath.org/courses",
+"detail": "mentions \"Summer 2022\", a term that has already ended",
+"checked": "2026-11-29"
+},
+{
+"severity": "medium",
+"check": "stale_term",
+"page": "Courses",
+"url": "https://www.codepath.org/courses",
+"detail": "mentions \"Summer 2019\", a term that has already ended",
+"checked": "2026-11-29"
+},
+{
+"severity": "low",
+"check": "internal_label",
+"page": "Courses",
+"url": "https://www.codepath.org/courses",
+"detail": "\"Codepath\": brand spelled \"Codepath\"",
+"checked": "2026-11-29"
+},
+{
+"severity": "high",
+"check": "dead_apply_link",
+"page": "Courses FAQ",
+"url": "https://www.codepath.org/courses-faq",
+"detail": "\"Who can apply for your courses?\" button has no link (href=\"#\")",
+"checked": "2026-11-29"
+},
+{
+"severity": "high",
+"check": "dead_apply_link",
+"page": "Courses FAQ",
+"url": "https://www.codepath.org/courses-faq",
+"detail": "\"Who can apply to Applied AI Engineering Pathway?\" button has no link (href=\"#\")",
+"checked": "2026-11-29"
+},
+{
+"severity": "high",
+"check": "dead_apply_link",
+"page": "Courses FAQ",
+"url": "https://www.codepath.org/courses-faq",
+"detail": "\"Who can apply to the Technical Interview Prep Pathway?\" button has no link (href=\"#\")",
+"checked": "2026-11-29"
+},
+{
+"severity": "high",
+"check": "dead_apply_link",
+"page": "Courses FAQ",
+"url": "https://www.codepath.org/courses-faq",
+"detail": "\"Who can apply to Cybersecurity (CYB)?\" button has no link (href=\"#\")",
+"checked": "2026-11-29"
+},
+{
+"severity": "high",
+"check": "dead_apply_link",
+"page": "Courses FAQ",
+"url": "https://www.codepath.org/courses-faq",
+"detail": "\"Who can apply to the WEB pathway?\" button has no link (href=\"#\")",
+"checked": "2026-11-29"
+},
+{
+"severity": "low",
+"check": "internal_label",
+"page": "Courses FAQ",
+"url": "https://www.codepath.org/courses-faq",
+"detail": "\"configured per cohort\": internal wording in student-facing copy",
+"checked": "2026-11-29"
+},
+{
+"severity": "low",
+"check": "internal_label",
+"page": "Courses FAQ",
+"url": "https://www.codepath.org/courses-faq",
+"detail": "\"Codepath\": brand spelled \"Codepath\"",
+"checked": "2026-11-29"
+},
+{
+"severity": "medium",
+"check": "number_mismatch",
+"page": "several",
+"url": "",
+"detail": "salary premium over peers differs across pages (Home: 25; Courses: 20; Applied AI Engineering: 20; Technical Interview Prep: 20; Cybersecurity: 20; Web Development: 20; Higher Ed: 20)",
+"checked": "2026-11-29"
+},
+{
+"severity": "medium",
+"check": "number_mismatch",
+"page": "several",
+"url": "",
+"detail": "students served differs across pages (Home: 40,000; Courses FAQ: 10,000, 40,000; About: 50,000; Higher Ed: 45,000)",
+"checked": "2026-11-29"
+},
+{
+"severity": "medium",
+"check": "number_mismatch",
+"page": "several",
+"url": "",
+"detail": "hiring companies differs across pages (Courses: 4,500; About: 4,000)",
+"checked": "2026-11-29"
+}
+]
