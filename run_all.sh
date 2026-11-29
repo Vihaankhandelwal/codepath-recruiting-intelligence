@@ -26,6 +26,18 @@ python3 phase3_nudges.py --demo --out data/phase3/
 python3 phase4_attribution.py --demo --out data/phase4/
 python3 phase4_attribution.py --plan-holdout data/top_targets.csv --n-schools 100 --out data/phase4/
 
-echo "== 5. Tests"
+echo "== 5. Extended modules (demo data with known answers; real inputs go in templates/)"
+python3 choice_study.py --demo --out data/choice/
+python3 uplift_nudges.py --demo --out data/phase3/
+python3 mix_model.py --demo --out data/phase4/
+python3 website_bandit.py --demo --out data/website/
+python3 early_warning.py --demo --out data/early_warning/
+python3 impact_eval.py --demo --out data/impact/
+python3 demand_forecast.py --demo --out data/forecast/
+python3 clip_bandit.py --demo --out data/clips/
+python3 skill_trends.py --demo --out data/
+if command -v ffmpeg >/dev/null; then python3 cut_clips.py --selftest --out clips_out/selftest/; fi
+
+echo "== 6. Tests"
 SCORECARD="$SC" python3 -m pytest -q tests/ --junitxml=tests/results.xml
 python3 export_dashboard.py

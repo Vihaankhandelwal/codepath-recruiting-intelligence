@@ -1,0 +1,56 @@
+[
+{
+"feature": "Guaranteed first-round interview",
+"worth_hours_per_week": 2.36,
+"low90": 2.06,
+"high90": 2.71
+},
+{
+"feature": "Interview prep included",
+"worth_hours_per_week": 1.75,
+"low90": 1.56,
+"high90": 1.96
+},
+{
+"feature": "College credit",
+"worth_hours_per_week": 1.61,
+"low90": 1.4,
+"high90": 1.82
+},
+{
+"feature": "Certificate",
+"worth_hours_per_week": 1.03,
+"low90": 0.85,
+"high90": 1.21
+},
+{
+"feature": "Employer showcase",
+"worth_hours_per_week": 0.93,
+"low90": 0.69,
+"high90": 1.16
+},
+{
+"feature": "Self-paced",
+"worth_hours_per_week": 0.38,
+"low90": 0.16,
+"high90": 0.62
+},
+{
+"feature": "Spring start",
+"worth_hours_per_week": 0.04,
+"low90": -0.18,
+"high90": 0.24
+},
+{
+"feature": "Summer start",
+"worth_hours_per_week": -0.47,
+"low90": -0.71,
+"high90": -0.24
+},
+{
+"feature": "Hybrid (some in person)",
+"worth_hours_per_week": -0.83,
+"low90": -1.04,
+"high90": -0.61
+}
+]

@@ -1,0 +1,29 @@
+scenario,group,apply_share,low90,high90,change_pts
+Today's course (assumed),All students,0.2115,0.1947,0.2304,0.0
+Today's course (assumed),Community college,0.1876,0.1665,0.2103,0.0
+Today's course (assumed),Four-year,0.2285,0.208,0.2493,0.0
+Today's course (assumed),First-generation,0.2183,0.1949,0.2415,0.0
+Cut to 5 hours a week,All students,0.4191,0.3971,0.442,20.756
+Cut to 5 hours a week,Community college,0.4049,0.3788,0.435,21.7265
+Cut to 5 hours a week,Four-year,0.4292,0.4017,0.4551,20.0676
+Cut to 5 hours a week,First-generation,0.4219,0.3937,0.4499,20.3618
+Add college credit,All students,0.321,0.3009,0.34,10.9522
+Add college credit,Community college,0.3037,0.2806,0.3272,11.6146
+Add college credit,Four-year,0.3333,0.3077,0.357,10.4823
+Add college credit,First-generation,0.3233,0.2999,0.3476,10.501
+Add interview prep,All students,0.3306,0.3073,0.3555,11.9079
+Add interview prep,Community college,0.2996,0.2721,0.329,11.1973
+Add interview prep,Four-year,0.3526,0.3263,0.3794,12.412
+Add interview prep,First-generation,0.338,0.3101,0.3664,11.9665
+Guaranteed first-round interview,All students,0.3069,0.2843,0.333,9.5439
+Guaranteed first-round interview,Community college,0.2668,0.2351,0.2965,7.9185
+Guaranteed first-round interview,Four-year,0.3354,0.311,0.3661,10.697
+Guaranteed first-round interview,First-generation,0.3229,0.2937,0.3542,10.4603
+Self-paced option,All students,0.2372,0.2131,0.2624,2.5643
+Self-paced option,Community college,0.2078,0.18,0.2365,2.0255
+Self-paced option,Four-year,0.2579,0.2315,0.2853,2.9465
+Self-paced option,First-generation,0.2469,0.2177,0.278,2.8539
+5 hours + credit + interview prep,All students,0.7206,0.6994,0.7444,50.9103
+5 hours + credit + interview prep,Community college,0.7189,0.6934,0.7488,53.1281
+5 hours + credit + interview prep,Four-year,0.7218,0.6954,0.7491,49.337
+5 hours + credit + interview prep,First-generation,0.7184,0.6952,0.7476,50.011

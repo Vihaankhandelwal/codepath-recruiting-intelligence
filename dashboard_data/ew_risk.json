@@ -1,0 +1,50 @@
+[
+{
+"student_id": "s2_00139",
+"week": 3,
+"risk_next_week": 0.652,
+"why": "missed this week's assignment; weeks 3-4 are when most students stall; has missed work two weeks running"
+},
+{
+"student_id": "s2_01973",
+"week": 3,
+"risk_next_week": 0.652,
+"why": "missed this week's assignment; weeks 3-4 are when most students stall; has missed work two weeks running"
+},
+{
+"student_id": "s2_00903",
+"week": 3,
+"risk_next_week": 0.652,
+"why": "missed this week's assignment; weeks 3-4 are when most students stall; has missed work two weeks running"
+},
+{
+"student_id": "s2_00453",
+"week": 3,
+"risk_next_week": 0.64,
+"why": "missed this week's assignment; weeks 3-4 are when most students stall; has missed work two weeks running"
+},
+{
+"student_id": "s2_01295",
+"week": 3,
+"risk_next_week": 0.64,
+"why": "missed this week's assignment; weeks 3-4 are when most students stall; has missed work two weeks running"
+},
+{
+"student_id": "s2_00989",
+"week": 3,
+"risk_next_week": 0.64,
+"why": "missed this week's assignment; weeks 3-4 are when most students stall; has missed work two weeks running"
+},
+{
+"student_id": "s2_01424",
+"week": 3,
+"risk_next_week": 0.64,
+"why": "missed this week's assignment; weeks 3-4 are when most students stall; has missed work two weeks running"
+},
+{
+"student_id": "s2_01502",
+"week": 3,
+"risk_next_week": 0.64,
+"why": "missed this week's assignment; weeks 3-4 are when most students stall; has missed work two weeks running"
+}
+]

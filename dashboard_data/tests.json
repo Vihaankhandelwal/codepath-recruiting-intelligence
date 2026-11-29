@@ -7,14 +7,68 @@
 },
 {
 "area": "Command line",
-"tests": 5,
-"passed": 5,
+"tests": 13,
+"passed": 13,
 "skipped": 0
 },
 {
 "area": "Clip finder",
 "tests": 5,
 "passed": 5,
+"skipped": 0
+},
+{
+"area": "Choice simulator",
+"tests": 4,
+"passed": 4,
+"skipped": 0
+},
+{
+"area": "Uplift reminders",
+"tests": 4,
+"passed": 4,
+"skipped": 0
+},
+{
+"area": "Mix model + geo tests",
+"tests": 5,
+"passed": 5,
+"skipped": 0
+},
+{
+"area": "Website engine",
+"tests": 5,
+"passed": 5,
+"skipped": 0
+},
+{
+"area": "Early warning",
+"tests": 4,
+"passed": 4,
+"skipped": 0
+},
+{
+"area": "Impact evaluation",
+"tests": 2,
+"passed": 2,
+"skipped": 0
+},
+{
+"area": "Demand forecast",
+"tests": 3,
+"passed": 3,
+"skipped": 0
+},
+{
+"area": "Clip cutting + learning",
+"tests": 4,
+"passed": 4,
+"skipped": 0
+},
+{
+"area": "Skills trends",
+"tests": 2,
+"passed": 2,
 "skipped": 0
 },
 {

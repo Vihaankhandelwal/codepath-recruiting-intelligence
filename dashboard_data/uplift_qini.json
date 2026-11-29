@@ -1,0 +1,58 @@
+[
+{
+"arm": "general",
+"model": "T-learner",
+"extra_finishers_top30_per_1000": 2.704,
+"extra_finishers_random30_per_1000": 2.639,
+"qini_area": 1.481
+},
+{
+"arm": "general",
+"model": "X-learner",
+"extra_finishers_top30_per_1000": 2.148,
+"extra_finishers_random30_per_1000": 2.639,
+"qini_area": 1.558
+},
+{
+"arm": "general",
+"model": "Logistic with interactions",
+"extra_finishers_top30_per_1000": 2.008,
+"extra_finishers_random30_per_1000": 2.639,
+"qini_area": -0.424
+},
+{
+"arm": "general",
+"model": "True effects",
+"extra_finishers_top30_per_1000": 7.88,
+"extra_finishers_random30_per_1000": 2.639,
+"qini_area": 3.089
+},
+{
+"arm": "targeted",
+"model": "T-learner",
+"extra_finishers_top30_per_1000": 18.16,
+"extra_finishers_random30_per_1000": 5.87,
+"qini_area": 5.566
+},
+{
+"arm": "targeted",
+"model": "X-learner",
+"extra_finishers_top30_per_1000": 18.279,
+"extra_finishers_random30_per_1000": 5.87,
+"qini_area": 6.378
+},
+{
+"arm": "targeted",
+"model": "Logistic with interactions",
+"extra_finishers_top30_per_1000": 14.146,
+"extra_finishers_random30_per_1000": 5.87,
+"qini_area": 5.331
+},
+{
+"arm": "targeted",
+"model": "True effects",
+"extra_finishers_top30_per_1000": 14.873,
+"extra_finishers_random30_per_1000": 5.87,
+"qini_area": 7.257
+}
+]

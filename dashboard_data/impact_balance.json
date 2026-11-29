@@ -1,0 +1,37 @@
+[
+{
+"covariate": "Community college",
+"smd_before": -0.108,
+"smd_after": 0.012
+},
+{
+"covariate": "First-generation",
+"smd_before": 0.027,
+"smd_after": 0.008
+},
+{
+"covariate": "GPA band (1-4)",
+"smd_before": 0.321,
+"smd_after": -0.002
+},
+{
+"covariate": "Year in school",
+"smd_before": -0.026,
+"smd_after": 0.01
+},
+{
+"covariate": "Had an internship before",
+"smd_before": 0.041,
+"smd_after": 0.097
+},
+{
+"covariate": "Coded before",
+"smd_before": 0.259,
+"smd_after": -0.005
+},
+{
+"covariate": "Minority-serving school",
+"smd_before": 0.124,
+"smd_after": -0.009
+}
+]

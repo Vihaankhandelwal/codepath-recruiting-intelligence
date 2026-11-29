@@ -1,0 +1,44 @@
+[
+{
+"policy": "Static page (one message)",
+"visitors": 67500,
+"apply_starts": 2125,
+"expected_starts": 2043.288,
+"start_rate": 0.0303,
+"regret_vs_best_possible": 1454.2019,
+"last_2_weeks_rate": 0.0148,
+"rate_open": 0.0352,
+"rate_closing_soon": 0.0457,
+"rate_closed": 0.0124,
+"extra_starts_vs_static": 0.0,
+"lift_vs_static_pct": 0.0
+},
+{
+"policy": "A/B test, then winner",
+"visitors": 67500,
+"apply_starts": 2031,
+"expected_starts": 2046.9475,
+"start_rate": 0.0303,
+"regret_vs_best_possible": 1450.5425,
+"last_2_weeks_rate": 0.0155,
+"rate_open": 0.0344,
+"rate_closing_soon": 0.0481,
+"rate_closed": 0.013,
+"extra_starts_vs_static": 3.6595,
+"lift_vs_static_pct": 0.1791
+},
+{
+"policy": "Adaptive engine (bandit)",
+"visitors": 67500,
+"apply_starts": 2987,
+"expected_starts": 3020.3262,
+"start_rate": 0.0447,
+"regret_vs_best_possible": 477.1638,
+"last_2_weeks_rate": 0.0582,
+"rate_open": 0.0365,
+"rate_closing_soon": 0.0483,
+"rate_closed": 0.0588,
+"extra_starts_vs_static": 977.0381,
+"lift_vs_static_pct": 47.817
+}
+]

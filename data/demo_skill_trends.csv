@@ -1,0 +1,6 @@
+skill,weeks,share_latest_4wk,changes,last_change_date,share_before,share_after,direction,jump_pts
+AI agents / LLM apps,26,0.1816,1,2026-09-28,0.0813,0.1767,rising,9.5409
+Java,26,0.4161,1,2026-08-24,0.4798,0.398,falling,-8.1794
+Cybersecurity basics,26,0.1825,1,2026-09-28,0.1201,0.1717,rising,5.1572
+Cloud (AWS/GCP/Azure),26,0.2838,0,,,,,
+Python,26,0.7381,0,,,,,

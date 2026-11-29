@@ -1,17 +1,26 @@
 # CodePath Recruiting Intelligence
 
-A student consulting project for CodePath (SJSU, Fall 2026). It answers four questions in order, one phase each:
+A student consulting project for CodePath (SJSU, Fall 2026). It builds every data-science project we proposed into one recruiting system: where to recruit, who would apply, what to say, how to remind, whether it worked, who to keep, what CodePath causes, and how many seats to plan for.
 
-| Phase | Question | Script | Data |
+| Stage | Question | Script | Data |
 | --- | --- | --- | --- |
-| 1–2 | **Where** should CodePath recruit next? | `campus_engine.py` | Public (College Scorecard) |
-| 1–2 | **What** do employers want, and what stops students from applying? | `skills_radar.py`, `doubts_and_clips.py` | Public (job boards, CodePath YouTube) |
-| 3 | **How** should reminders and messages go out, and how do we test them? | `phase3_nudges.py` | CodePath's application data (demo data until shared) |
-| 4 | **Did it work?** What does each outreach channel add? | `phase4_attribution.py` | CodePath's touchpoint and holdout data (demo data until shared) |
+| Where | Which colleges should CodePath partner with next? | `campus_engine.py`, `blind_test.py` | **Real** (College Scorecard) |
+| Who | Which course changes win the most applicants? | `choice_study.py` | Survey ready to field (simulated students until then) |
+| What | What do employers ask for, and which skills are suddenly rising? | `skills_radar.py`, `skill_trends.py` | **Real** job feeds (trend demo until 6+ weekly snapshots exist) |
+| What | Which video moments answer students' doubts, and which convert? | `doubts_and_clips.py`, `cut_clips.py`, `clip_bandit.py` | **Real** transcripts (conversion demo until clips are posted) |
+| How | Who gets which reminder today, and did the new email win? | `phase3_nudges.py` | CodePath's application data (demo until shared) |
+| How | Whom does a reminder actually help? | `uplift_nudges.py` | A one-cycle randomized pilot (simulated until run) |
+| How | Which headline should each website visitor see? | `website_bandit.py`, `bandit_server.py`, `website_engine/website_snippet.js` | CodePath's site (simulated traffic until installed) |
+| Did it work | What does each channel add, and where should the next dollar go? | `phase4_attribution.py`, `mix_model.py` | CodePath's outreach records (demo until shared) |
+| Keep | Who is about to stop a course, and what keeps them? | `early_warning.py` | Anonymized course activity (simulated until shared) |
+| Prove | What does CodePath itself add to internships and pay? | `impact_eval.py` | Anonymized outcomes + waitlist (simulated until shared) |
+| Plan | How many applications, sections and TAs next term? | `demand_forecast.py` | Application counts by term (simulated until shared) |
 
-`validate.py` checks every CodePath file before Phase 3 or 4 touches it. `tests/` holds 62 automated tests. `run_all.sh` rebuilds every output and runs them.
+`validate.py` checks every CodePath file before any tool touches it. `tests/` holds 103 automated tests. `run_all.sh` rebuilds every output and runs them. `export_dashboard.py` feeds the live dashboard.
 
-No names, emails or other personal data are used anywhere. Phase 3 and 4 refuse to run if a file contains them.
+Every tool that needs CodePath's data runs today on **simulated data where the right answer is known**, and the tests check that it finds that answer. That is the honest way to show a tool works before the real data exists; none of those numbers describe CodePath.
+
+No names, emails or other personal data are used anywhere. Every tool refuses a file that contains them.
 
 ---
 
@@ -98,6 +107,57 @@ Markov and last-touch credit go to channels that **reach** many people. In the d
   - Over 200 simulated terms, the 90% CI covers the truth 87% of the time. That is slightly narrow at 60 schools per arm, so treat its edges as rough.
   - When there is no effect, it raises a false alarm 3.5% of the time (target 5%).
 
+### Who would apply: Student Choice Simulator (survey ready; results below are simulated students)
+
+- **Survey design.** A choice-based conjoint: students see pairs of possible CodePath courses (weekly hours 3/5/8/10, college credit, certificate, live / self-paced / hybrid, start term, interview prep, employer access) plus "I wouldn't apply to either". 4 versions × 12 questions, built by a level-balanced swap search that lowers D-error (every level is shown equally often; a pure D-error search would only ever show 3 and 10 hours). `data/choice/survey.md` is ready to paste into Google Forms or Qualtrics.
+- **Model.** Hierarchical Bayesian multinomial logit (Gibbs sampling with a Metropolis step per student), so every student gets their own part-worths with uncertainty.
+- **Check.** 400 simulated students with preferences we set (anchored to our survey: time is the top barrier). The model recovers the population preferences (correlation 0.99) and predicts held-out choices better than a one-size-fits-all logit (61% vs 59% hit rate; random is 33%).
+- **What it produces** (simulated): what each feature is worth in weekly hours (a guaranteed first-round interview ≈ 2.4 hours a week, interview prep ≈ 1.8, college credit ≈ 1.6), the share who would apply to any course design by group, and an interactive simulator in the dashboard.
+
+### Clip engine, extended (cutting tested on a synthetic video; conversion simulated)
+
+- `cut_clips.py` turns each approved clip into a **1080×1920 vertical video**: it finds the speaker by motion, frames a 9:16 crop that follows them (only on clear moves, so it doesn't jitter), burns in large captions from the YouTube cues and writes a manifest with a UTM-tagged link per clip. Tested end to end on a generated video; CodePath supplies the MP4s of its own videos.
+- `clip_bandit.py` reads weekly views and sign-ups per clip and splits next week's promotion by **Thompson sampling**. In a 10-week simulation it brought in **770 more sign-ups (+40%) than promoting every clip equally**, from the same views, and found the best clip. It also ranks which doubt, once answered, converts best.
+
+### Skills radar, extended
+
+- `skill_trends.py --snapshot` saves each run; once 6+ weekly snapshots exist, binary segmentation with a BIC penalty flags **sudden shifts** in a skill's share of postings. In a 26-week simulation it found every planted jump (e.g. AI-agent skills 8% → 18%) within 3 weeks, and no false shifts. The first real snapshot was saved on Nov 29, 2026.
+
+### Uplift-targeted reminders (needs a one-cycle pilot; results below are simulated)
+
+- A randomized pilot (no reminder / general / targeted) lets **uplift models** (T-learner, X-learner, logistic with interactions) estimate how much each reminder changes each applicant's chance of finishing. **Off-policy evaluation** (inverse-propensity and doubly-robust) estimates any targeting rule's result before it is switched on; its 95% intervals covered the truth for nearly every policy.
+- In 20,000 simulated applicants: about half are helped by a reminder, 16% are put off by one more email. The X-learner policy sends **19% fewer reminders** than reminding everyone and gets slightly more finishers, so each 1,000 reminders produce **41 extra finishers vs 29**. The usual fix (remind the 50% most at risk) does worse than either.
+
+### Adaptive website engine (needs CodePath's web team; results below are simulated traffic)
+
+- Six headlines, each answering one known doubt. Context is privacy-safe only: traffic source, device, application phase. A per-message Bayesian logistic model is refit nightly and **Thompson sampling** picks the headline; 10% of visits stay random so results can always be measured, and every visit logs its probability so any rule can be evaluated offline.
+- `bandit_server.py` serves it (`/variant`, `/event`, `/health`, safe default on any bad input) and `website_engine/website_snippet.js` adds it to a page with a 300 ms fallback. Tested end to end.
+- 45 simulated days × 1,500 visitors: **48% more apply starts than the static page**. To be clear about where that comes from: while applications are open the gain is small (+4% in the first month, while it learns); most of it comes after applications close, when it switches to the waitlist message on its own. A classic A/B test never caught up. The offline estimate of its final policy was within 5% of the truth.
+
+### Outreach mix model + regional experiments (needs CodePath's outreach records; results below are simulated)
+
+- **Mix model**: weekly applications per region = region size × (seasonal baseline + each channel's effect), with **carryover** (geometric adstock) and **saturation** (Hill curves), fitted with Bayesian-style priors and a bootstrap over regions. Weekly data is autocorrelated, so it is down-weighted to its effective sample size.
+- **Regional experiment** read out with **synthetic control** and a placebo test. In the simulation, info sessions are scheduled when interest is already high, so weekly data alone over-credits them: the model said **909** extra applications for the test, the experiment measured **552** (90% CI 327–777, p = 0.005) against a true **574**.
+- **Calibration**: feeding the experiment back in brought the model's estimate to 566 and cut its average channel error from 1.5 to 0.9 points. Back-test error on 12 held-out weeks: 3%.
+- **Planner**: response curves and the budget split that maximizes applications, never beyond 3× what has been tried. Same budget, **+10% applications** (90% range 8–12%) in the simulation. Unit costs are placeholders for CodePath to set.
+
+### Course completion early warning (needs anonymized course activity; results below are simulated)
+
+- Kaplan-Meier curves show *when* students stop; a discrete-time hazard model predicts each active student's chance of stopping next week from this week's activity.
+- Trained on one simulated cohort, checked on another: **AUC 0.83**; flagging the riskiest 10% each week catches **49%** of next week's dropouts. It finds the week-3 stall that was built in. The weekly risk list gives reasons in plain words.
+- A randomized support test among flagged students: a **TA check-in kept 15 more points** of them enrolled at week 6 (95% CI 3–26); deadline extensions and study groups showed small effects that weren't statistically clear.
+
+### Impact evaluation (needs anonymized outcomes; results below are simulated)
+
+- Propensity score matching (5 nearest neighbors within a caliper, with regression bias correction), balance checks (every covariate under 0.1 SD after matching), bootstrap CIs, an IPW cross-check and an **E-value** for how strong an unmeasured factor would need to be. A methods note for funders is written automatically (`data/impact/demo_methods_note.md`).
+- The design matters more than the method. Simulated true effect: +12 points on internships. **Compared with waitlisted applicants: +10.9 (95% CI 7.7–14.2), truth recovered.** Compared with students who never applied: +14.4, an overstatement, because their motivation differs and can't be matched. So we recommend the waitlist comparison, or an admission lottery if seats ever run short.
+- Salary is measured only for students who got a tech job; in the simulation that comparison runs about $1,000 high, and the note says so.
+
+### Demand forecast and staffing (needs application counts by term; results below are simulated)
+
+- Log applications by course × region with term-of-year effects, the number of partner schools as a known driver, and trends shrunk toward a shared trend (so a course with 3 terms of history doesn't extrapolate wildly). Forecasts are reconciled so courses and regions add up to the total, with 80% ranges.
+- Back-test on 3 held-out terms: **6% course-level error vs 14% for "same term last year"**. It turns the forecast into enrollments, sections of 30 and TAs (1 per 25 students) per course.
+
 ---
 
 ## Run it
@@ -127,6 +187,19 @@ python3 phase3_nudges.py --applicants applicants.csv --sent reminders_sent.csv -
 python3 phase3_nudges.py --size --base 0.55 --lift 0.05
 python3 phase3_nudges.py --analyze test_results.csv
 
+# Extended tools: --demo runs each on simulated data with a known answer; real inputs are in templates/
+python3 choice_study.py --demo                     # or --design-only, then --responses answers.csv --design data/choice/design.csv
+python3 uplift_nudges.py --pilot pilot.csv
+python3 mix_model.py --weekly weekly_outreach.csv --experiment geo_test.csv
+python3 website_bandit.py --refit logs/website_events.csv --model data/website/model.json   # nightly
+python3 bandit_server.py --model data/website/model.json --port 8787
+python3 early_warning.py --activity course_activity.csv --week 3
+python3 impact_eval.py --outcomes outcomes.csv
+python3 demand_forecast.py --history demand_history.csv --plan partner_plan.csv
+python3 cut_clips.py --videos path/to/codepath_mp4s --vtt raw/clips --out clips_out/
+python3 clip_bandit.py --performance clip_performance.csv
+python3 skill_trends.py --snapshot                 # weekly; then --history data/skills_history
+
 # Phase 4 on CodePath data
 python3 phase4_attribution.py --touchpoints touchpoints.csv
 python3 phase4_attribution.py --plan-holdout data/top_targets.csv --n-schools 100   # real holdout plan + power table
@@ -143,12 +216,24 @@ python3 phase4_attribution.py --holdout holdout_results.csv
 - IDs are duplicated
 - counts are impossible (converted > sent)
 - a control group or holdout arm is missing
+- (extended tools) a survey answer to a question not in the design, a pilot arm other than none/general/targeted, a missing region-week, a website log with an impossible probability, rows after a student stopped, salaries outside $10k–$500k, a term not like `2026-Fall`, sign-ups above views
 
 Nothing is written when a check fails.
 
+| Template | Used by | One row per |
+| --- | --- | --- |
+| `choice_design_template.csv`, `choice_responses_template.csv` | `choice_study.py` | survey question / answer (respondent_id, version, task, choice 1/2/0, optional cc, first_gen) |
+| `uplift_pilot_template.csv` | `uplift_nudges.py` | applicant in the pilot (arm, finished, numeric features known before the reminder) |
+| `weekly_outreach_template.csv`, `geo_test_template.csv` | `mix_model.py` | region-week (applications + one column per channel); one experiment |
+| `website_logs_template.csv` | `website_bandit.py --refit` | logged visit (source, device, phase, arm, propensity, applied) |
+| `course_activity_template.csv` | `early_warning.py` | student-week while enrolled |
+| `outcomes_template.csv` | `impact_eval.py` | student (codepath 0/1, internship, salary, covariates) |
+| `demand_history_template.csv`, `partner_plan_template.csv` | `demand_forecast.py` | term × course × region; planned partners per region |
+| `clip_performance_template.csv` | `clip_bandit.py` | clip-week (views, sign-ups) |
+
 ## Testing
 
-`python3 -m pytest -q tests/` runs 62 tests in about a minute:
+`python3 -m pytest -q tests/` runs 103 tests in under two minutes (all 103 pass):
 
 | Area | What is checked |
 | --- | --- |
@@ -158,14 +243,25 @@ Nothing is written when a check fails.
 | Phase 4 | Markov result matches a hand calculation. No crash with zero enrollments. The real holdout plan is balanced in every stratum and reproducible. Power grows with schools. Paths follow time order. Exposure model recovers known effects. Holdout split is balanced in every size group. Holdout CI coverage and false-alarm rate by simulation. p-value never reported as 0. |
 | Input checks | All templates pass. Personal-data columns and hidden emails are refused. Funnel order, bad dates, future dates, duplicates, empty files, bad 0/1 values, test results with no control or impossible counts, touchpoint consistency, holdout arms. |
 | Command line | Every script runs end to end on demo data and on the templates. Bad files stop with a readable message and write nothing. Missing arguments explain themselves. |
-| Skills radar | Known false positives avoided ("JavaScript" isn't Java, "social security" isn't a security skill). Role families. A full offline run from saved feeds. |
+| Skills radar | Known false positives avoided ("JavaScript" isn't Java, "social security" isn't a security skill). Role families. A full offline run from saved feeds. Change points found within 3 weeks of where they were planted; none on a flat series. |
+| Choice simulator | Every level shown equally often, no identical pairs. Recovers known preferences (correlation > 0.95), beats a one-size logit on held-out questions, sensible acceptance rate. Fewer hours and credit raise applications; group differences that were built in show up. Bad answers refused. |
+| Uplift reminders | Models rank applicants by true lift (top 30% captures 2×+ random). Targeted policies beat blanket reminders per email. Off-policy 95% intervals cover the true value. |
+| Mix model + geo tests | Adstock and Hill by hand. The experiment's interval covers the true lift (p < 0.05) and calibration moves the model toward it. Calibration lowers channel error. Planner keeps the budget and stays within 3× of what was tried. Missing region-weeks refused. |
+| Website engine | Beats the static page and the A/B test on regret. Logged probabilities valid, 10% holdout, offline estimate close to the truth. Server end to end: variant, event logging, health, safe default on bad input or missing model. |
+| Early warning | AUC > 0.75, flagged students 3×+ the base dropout rate, calibrated within 5 points. Finds the week-3 stall and the TA check-in effect. Rows after a dropout refused. |
+| Impact evaluation | Balance under 0.1 after matching; the interval covers the true effect; closer than the raw gap; E-value > 1; methods note carries the numbers. |
+| Demand forecast | Courses and regions add up to the total; ranges ordered; beats "same term last year"; staffing arithmetic exact. |
+| Clip cutting + learning | Repeated caption lines dropped, cues re-timed; crop follows clear moves and ignores small ones; a real 1080×1920 clip is cut with the crop on the speaker; the bandit beats equal promotion and finds the best clip. |
 
 The real-data campus tests run when the Scorecard file is in `raw/` (or `SCORECARD=path`); otherwise they are skipped.
 
 ## Limits
 
 - **Only 15 current CodePath partners are public** (14 match a school in the data). CodePath reports 50+ for-credit partners. Three more schools appear in a 2019 article. They are listed with confidence `low` and left out unless `--include-old-partners` is set. Results barely change either way.
-- **Phase 3 and 4 numbers come from demo data.** The emails, holdout plan and power table are real and usable now. Funnel and channel results need CodePath's own exports, which only CodePath can run. The templates and `validate.py` let them do it without sharing personal data.
+- **Everything marked simulated is a demonstration that the tool finds a known answer, not a finding about CodePath.** The emails, holdout plan, power table, choice survey, website snippet and server, clip cutter and methods-note generator are real and usable now. Results need CodePath's own exports (or a survey/pilot CodePath approves). The templates and `validate.py` let them run without sharing personal data.
+- **Simulations are only as realistic as their assumptions.** Effect sizes in the demos (e.g. the website's 48%, the clip bandit's 40%) depend on how different the options were made; real gains are usually smaller. The tests check that each method recovers whatever the truth is, not that the truth is right.
+- **The choice study will lean toward campuses we can reach**; weight by school type when fielding more widely. The website engine needs enough traffic per context to learn (roughly a few thousand visits a week).
+- **Unit costs in the budget planner are placeholders** CodePath must set; the planner won't go beyond 3× what has been tried.
 - **The exposure model is only unbiased when exposure isn't driven by intent.** A student who searches for CodePath was already interested. Holdouts are the causal answer; the exposure model is the best non-experimental cross-check.
 - **Skills are tagged with a curated dictionary**, tested against known false positives. A trained extractor would catch more phrasing.
 - **The clip finder ranks candidates; it does not decide.** Every clip needs a person to watch it before use.

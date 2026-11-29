@@ -1,0 +1,17 @@
+[
+{
+"channel": "info_sessions",
+"regions_treated": 8,
+"weeks": 12,
+"extra_per_week": 3.0,
+"measured_lift": 551.75488294,
+"ci90_low": 326.9076119857,
+"ci90_high": 776.6021538943,
+"p_value": 0.0049751244,
+"pre_fit_rmse": 27.2029646854,
+"uncalibrated_model_lift": 909.1273611948,
+"residual_autocorrelation": 0.1895092743,
+"true_lift": 574.3305239479,
+"calibrated_model_lift": 565.5905418223
+}
+]

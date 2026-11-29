@@ -1,0 +1,8 @@
+check,value
+"corr(estimated, true) population means",0.994
+"mean abs error, population means",0.123
+"corr(estimated, true) individual part-worths",0.81
+"holdout hit rate, HB (per-student)",0.61
+"holdout hit rate, plain logit (everyone the same)",0.592
+"holdout hit rate, random guess",0.333
+Metropolis acceptance rate,0.298

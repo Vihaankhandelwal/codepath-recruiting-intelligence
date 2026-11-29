@@ -1,0 +1,5 @@
+comparison_group,outcome,naive_difference,matched_effect,ci95_low,ci95_high,true_effect
+Waitlisted applicants (recommended),Technical internship (rate),15.1,10.94,7.7,14.18,12.0
+Waitlisted applicants (recommended),"First-year salary, employed in tech ($)",11392.21,10265.15,9301.86,11228.44,9000.0
+Similar students who never applied,Technical internship (rate),18.21,14.38,11.39,17.36,12.0
+Similar students who never applied,"First-year salary, employed in tech ($)",13243.56,11657.91,10683.29,12632.53,9000.0

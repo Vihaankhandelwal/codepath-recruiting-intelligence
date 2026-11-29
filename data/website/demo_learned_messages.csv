@@ -1,0 +1,19 @@
+source,phase,best_message,message,predicted_start_rate_mobile
+search,open,interview_prep,Free technical interview prep for college students.,0.0518
+search,closing_soon,interview_prep,Free technical interview prep for college students.,0.0705
+search,closed,waitlist,Applications open soon. Join the list and get a reminder.,0.0752
+instagram,open,no_cs_major,No CS major needed. Start from zero.,0.0268
+instagram,closing_soon,no_cs_major,No CS major needed. Start from zero.,0.0289
+instagram,closed,waitlist,Applications open soon. Join the list and get a reminder.,0.0349
+tiktok,open,free_5hrs,Free. About 5 hours a week. Built for busy students.,0.0225
+tiktok,closing_soon,free_5hrs,Free. About 5 hours a week. Built for busy students.,0.0237
+tiktok,closed,waitlist,Applications open soon. Join the list and get a reminder.,0.0275
+creator,open,is_legit,Free and nonprofit. See exactly how it works and who it's for.,0.0308
+creator,closing_soon,is_legit,Free and nonprofit. See exactly how it works and who it's for.,0.0339
+creator,closed,waitlist,Applications open soon. Join the list and get a reminder.,0.0519
+partner_school,open,interview_prep,Free technical interview prep for college students.,0.0648
+partner_school,closing_soon,interview_prep,Free technical interview prep for college students.,0.0878
+partner_school,closed,waitlist,Applications open soon. Join the list and get a reminder.,0.0986
+direct,open,internship,Get ready for your first tech internship.,0.051
+direct,closing_soon,internship,Get ready for your first tech internship.,0.0709
+direct,closed,waitlist,Applications open soon. Join the list and get a reminder.,0.0871

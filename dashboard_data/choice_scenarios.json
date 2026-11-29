@@ -1,0 +1,226 @@
+[
+{
+"scenario": "Today's course (assumed)",
+"group": "All students",
+"apply_share": 0.2115,
+"low90": 0.1947,
+"high90": 0.2304,
+"change_pts": 0.0
+},
+{
+"scenario": "Today's course (assumed)",
+"group": "Community college",
+"apply_share": 0.1876,
+"low90": 0.1665,
+"high90": 0.2103,
+"change_pts": 0.0
+},
+{
+"scenario": "Today's course (assumed)",
+"group": "Four-year",
+"apply_share": 0.2285,
+"low90": 0.208,
+"high90": 0.2493,
+"change_pts": 0.0
+},
+{
+"scenario": "Today's course (assumed)",
+"group": "First-generation",
+"apply_share": 0.2183,
+"low90": 0.1949,
+"high90": 0.2415,
+"change_pts": 0.0
+},
+{
+"scenario": "Cut to 5 hours a week",
+"group": "All students",
+"apply_share": 0.4191,
+"low90": 0.3971,
+"high90": 0.442,
+"change_pts": 20.756
+},
+{
+"scenario": "Cut to 5 hours a week",
+"group": "Community college",
+"apply_share": 0.4049,
+"low90": 0.3788,
+"high90": 0.435,
+"change_pts": 21.7265
+},
+{
+"scenario": "Cut to 5 hours a week",
+"group": "Four-year",
+"apply_share": 0.4292,
+"low90": 0.4017,
+"high90": 0.4551,
+"change_pts": 20.0676
+},
+{
+"scenario": "Cut to 5 hours a week",
+"group": "First-generation",
+"apply_share": 0.4219,
+"low90": 0.3937,
+"high90": 0.4499,
+"change_pts": 20.3618
+},
+{
+"scenario": "Add college credit",
+"group": "All students",
+"apply_share": 0.321,
+"low90": 0.3009,
+"high90": 0.34,
+"change_pts": 10.9522
+},
+{
+"scenario": "Add college credit",
+"group": "Community college",
+"apply_share": 0.3037,
+"low90": 0.2806,
+"high90": 0.3272,
+"change_pts": 11.6146
+},
+{
+"scenario": "Add college credit",
+"group": "Four-year",
+"apply_share": 0.3333,
+"low90": 0.3077,
+"high90": 0.357,
+"change_pts": 10.4823
+},
+{
+"scenario": "Add college credit",
+"group": "First-generation",
+"apply_share": 0.3233,
+"low90": 0.2999,
+"high90": 0.3476,
+"change_pts": 10.501
+},
+{
+"scenario": "Add interview prep",
+"group": "All students",
+"apply_share": 0.3306,
+"low90": 0.3073,
+"high90": 0.3555,
+"change_pts": 11.9079
+},
+{
+"scenario": "Add interview prep",
+"group": "Community college",
+"apply_share": 0.2996,
+"low90": 0.2721,
+"high90": 0.329,
+"change_pts": 11.1973
+},
+{
+"scenario": "Add interview prep",
+"group": "Four-year",
+"apply_share": 0.3526,
+"low90": 0.3263,
+"high90": 0.3794,
+"change_pts": 12.412
+},
+{
+"scenario": "Add interview prep",
+"group": "First-generation",
+"apply_share": 0.338,
+"low90": 0.3101,
+"high90": 0.3664,
+"change_pts": 11.9665
+},
+{
+"scenario": "Guaranteed first-round interview",
+"group": "All students",
+"apply_share": 0.3069,
+"low90": 0.2843,
+"high90": 0.333,
+"change_pts": 9.5439
+},
+{
+"scenario": "Guaranteed first-round interview",
+"group": "Community college",
+"apply_share": 0.2668,
+"low90": 0.2351,
+"high90": 0.2965,
+"change_pts": 7.9185
+},
+{
+"scenario": "Guaranteed first-round interview",
+"group": "Four-year",
+"apply_share": 0.3354,
+"low90": 0.311,
+"high90": 0.3661,
+"change_pts": 10.697
+},
+{
+"scenario": "Guaranteed first-round interview",
+"group": "First-generation",
+"apply_share": 0.3229,
+"low90": 0.2937,
+"high90": 0.3542,
+"change_pts": 10.4603
+},
+{
+"scenario": "Self-paced option",
+"group": "All students",
+"apply_share": 0.2372,
+"low90": 0.2131,
+"high90": 0.2624,
+"change_pts": 2.5643
+},
+{
+"scenario": "Self-paced option",
+"group": "Community college",
+"apply_share": 0.2078,
+"low90": 0.18,
+"high90": 0.2365,
+"change_pts": 2.0255
+},
+{
+"scenario": "Self-paced option",
+"group": "Four-year",
+"apply_share": 0.2579,
+"low90": 0.2315,
+"high90": 0.2853,
+"change_pts": 2.9465
+},
+{
+"scenario": "Self-paced option",
+"group": "First-generation",
+"apply_share": 0.2469,
+"low90": 0.2177,
+"high90": 0.278,
+"change_pts": 2.8539
+},
+{
+"scenario": "5 hours + credit + interview prep",
+"group": "All students",
+"apply_share": 0.7206,
+"low90": 0.6994,
+"high90": 0.7444,
+"change_pts": 50.9103
+},
+{
+"scenario": "5 hours + credit + interview prep",
+"group": "Community college",
+"apply_share": 0.7189,
+"low90": 0.6934,
+"high90": 0.7488,
+"change_pts": 53.1281
+},
+{
+"scenario": "5 hours + credit + interview prep",
+"group": "Four-year",
+"apply_share": 0.7218,
+"low90": 0.6954,
+"high90": 0.7491,
+"change_pts": 49.337
+},
+{
+"scenario": "5 hours + credit + interview prep",
+"group": "First-generation",
+"apply_share": 0.7184,
+"low90": 0.6952,
+"high90": 0.7476,
+"change_pts": 50.011
+}
+]

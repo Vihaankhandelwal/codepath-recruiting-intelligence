@@ -1,0 +1,2 @@
+channel,regions_treated,weeks,extra_per_week,measured_lift,ci90_low,ci90_high,p_value,pre_fit_rmse,uncalibrated_model_lift,residual_autocorrelation,true_lift,calibrated_model_lift
+info_sessions,8,12,3.0,551.7548829399952,326.9076119857001,776.6021538942904,0.004975124378109453,27.202964685369242,909.1273611947888,0.1895092743329538,574.3305239478616,565.5905418222578

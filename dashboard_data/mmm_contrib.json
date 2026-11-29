@@ -1,0 +1,47 @@
+[
+{
+"channel": "info_sessions",
+"label": "Info sessions",
+"share_uncalibrated": 0.137856851,
+"share": 0.1290006375,
+"low90": 0.1102829775,
+"high90": 0.1716546619,
+"share_true": 0.1060635232
+},
+{
+"channel": "tech_fellow_hours",
+"label": "Tech Fellow hours",
+"share_uncalibrated": 0.0930236333,
+"share": 0.112588295,
+"low90": 0.083127001,
+"high90": 0.2653635986,
+"share_true": 0.1212234186
+},
+{
+"channel": "social_spend",
+"label": "Paid social ($)",
+"share_uncalibrated": 0.057751187,
+"share": 0.0595906131,
+"low90": 0.037380643,
+"high90": 0.0995776053,
+"share_true": 0.045712411
+},
+{
+"channel": "creator_posts",
+"label": "Creator posts",
+"share_uncalibrated": 0.0332174132,
+"share": 0.0308822998,
+"low90": 0.0148238755,
+"high90": 0.0677923589,
+"share_true": 0.0304399394
+},
+{
+"channel": "email_sends_k",
+"label": "Email (thousand sends)",
+"share_uncalibrated": 0.0346791253,
+"share": 0.0342963435,
+"low90": 0.0277835397,
+"high90": 0.0430693617,
+"share_true": 0.0340856832
+}
+]

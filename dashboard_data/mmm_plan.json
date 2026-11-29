@@ -1,0 +1,52 @@
+[
+{
+"channel": "info_sessions",
+"label": "Info sessions",
+"unit_cost": 300.0,
+"current_units_per_week": 1.344150641,
+"recommended_units_per_week": 1.5644573576,
+"current_spend": 403.2451923077,
+"recommended_spend": 469.3372072678,
+"marginal_apps_per_100_dollars": 0.8865457395
+},
+{
+"channel": "tech_fellow_hours",
+"label": "Tech Fellow hours",
+"unit_cost": 25.0,
+"current_units_per_week": 14.5862748043,
+"recommended_units_per_week": 18.828068855,
+"current_spend": 364.6568701077,
+"recommended_spend": 470.7017213741,
+"marginal_apps_per_100_dollars": 0.9772155998
+},
+{
+"channel": "social_spend",
+"label": "Paid social ($)",
+"unit_cost": 1.0,
+"current_units_per_week": 494.3494607802,
+"recommended_units_per_week": 282.5631750662,
+"current_spend": 494.3494607802,
+"recommended_spend": 282.5631750662,
+"marginal_apps_per_100_dollars": 0.448144626
+},
+{
+"channel": "creator_posts",
+"label": "Creator posts",
+"unit_cost": 250.0,
+"current_units_per_week": 0.5793269231,
+"recommended_units_per_week": 0.6562014331,
+"current_spend": 144.8317307692,
+"recommended_spend": 164.0503582867,
+"marginal_apps_per_100_dollars": 0.8332329327
+},
+{
+"channel": "email_sends_k",
+"label": "Email (thousand sends)",
+"unit_cost": 5.0,
+"current_units_per_week": 2.043079197,
+"recommended_units_per_week": 6.129237591,
+"current_spend": 10.215395985,
+"recommended_spend": 30.646187955,
+"marginal_apps_per_100_dollars": 20.0095455176
+}
+]

@@ -1,0 +1,128 @@
+[
+{
+"source": "search",
+"phase": "open",
+"best_message": "interview_prep",
+"message": "Free technical interview prep for college students.",
+"predicted_start_rate_mobile": 0.0518
+},
+{
+"source": "search",
+"phase": "closing_soon",
+"best_message": "interview_prep",
+"message": "Free technical interview prep for college students.",
+"predicted_start_rate_mobile": 0.0705
+},
+{
+"source": "search",
+"phase": "closed",
+"best_message": "waitlist",
+"message": "Applications open soon. Join the list and get a reminder.",
+"predicted_start_rate_mobile": 0.0752
+},
+{
+"source": "instagram",
+"phase": "open",
+"best_message": "no_cs_major",
+"message": "No CS major needed. Start from zero.",
+"predicted_start_rate_mobile": 0.0268
+},
+{
+"source": "instagram",
+"phase": "closing_soon",
+"best_message": "no_cs_major",
+"message": "No CS major needed. Start from zero.",
+"predicted_start_rate_mobile": 0.0289
+},
+{
+"source": "instagram",
+"phase": "closed",
+"best_message": "waitlist",
+"message": "Applications open soon. Join the list and get a reminder.",
+"predicted_start_rate_mobile": 0.0349
+},
+{
+"source": "tiktok",
+"phase": "open",
+"best_message": "free_5hrs",
+"message": "Free. About 5 hours a week. Built for busy students.",
+"predicted_start_rate_mobile": 0.0225
+},
+{
+"source": "tiktok",
+"phase": "closing_soon",
+"best_message": "free_5hrs",
+"message": "Free. About 5 hours a week. Built for busy students.",
+"predicted_start_rate_mobile": 0.0237
+},
+{
+"source": "tiktok",
+"phase": "closed",
+"best_message": "waitlist",
+"message": "Applications open soon. Join the list and get a reminder.",
+"predicted_start_rate_mobile": 0.0275
+},
+{
+"source": "creator",
+"phase": "open",
+"best_message": "is_legit",
+"message": "Free and nonprofit. See exactly how it works and who it's for.",
+"predicted_start_rate_mobile": 0.0308
+},
+{
+"source": "creator",
+"phase": "closing_soon",
+"best_message": "is_legit",
+"message": "Free and nonprofit. See exactly how it works and who it's for.",
+"predicted_start_rate_mobile": 0.0339
+},
+{
+"source": "creator",
+"phase": "closed",
+"best_message": "waitlist",
+"message": "Applications open soon. Join the list and get a reminder.",
+"predicted_start_rate_mobile": 0.0519
+},
+{
+"source": "partner_school",
+"phase": "open",
+"best_message": "interview_prep",
+"message": "Free technical interview prep for college students.",
+"predicted_start_rate_mobile": 0.0648
+},
+{
+"source": "partner_school",
+"phase": "closing_soon",
+"best_message": "interview_prep",
+"message": "Free technical interview prep for college students.",
+"predicted_start_rate_mobile": 0.0878
+},
+{
+"source": "partner_school",
+"phase": "closed",
+"best_message": "waitlist",
+"message": "Applications open soon. Join the list and get a reminder.",
+"predicted_start_rate_mobile": 0.0986
+},
+{
+"source": "direct",
+"phase": "open",
+"best_message": "internship",
+"message": "Get ready for your first tech internship.",
+"predicted_start_rate_mobile": 0.051
+},
+{
+"source": "direct",
+"phase": "closing_soon",
+"best_message": "internship",
+"message": "Get ready for your first tech internship.",
+"predicted_start_rate_mobile": 0.0709
+},
+{
+"source": "direct",
+"phase": "closed",
+"best_message": "waitlist",
+"message": "Applications open soon. Join the list and get a reminder.",
+"predicted_start_rate_mobile": 0.0871
+}
+]

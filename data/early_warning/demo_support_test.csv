@@ -1,0 +1,5 @@
+support,students,still_enrolled_week6,vs_nothing_pts,ci95_low_pts,ci95_high_pts
+none,144,0.354,0.0,-11.047,11.047
+ta_checkin,146,0.5,14.583,3.323,25.844
+deadline_extension,139,0.388,3.432,-7.823,14.687
+study_group,141,0.39,3.59,-7.627,14.808

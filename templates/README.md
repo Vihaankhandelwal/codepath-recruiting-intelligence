@@ -23,3 +23,10 @@ tech_fellow, career_center, edu_kit, partner_school, organic_search, ai_answer, 
 paid_search, other. Other names are kept but flagged.
 
 The example files are made up; they show the format only.
+
+## Extended tools
+
+The main README ("What CodePath would share") lists the templates for the choice survey, reminder pilot,
+weekly outreach panel and regional test, website logs, course activity, outcomes, demand history and clip
+performance. Check any of them with `python3 validate.py <kind> file.csv`, where kind is one of
+uplift_pilot, weekly_outreach, course_activity, outcomes, demand_history, clip_performance.

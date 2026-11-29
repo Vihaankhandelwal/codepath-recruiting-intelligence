@@ -45,11 +45,23 @@
 .ri .mini .big{font-size:var(--cds-font-size-heading)}
 .ri .tag.bad{color:var(--color-bad)}
 .ri .bars.short{min-height:120px}
+.ri .simgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:var(--cds-gap-sm);margin-bottom:var(--cds-gap-md)}
+.ri .simgrid label{display:grid;gap:4px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.ri .simrows{display:grid;gap:6px}
+.ri .simrow{display:grid;grid-template-columns:minmax(0,1fr) auto 5.5em;gap:8px;align-items:baseline;font-size:var(--cds-font-size-caption)}
+.ri .simrow b{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-heading);font-variant-numeric:tabular-nums}
+.ri .chg{text-align:right;font-variant-numeric:tabular-nums;color:var(--color-fg-muted)}.ri .chg.up{color:var(--color-ok)}.ri .chg.down{color:var(--color-bad)}
+.ri .legend{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-bottom:6px}
+.ri .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 10px;vertical-align:baseline}.ri .sw:first-child{margin-left:0}
+.ri .linechart{position:relative;min-height:220px}
+.ri .ltip{position:absolute;top:0;right:0;background:var(--color-bg);border:1px solid var(--color-border-line);border-radius:6px;padding:2px 8px;font-size:11px;font-variant-numeric:tabular-nums;pointer-events:none}
+.ri tr.pick td{font-weight:var(--cds-font-weight-medium)}
+.ri #system-table td:nth-child(3){max-width:28ch}
 </style>
 
 <div class="ri">
   <h1 id="title">CodePath Recruiting Intelligence: where to recruit, what to say, how to remind, and what worked</h1>
-  <p class="lede" id="takeaway">When known CodePath partners are hidden from the model, the target list still ranks them at the <b data-draw="rec_opp" data-source="recovery" data-field="median_percentile" data-where="method=Fit%20%C3%97%20size%20(target%20list)" class="dash-skeleton">—</b> percentile of 2,085 schools, and <b data-draw="stable" data-source="campus_metrics" data-field="value" data-where="metric=stable_in_top100" class="dash-skeleton">—</b> of the top 100 targets hold their place across 40 refits. <b data-draw="tests_line" data-source="tests_passed" class="dash-skeleton">—</b> automated tests pass. Phases 3 and 4 are shown on demo data with a known answer until CodePath shares its own.</p>
+  <p class="lede" id="takeaway">When known CodePath partners are hidden from the model, the target list still ranks them at the <b data-draw="rec_opp" data-source="recovery" data-field="median_percentile" data-where="method=Fit%20%C3%97%20size%20(target%20list)" class="dash-skeleton">—</b> percentile of 2,085 schools, and <b data-draw="stable" data-source="campus_metrics" data-field="value" data-where="metric=stable_in_top100" class="dash-skeleton">—</b> of the top 100 targets hold their place across 40 refits. <b data-draw="tests_line" data-source="tests_passed" class="dash-skeleton">—</b> automated tests pass. Every tool that needs CodePath's own data is shown on simulated data with a known answer until CodePath shares its exports.</p>
 
   <div class="kpis" id="kpis">
     <div class="card" id="k-schools"><div class="big dash-skeleton" data-draw="k_schools" data-source="campus_metrics" data-field="value" data-where="metric=schools">—</div><div class="lab">U.S. colleges with CS programs scored</div></div>
@@ -216,6 +228,202 @@
     </div>
   </section>
 
+  <section class="sec" id="system">
+    <span class="eyebrow">The system</span>
+    <h2>Ten tools, one recruiting loop</h2>
+    <p class="sub">Every project from our proposals is built and tested. The ones marked "real data" already run on public data. The others are ready for CodePath's exports (templates and input checks included); until then, each one is shown below on simulated data where the right answer is known, so you can see that it finds it.</p>
+    <div class="card scroll" id="system-card">
+      <table id="system-table">
+        <thead><tr><th>Stage</th><th>Tool</th><th>Question it answers</th><th>Method</th><th>Data</th></tr></thead>
+        <tbody>
+          <tr><td>Where</td><td>Campus Opportunity Engine</td><td>Which colleges to partner with next?</td><td>Positive-unlabeled learning, empirical-Bayes shrinkage, metro clustering</td><td><span class="tag ok">real data</span></td></tr>
+          <tr><td>Who</td><td>Student Choice Simulator</td><td>Which course changes win the most applicants?</td><td>Choice-based conjoint, hierarchical Bayesian logit</td><td><span class="tag warn">survey ready to field</span></td></tr>
+          <tr><td>What</td><td>Skills Radar</td><td>What do employers ask for, and what is rising?</td><td>Job-feed collection, skill tagging, change-point detection</td><td><span class="tag ok">real data</span></td></tr>
+          <tr><td>What</td><td>Question-Matched Clip Engine</td><td>Which video moments answer students' doubts, and which convert?</td><td>Hybrid retrieval, 9:16 auto-framing, Thompson-sampling bandit</td><td><span class="tag ok">real transcripts</span></td></tr>
+          <tr><td>How</td><td>Reminder planner + A/B kit</td><td>Who gets which reminder today, and did the new email win?</td><td>Rules engine, hashed assignment, z-test + Bayesian readout</td><td><span class="tag warn">needs CodePath data</span></td></tr>
+          <tr><td>How</td><td>Uplift-targeted reminders</td><td>Whom does a reminder actually help?</td><td>T-/X-learners, Qini curves, off-policy evaluation</td><td><span class="tag warn">needs a pilot</span></td></tr>
+          <tr><td>How</td><td>Adaptive Website Engine</td><td>Which message should each visitor see?</td><td>Contextual Thompson sampling, logged propensities, live API</td><td><span class="tag warn">needs web team</span></td></tr>
+          <tr><td>Did it work</td><td>Attribution, mix model, geo tests</td><td>What does each channel add, and where should the next dollar go?</td><td>Markov + exposure models, adstock/saturation MMM, synthetic control</td><td><span class="tag warn">needs CodePath data</span></td></tr>
+          <tr><td>Keep</td><td>Course Completion Early Warning</td><td>Who is about to stop, and what keeps them?</td><td>Survival analysis, discrete-time hazard model, randomized support test</td><td><span class="tag warn">needs CodePath data</span></td></tr>
+          <tr><td>Prove</td><td>Impact Evaluation + Demand Forecast</td><td>What does CodePath cause, and how many seats next term?</td><td>Propensity matching, E-values; hierarchical forecast, reconciliation</td><td><span class="tag warn">needs CodePath data</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec" id="choice">
+    <span class="eyebrow">01 · Who would apply</span>
+    <h2>Student Choice Simulator: which course changes win applicants <span class="demo">simulated students</span></h2>
+    <p class="sub">A choice survey shows students pairs of possible CodePath courses and asks which they would apply to. A hierarchical Bayesian model turns the choices into what each feature is worth to each student. The survey (4 versions × 12 questions) is ready to field; the numbers here come from 400 simulated students whose preferences we set, anchored to our Fall survey (time is the top barrier), and the model recovers them (correlation <b data-draw="ch_corr" data-source="choice_recovery" data-field="value" data-where="check=corr(estimated%2C%20true)%20population%20means" class="dash-skeleton">—</b>).</p>
+    <div class="two">
+      <div class="card" id="sim-card">
+        <h2>Try a course design</h2>
+        <div class="simgrid" id="sim-controls">
+          <label>Weekly hours<select class="dash-select" data-sim="hours" aria-label="Weekly hours"><option value="3">3</option><option value="5">5</option><option value="8" selected>8</option><option value="10">10</option></select></label>
+          <label>College credit<select class="dash-select" data-sim="credit" aria-label="College credit"><option value="0" selected>No</option><option value="1">Yes</option></select></label>
+          <label>Certificate<select class="dash-select" data-sim="cert" aria-label="Certificate"><option value="0">No</option><option value="1" selected>Yes</option></select></label>
+          <label>Format<select class="dash-select" data-sim="format" aria-label="Format"><option value="live" selected>Live online</option><option value="self">Self-paced</option><option value="hybrid">Hybrid</option></select></label>
+          <label>Start<select class="dash-select" data-sim="start" aria-label="Start term"><option value="fall" selected>Fall</option><option value="spring">Spring</option><option value="summer">Summer</option></select></label>
+          <label>Interview prep<select class="dash-select" data-sim="prep" aria-label="Interview prep"><option value="0" selected>No</option><option value="1">Yes</option></select></label>
+          <label>Employer access<select class="dash-select" data-sim="employer" aria-label="Employer access"><option value="none">None</option><option value="showcase" selected>Showcase</option><option value="interview">Guaranteed interview</option></select></label>
+        </div>
+        <div class="simout" data-draw="sim" data-source="choice_students" id="sim-out">—</div>
+        <p class="sub">Share of students who would apply rather than not, versus the assumed current course (8 hrs, certificate, live, employer showcase).</p>
+      </div>
+      <div class="card" id="tradeoffs-card">
+        <h2>What each feature is worth, in weekly hours</h2>
+        <p class="sub">How many more hours a week students would accept to get it (90% interval in the tooltip).</p>
+        <div class="bars short dash-skeleton" data-draw="tradeoffs" data-source="choice_tradeoffs" role="list" aria-label="Feature worth in weekly hours"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="clips-loop">
+    <span class="eyebrow">02 · What — learning loop</span>
+    <h2>Clips that convert, and skills on the rise <span class="demo">simulated</span></h2>
+    <p class="sub">Approved clips are cut to 9:16 with captions and a tracked link (tested on a synthetic video; CodePath supplies its MP4s). Each week a bandit moves promotion toward the clips that bring sign-ups. The skills radar saves a weekly snapshot and flags sudden shifts.</p>
+    <div class="three">
+      <div class="card" id="clipbandit-card">
+        <h2>Promotion by bandit vs. equal</h2>
+        <div class="mini">
+          <div><div class="big dash-skeleton" data-draw="cb_extra" data-source="clip_bandit" data-field="extra_signups_vs_equal" data-where="policy=Bandit%20(Thompson%20sampling)">—</div><div class="lab">extra sign-ups over 10 weeks, same views</div></div>
+        </div>
+        <div class="bars short dash-skeleton" data-draw="cb_bars" data-source="clip_bandit" role="list" aria-label="Sign-ups per 1,000 views by policy"></div>
+      </div>
+      <div class="card" id="clipdoubts-card">
+        <h2>Sign-ups per 1,000 views, by doubt answered</h2>
+        <div class="bars short dash-skeleton" data-draw="cb_doubts" data-source="clip_doubts" role="list" aria-label="Sign-ups per 1,000 views by doubt"></div>
+      </div>
+      <div class="card scroll" id="trends-card">
+        <h2>Skill shifts detected</h2>
+        <table data-source="skill_trends" data-row-key="skill" id="trends-table">
+          <thead><tr><th data-field="skill">Skill</th><th data-field="last_change_date">Since</th><th class="n" data-field="share_before">Before</th><th class="n" data-field="share_after">After</th></tr></thead>
+          <tbody data-draw="trends"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="uplift">
+    <span class="eyebrow">03 · How — who to remind</span>
+    <h2>Uplift-targeted reminders <span class="demo">simulated pilot</span></h2>
+    <p class="sub">A one-cycle randomized pilot (no reminder / general / targeted) lets uplift models estimate whom each reminder helps. In 20,000 simulated applicants, <b data-draw="up_persuadable" data-source="uplift_segments" data-field="share" data-where="segment=Persuadable" class="dash-skeleton">—</b> are helped by a reminder and <b data-draw="up_dogs" data-source="uplift_segments" data-field="share" data-where="segment=Sleeping%20dog%20(a%20reminder%20hurts)" class="dash-skeleton">—</b> are put off by one more email. Values are estimated from the pilot (doubly robust), with the simulation's true value beside them.</p>
+    <div class="card scroll" id="uplift-card">
+      <table data-source="uplift_policies" data-row-key="policy" id="uplift-table">
+        <thead><tr><th data-field="policy">Policy</th><th class="n" data-field="reminders_sent_per_1000">Reminders per 1,000</th><th class="n" data-field="finish_rate_dr">Finish rate (est.)</th><th class="n" data-field="finish_rate_true">True</th><th class="n" data-field="extra_finishers_per_1000">Extra finishers per 1,000</th><th class="n" data-field="extra_finishers_per_1000_reminders">per 1,000 reminders</th></tr></thead>
+        <tbody data-draw="uplift"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec" id="website">
+    <span class="eyebrow">03 · How — what the site says</span>
+    <h2>Adaptive Website Engine <span class="demo">simulated traffic</span></h2>
+    <p class="sub">The page asks a small server which headline to show, using only traffic source, device and application phase (no personal data, 300 ms fallback to the default). 10% of visits stay random so results can always be measured. Over 45 simulated days the engine made <b data-draw="web_lift" data-source="web_policies" data-field="lift_vs_static_pct" data-where="policy=Adaptive%20engine%20(bandit)" class="dash-skeleton">—</b> more apply starts than the static page. Most of the gain comes after applications close, when it switches on its own to the waitlist message.</p>
+    <div class="two">
+      <div class="card" id="webdaily-card">
+        <h2>Daily apply-start rate</h2>
+        <div class="legend" id="webdaily-legend"><span class="sw" data-c="muted"></span>Static page <span class="sw" data-c="1"></span>A/B test, then winner <span class="sw" data-c="0"></span>Adaptive engine</div>
+        <div class="linechart dash-skeleton" data-draw="webdaily" data-source="web_daily" id="webdaily-chart"></div>
+      </div>
+      <div class="card scroll" id="weblearned-card">
+        <h2>What it learned to show (mobile visitors)</h2>
+        <table data-source="web_learned" data-row-key="source,phase" id="weblearned-table">
+          <thead><tr><th data-field="source">Came from</th><th data-field="phase">Applications</th><th data-field="message">Headline shown</th></tr></thead>
+          <tbody data-draw="weblearned"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="mmm">
+    <span class="eyebrow">04 · Did it work — where the next dollar goes</span>
+    <h2>Outreach mix model, checked by a regional experiment <span class="demo">simulated regions</span></h2>
+    <p class="sub">24 simulated regions × 104 weeks, where info sessions get scheduled when interest is already high, so weekly data alone over-credits them. A randomized regional test measured <b data-draw="geo_lift" data-source="mmm_geo" data-field="measured_lift" data-row="0" class="dash-skeleton">—</b> extra applications (true: <b data-draw="geo_true" data-source="mmm_geo" data-field="true_lift" data-row="0" class="dash-skeleton">—</b>; the uncalibrated model said <b data-draw="geo_uncal" data-source="mmm_geo" data-field="uncalibrated_model_lift" data-row="0" class="dash-skeleton">—</b>). Feeding the test back in cut the model's channel error from <b data-draw="mmm_e0" data-source="mmm_check" data-field="mean_abs_error_pts_uncalibrated" data-row="0" class="dash-skeleton">—</b> to <b data-draw="mmm_e1" data-source="mmm_check" data-field="mean_abs_error_pts_calibrated" data-row="0" class="dash-skeleton">—</b> points.</p>
+    <div class="two">
+      <div class="card" id="geo-card">
+        <h2>Treated regions vs. their synthetic control</h2>
+        <div class="legend" id="geo-legend"><span class="sw" data-c="0"></span>Treated regions <span class="sw" data-c="muted"></span>Synthetic control · shaded: test weeks</div>
+        <div class="linechart dash-skeleton" data-draw="geogap" data-source="mmm_geo_gap" id="geo-chart"></div>
+      </div>
+      <div class="card scroll" id="contrib-card">
+        <h2>Share of applications each channel adds</h2>
+        <table data-source="mmm_contrib" data-row-key="channel" id="contrib-table">
+          <thead><tr><th data-field="label">Channel</th><th class="n" data-field="share_true">True</th><th class="n" data-field="share_uncalibrated">Model</th><th class="n" data-field="share">Calibrated</th></tr></thead>
+          <tbody data-draw="contrib"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card scroll" id="mmmplan-card" style="margin-top:var(--cds-gap-lg)">
+      <h2>Same budget, better split: <b data-draw="plan_gain" data-source="mmm_plan_summary" data-field="gain_pct" data-row="0" class="dash-skeleton">—</b> more applications</h2>
+      <p class="sub">Unit costs are placeholders for CodePath to set. The planner never goes beyond 3× what has been tried, since the curves aren't known past that.</p>
+      <table data-source="mmm_plan" data-row-key="channel" id="mmmplan-table">
+        <thead><tr><th data-field="label">Channel</th><th class="n" data-field="current_spend">Weekly spend now</th><th class="n" data-field="recommended_spend">Recommended</th><th class="n" data-field="marginal_apps_per_100_dollars">Apps per extra $100</th></tr></thead>
+        <tbody data-draw="mmmplan"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec" id="keep">
+    <span class="eyebrow">05 · Keep them</span>
+    <h2>Course Completion Early Warning <span class="demo">simulated cohorts</span></h2>
+    <p class="sub">Trained on one simulated cohort and checked on another. Flagging the riskiest 10% each week catches <b data-draw="ew_share" data-source="ew_check" data-field="share_of_dropouts_in_top10pct_flagged" data-row="0" class="dash-skeleton">—</b> of next week's dropouts (AUC <b data-draw="ew_auc" data-source="ew_check" data-field="auc_next_week_dropout" data-row="0" class="dash-skeleton">—</b>). A randomized support test then shows what keeps flagged students in.</p>
+    <div class="three">
+      <div class="card" id="hazard-card">
+        <h2>Share who stop after each week</h2>
+        <div class="bars short dash-skeleton" data-draw="hazard" data-source="ew_hazard" role="list" aria-label="Dropout rate by week"></div>
+      </div>
+      <div class="card scroll" id="support-card">
+        <h2>Still enrolled at week 6, flagged students</h2>
+        <table data-source="ew_support" data-row-key="support" id="support-table">
+          <thead><tr><th data-field="support">Support</th><th class="n" data-field="still_enrolled_week6">Still in</th><th class="n" data-field="vs_nothing_pts">vs. none</th></tr></thead>
+          <tbody data-draw="support"></tbody>
+        </table>
+      </div>
+      <div class="card scroll" id="risk-card">
+        <h2>Week-3 risk list (sample)</h2>
+        <table data-source="ew_risk" data-row-key="student_id" id="risk-table">
+          <thead><tr><th data-field="student_id">Student (hashed)</th><th class="n" data-field="risk_next_week">Risk</th><th data-field="why">Why</th></tr></thead>
+          <tbody data-draw="risk"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="prove">
+    <span class="eyebrow">06 · Prove it</span>
+    <h2>Impact evaluation: what CodePath itself adds <span class="demo">simulated outcomes</span></h2>
+    <p class="sub">Participants are matched with similar non-participants on what was known before they applied. In the simulation the true effect is +12 points on internships and +$9,000 in salary. Comparing with waitlisted applicants recovers it; comparing with students who never applied overstates it, because motivation can't be matched. So we recommend the waitlist comparison, and a methods note for funders is written automatically.</p>
+    <div class="card scroll" id="impact-card">
+      <table data-source="impact_design" data-row-key="comparison_group,outcome" id="impact-table">
+        <thead><tr><th data-field="comparison_group">Compared with</th><th data-field="outcome">Outcome</th><th class="n" data-field="naive_difference">Raw gap</th><th class="n" data-field="matched_effect">Matched effect</th><th class="n" data-field="ci95_low">95% CI</th><th class="n" data-field="true_effect">True</th></tr></thead>
+        <tbody data-draw="impact"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec" id="forecast">
+    <span class="eyebrow">07 · Plan for it</span>
+    <h2>Demand forecast and staffing <span class="demo">simulated history</span></h2>
+    <p class="sub">Applications by course and region for the next three terms, with an 80% range, adding up across levels. On held-out terms the course-level error is <b data-draw="fc_err" data-source="fc_backtest" data-field="mape_model" data-where="level=Course" class="dash-skeleton">—</b>, versus <b data-draw="fc_naive" data-source="fc_backtest" data-field="mape_same_term_last_year" data-where="level=Course" class="dash-skeleton">—</b> for "same term last year".</p>
+    <div class="two">
+      <div class="card scroll" id="fc-card">
+        <h2>Applications forecast</h2>
+        <table data-source="fc_forecast" data-row-key="term,level" id="fc-table">
+          <thead><tr><th data-field="term">Term</th><th data-field="level">Level</th><th class="n" data-field="likely">Likely</th><th class="n" data-field="low80">80% range</th></tr></thead>
+          <tbody data-draw="fc"></tbody>
+        </table>
+      </div>
+      <div class="card scroll" id="staff-card">
+        <h2>Staffing it implies (likely case)</h2>
+        <table data-source="fc_staffing" data-row-key="term,course" id="staff-table">
+          <thead><tr><th data-field="term">Term</th><th data-field="course">Course</th><th class="n" data-field="enrollments">Students</th><th class="n" data-field="sections">Sections</th><th class="n" data-field="tas">TAs</th></tr></thead>
+          <tbody data-draw="staff"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
   <section class="sec" id="testing">
     <span class="eyebrow">Quality</span>
     <h2>Testing</h2>
@@ -230,7 +438,7 @@
 
   <details id="method">
     <summary>How this was built and what it can't tell you yet</summary>
-    <p>Campus fit uses College Scorecard (Nov 2, 2026 release) and the 12 CodePath partners named on codepath.org; 11 match a school in the data. CodePath reports 50+ partners, and its full list would make the ranking much stronger. CS share is shrunk toward each state's average so small schools aren't over-read, and minority-serving status also counts enrollment (25%+ Hispanic, 40%+ Black, 20%+ Native) because Scorecard's flag is blank for some schools. Skills come from public Greenhouse and Lever job feeds pulled Nov 26, 2026, tagged with a skill dictionary. Clips come from YouTube captions of 6 CodePath videos. Phase 3 and 4 figures are from synthetic data: they show the tools recover known answers, not how CodePath's funnel or channels perform. The exposure model is only unbiased where exposure isn't driven by interest, so holdouts are the causal answer. All inputs use hashed applicant IDs; no personal data is used.</p>
+    <p>Campus fit uses College Scorecard (Nov 2, 2026 release) and the 15 current CodePath partners named in public sources; 14 match a school in the data. CodePath reports 50+ partners, and its full list would make the ranking much stronger. CS share is shrunk toward each state's average so small schools aren't over-read, and minority-serving status also counts enrollment (25%+ Hispanic, 40%+ Black, 20%+ Native) because Scorecard's flag is blank for some schools. Skills come from public Greenhouse and Lever job feeds pulled Nov 26, 2026, tagged with a skill dictionary. Clips come from YouTube captions of 8 CodePath videos. Every section marked simulated uses synthetic data: it shows the tool recovers a known answer, not how CodePath's funnel, channels, students or outcomes actually perform. The exposure model is only unbiased where exposure isn't driven by interest, so holdouts are the causal answer. All inputs use hashed applicant IDs; no personal data is used.</p>
   </details>
 </div>
 
@@ -413,6 +621,174 @@
       ts.append(s); tr.append(ts);
       return tr;
     }));
+  });
+}
+</script>
+<script>
+{
+  const enc = (s) => encodeURIComponent(String(s));
+  const fmt = d3.format(',');
+  const pct = d3.format('.0%');
+  const pct1 = d3.format('.1%');
+  const busy = (el, st) => { el.classList.toggle('dash-skeleton', st === 'loading'); };
+  const one = (name, id, f) => dash.draw(name, (el) => {
+    const d = dash.data(id); busy(el, d.status);
+    const v = d.status === 'ok' && d.data && d.data.length ? f(d.data) : null;
+    el.textContent = v == null ? '—' : v;
+  });
+  const row = (rows, k, v) => rows.find((r) => String(r[k]) === v);
+  one('ch_corr', 'choice_recovery', (r) => { const x = row(r, 'check', 'corr(estimated, true) population means'); return x ? d3.format('.2f')(x.value) : null; });
+  one('cb_extra', 'clip_bandit', (r) => { const x = row(r, 'policy', 'Bandit (Thompson sampling)'); return x ? '+' + fmt(x.extra_signups_vs_equal) : null; });
+  one('up_persuadable', 'uplift_segments', (r) => { const x = row(r, 'segment', 'Persuadable'); return x ? pct(x.share) : null; });
+  one('up_dogs', 'uplift_segments', (r) => { const x = row(r, 'segment', 'Sleeping dog (a reminder hurts)'); return x ? pct(x.share) : null; });
+  one('web_lift', 'web_policies', (r) => { const x = row(r, 'policy', 'Adaptive engine (bandit)'); return x ? d3.format('.0f')(x.lift_vs_static_pct) + '%' : null; });
+  one('geo_lift', 'mmm_geo', (r) => fmt(Math.round(r[0].measured_lift)));
+  one('geo_true', 'mmm_geo', (r) => fmt(Math.round(r[0].true_lift)));
+  one('geo_uncal', 'mmm_geo', (r) => fmt(Math.round(r[0].uncalibrated_model_lift)));
+  one('mmm_e0', 'mmm_check', (r) => d3.format('.1f')(r[0].mean_abs_error_pts_uncalibrated));
+  one('mmm_e1', 'mmm_check', (r) => d3.format('.1f')(r[0].mean_abs_error_pts_calibrated));
+  one('plan_gain', 'mmm_plan_summary', (r) => d3.format('.0f')(r[0].gain_pct) + '%');
+  one('ew_share', 'ew_check', (r) => pct(r[0].share_of_dropouts_in_top10pct_flagged));
+  one('ew_auc', 'ew_check', (r) => d3.format('.2f')(r[0].auc_next_week_dropout));
+  one('fc_err', 'fc_backtest', (r) => { const x = row(r, 'level', 'Course'); return x ? pct1(x.mape_model) : null; });
+  one('fc_naive', 'fc_backtest', (r) => { const x = row(r, 'level', 'Course'); return x ? pct1(x.mape_same_term_last_year) : null; });
+
+  const barRow = (label, value, max, text, src, field, where, color, tip) => {
+    const r = document.createElement('div'); r.className = 'bar'; r.setAttribute('role', 'listitem');
+    const nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = label; nm.title = label;
+    const tr = document.createElement('div'); tr.className = 'tr';
+    const fl = document.createElement('div'); fl.className = 'fl'; fl.style.width = `${Math.max(1, 100 * Math.max(0, value) / max)}%`; fl.style.background = color;
+    tr.append(fl); if (tip) r.title = tip;
+    const v = document.createElement('div'); v.className = 'v'; v.textContent = text;
+    v.setAttribute('data-source', src); v.setAttribute('data-field', field); v.setAttribute('data-where', where);
+    r.append(nm, tr, v);
+    return r;
+  };
+  const bars = (name, id, build) => dash.draw(name, (el) => {
+    const d = dash.data(id); busy(el, d.status);
+    if (d.status !== 'ok') { el.replaceChildren(); return; }
+    el.replaceChildren(...build(d.data));
+  });
+  bars('tradeoffs', 'choice_tradeoffs', (data) => {
+    const max = d3.max(data, (r) => +r.high90) || 1;
+    return data.filter((r) => +r.worth_hours_per_week > 0).map((r) => barRow(r.feature, +r.worth_hours_per_week, max,
+      d3.format('.1f')(r.worth_hours_per_week) + ' h', 'choice_tradeoffs', 'worth_hours_per_week', `feature=${enc(r.feature)}`,
+      dash.colors[0], `90% interval ${r.low90}–${r.high90} hours a week`));
+  });
+  bars('cb_bars', 'clip_bandit', (data) => {
+    const max = d3.max(data, (r) => +r.signups_per_1000_views) || 1;
+    return data.map((r) => barRow(r.policy, +r.signups_per_1000_views, max, d3.format('.2f')(r.signups_per_1000_views),
+      'clip_bandit', 'signups_per_1000_views', `policy=${enc(r.policy)}`, r.policy.startsWith('Bandit') ? dash.colors[0] : 'var(--cds-chart-muted)',
+      `${fmt(r.signups)} sign-ups from ${fmt(r.views)} views`));
+  });
+  bars('cb_doubts', 'clip_doubts', (data) => {
+    const max = d3.max(data, (r) => +r.signups_per_1000_views) || 1;
+    return data.map((r) => barRow(r.doubt_id.replace(/_/g, ' '), +r.signups_per_1000_views, max, d3.format('.2f')(r.signups_per_1000_views),
+      'clip_doubts', 'signups_per_1000_views', `doubt_id=${enc(r.doubt_id)}`, dash.colors[1] || dash.colors[0], `${pct(r.prob_best_doubt)} chance this doubt converts best`));
+  });
+  bars('hazard', 'ew_hazard', (data) => {
+    const max = d3.max(data, (r) => +r.dropout_rate_next_week) || 1;
+    return data.filter((r) => +r.week < 10).map((r) => barRow(`Week ${r.week}`, +r.dropout_rate_next_week, max, pct1(r.dropout_rate_next_week),
+      'ew_hazard', 'dropout_rate_next_week', `week=${r.week}`, +r.week === 3 || +r.week === 4 ? dash.colors[0] : 'var(--cds-chart-muted)'));
+  });
+
+  const table = (name, id, cols, extra) => dash.draw(name, (el) => {
+    const d = dash.data(id);
+    if (d.status === 'error') { const tr = document.createElement('tr'); const td = document.createElement('td'); td.className = 'err'; td.colSpan = cols.length; td.textContent = 'This table did not load.'; tr.append(td); el.replaceChildren(tr); return; }
+    if (d.status !== 'ok') { el.replaceChildren(); return; }
+    el.replaceChildren(...d.data.map((r) => {
+      const tr = document.createElement('tr');
+      for (const [k, f] of cols) { const td = document.createElement('td'); if (f) td.className = 'n'; td.textContent = f ? f(r[k], r) : r[k]; tr.append(td); }
+      if (extra) extra(tr, r);
+      return tr;
+    }));
+  });
+  const n0 = (v) => fmt(Math.round(+v));
+  const sh1 = (v) => v == null ? '·' : pct1(+v);
+  const pts = (v) => d3.format('+.1f')(+v);
+  const p1 = (v) => d3.format('.1f')(+v);
+  table('trends', 'skill_trends', [['skill'], ['last_change_date'], ['share_before', (v) => pct(+v)], ['share_after', (v) => pct(+v)]]);
+  table('uplift', 'uplift_policies', [['policy'], ['reminders_sent_per_1000', n0], ['finish_rate_dr', sh1], ['finish_rate_true', sh1],
+    ['extra_finishers_per_1000', (v) => d3.format('.0f')(+v)], ['extra_finishers_per_1000_reminders', (v) => d3.format('.0f')(+v)]],
+    (tr, r) => { if (r.recommended === true || r.recommended === 'True') tr.classList.add('pick'); tr.title = `95% CI ${pct1(r.ci95_low)}–${pct1(r.ci95_high)}`; });
+  table('weblearned', 'web_learned', [['source', (v) => String(v).replace(/_/g, ' ')], ['phase', (v) => String(v).replace(/_/g, ' ')], ['message']],
+    (tr) => { tr.firstChild.className = ''; tr.children[1].className = ''; });
+  table('contrib', 'mmm_contrib', [['label'], ['share_true', sh1], ['share_uncalibrated', sh1], ['share', sh1]],
+    (tr, r) => { tr.title = `Calibrated 90% interval ${pct1(r.low90)}–${pct1(r.high90)}`; });
+  table('mmmplan', 'mmm_plan', [['label'], ['current_spend', (v) => '$' + n0(v)], ['recommended_spend', (v) => '$' + n0(v)], ['marginal_apps_per_100_dollars', (v) => d3.format('.2f')(+v)]]);
+  table('support', 'ew_support', [['support', (v) => String(v).replace(/_/g, ' ')], ['still_enrolled_week6', (v) => pct(+v)], ['vs_nothing_pts', pts]],
+    (tr, r) => { tr.firstChild.className = ''; tr.title = `95% CI ${pts(r.ci95_low_pts)} to ${pts(r.ci95_high_pts)} points, ${r.students} students`; });
+  table('risk', 'ew_risk', [['student_id'], ['risk_next_week', (v) => pct(+v)], ['why']]);
+  const money = (v, r) => r.outcome.startsWith('First') ? '$' + n0(v) : pts(v) + ' pts';
+  table('impact', 'impact_design', [['comparison_group'], ['outcome'], ['naive_difference', money], ['matched_effect', money],
+    ['ci95_low', (v, r) => r.outcome.startsWith('First') ? `$${n0(r.ci95_low)}–$${n0(r.ci95_high)}` : `${p1(r.ci95_low)}–${p1(r.ci95_high)}`], ['true_effect', money]]);
+  table('fc', 'fc_forecast', [['term'], ['level', (v) => String(v).replace('Course: ', '')], ['likely', n0], ['low80', (v, r) => `${n0(r.low80)}–${n0(r.high80)}`]],
+    (tr, r) => { tr.children[1].className = ''; if (r.level === 'Total') tr.classList.add('pick'); });
+  table('staff', 'fc_staffing', [['term'], ['course'], ['enrollments', n0], ['sections', n0], ['tas', n0]]);
+
+  for (const sw of document.querySelectorAll('.ri .sw')) sw.style.background = sw.dataset.c === 'muted' ? 'var(--cds-chart-muted)' : (dash.colors[+sw.dataset.c] || dash.colors[0]);
+
+  // Course-design simulator: share of students who would apply, from each student's estimated preferences
+  const sim = () => {
+    const v = {};
+    for (const s of document.querySelectorAll('[data-sim]')) v[s.dataset.sim] = s.value;
+    return v;
+  };
+  const xOf = (v) => [+v.hours, +v.credit, +v.cert, v.format === 'self' ? 1 : 0, v.format === 'hybrid' ? 1 : 0,
+    v.start === 'spring' ? 1 : 0, v.start === 'summer' ? 1 : 0, +v.prep, v.employer === 'showcase' ? 1 : 0, v.employer === 'interview' ? 1 : 0];
+  const share = (rows, x) => d3.mean(rows, (s) => { let u = -s.b10; for (let i = 0; i < 10; i++) u += x[i] * s['b' + i]; return 1 / (1 + Math.exp(-u)); });
+  const BASE = { hours: 8, credit: 0, cert: 1, format: 'live', start: 'fall', prep: 0, employer: 'showcase' };
+  dash.draw('sim', (el) => {
+    const d = dash.data('choice_students'); busy(el, d.status);
+    if (d.status !== 'ok' || !d.data.length) { el.textContent = '—'; return; }
+    const x = xOf(sim()), x0 = xOf(BASE);
+    const groups = [['All students', d.data], ['Community college', d.data.filter((s) => +s.cc === 1)], ['Four-year', d.data.filter((s) => +s.cc === 0)], ['First-generation', d.data.filter((s) => +s.fg === 1)]];
+    const out = document.createElement('div'); out.className = 'simrows';
+    for (const [name, rows] of groups) {
+      const a = share(rows, x), b = share(rows, x0);
+      const r = document.createElement('div'); r.className = 'simrow';
+      const n = document.createElement('span'); n.textContent = name;
+      const big = document.createElement('b'); big.textContent = pct(a);
+      const ch = document.createElement('span'); ch.className = 'chg'; ch.textContent = `${d3.format('+.0f')(100 * (a - b))} pts`;
+      ch.classList.toggle('up', a - b > 0.005); ch.classList.toggle('down', a - b < -0.005);
+      r.append(n, big, ch); out.append(r);
+    }
+    el.replaceChildren(out);
+  });
+  for (const s of document.querySelectorAll('[data-sim]')) s.addEventListener('change', () => dash.draw('sim'));
+
+  // Line charts with a hover readout kept inside the chart
+  const lines = (el, data, xKey, series, colors, labels, shade) => {
+    el.replaceChildren();
+    const W = Math.max(260, el.clientWidth || 520), H = 220, m = { t: 10, r: 12, b: 26, l: 46 };
+    const x = d3.scaleLinear().domain(d3.extent(data, (r) => +r[xKey])).range([m.l, W - m.r]);
+    const y = d3.scaleLinear().domain([0, d3.max(data, (r) => d3.max(series, (s) => +r[s])) * 1.08]).nice().range([H - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img');
+    if (shade) svg.append('rect').attr('x', x(shade[0])).attr('y', m.t).attr('width', x(shade[1]) - x(shade[0])).attr('height', H - m.b - m.t).attr('fill', 'var(--cds-chart-grid)');
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(6).tickSizeOuter(0)).attr('color', 'var(--color-fg-muted)');
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(series.some((s) => d3.max(data, (r) => +r[s]) < 1) ? d3.format('.1%') : d3.format(','))).attr('color', 'var(--color-fg-muted)');
+    series.forEach((s, i) => svg.append('path').datum(data).attr('fill', 'none').attr('stroke', colors[i]).attr('stroke-width', 2)
+      .attr('d', d3.line().x((r) => x(+r[xKey])).y((r) => y(+r[s]))));
+    const tip = document.createElement('div'); tip.className = 'ltip'; tip.hidden = true; el.append(tip);
+    const rule = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).attr('stroke', 'var(--color-fg-muted)').attr('opacity', 0);
+    svg.on('pointermove', (ev) => {
+      const [px] = d3.pointer(ev); const xv = Math.round(x.invert(px));
+      const r = data.find((q) => +q[xKey] === xv); if (!r) return;
+      rule.attr('x1', x(xv)).attr('x2', x(xv)).attr('opacity', 0.5);
+      tip.hidden = false; tip.textContent = `${xKey === 'day' ? 'Day' : 'Week'} ${xv}: ` + series.map((s, i) => `${labels[i]} ${+r[s] < 1 ? pct1(r[s]) : fmt(Math.round(r[s]))}`).join(' · ');
+    }).on('pointerleave', () => { tip.hidden = true; rule.attr('opacity', 0); });
+  };
+  dash.draw('webdaily', (el) => {
+    const d = dash.data('web_daily'); busy(el, d.status);
+    if (d.status !== 'ok' || !d.data.length) { el.textContent = '—'; return; }
+    lines(el, d.data, 'day', ['static', 'ab_test', 'bandit'], ['var(--cds-chart-muted)', dash.colors[1] || dash.colors[0], dash.colors[0]], ['Static', 'A/B', 'Engine']);
+  });
+  dash.draw('geogap', (el) => {
+    const d = dash.data('mmm_geo_gap'); const g = dash.data('mmm_geo'); busy(el, d.status);
+    if (d.status !== 'ok' || !d.data.length) { el.textContent = '—'; return; }
+    const rows = d.data.filter((r) => +r.week >= 40);
+    const sh = g.status === 'ok' && g.data.length ? [80, 80 + +g.data[0].weeks - 1] : null;
+    lines(el, rows, 'week', ['treated', 'synthetic'], [dash.colors[0], 'var(--cds-chart-muted)'], ['Treated', 'Synthetic'], sh);
   });
 }
 </script>

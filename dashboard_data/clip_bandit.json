@@ -1,0 +1,16 @@
+[
+{
+"policy": "Promote every clip equally",
+"views": 636131,
+"signups": 1942,
+"signups_per_1000_views": 3.053,
+"extra_signups_vs_equal": 0
+},
+{
+"policy": "Bandit (Thompson sampling)",
+"views": 634842,
+"signups": 2712,
+"signups_per_1000_views": 4.272,
+"extra_signups_vs_equal": 770
+}
+]

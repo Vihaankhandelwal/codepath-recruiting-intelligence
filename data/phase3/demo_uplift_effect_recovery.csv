@@ -1,0 +1,7 @@
+arm,model,corr_with_true_effect,mean_abs_error_pts
+general,T-learner,0.296,4.991
+general,X-learner,0.476,3.155
+general,Logistic with interactions,0.232,3.385
+targeted,T-learner,0.641,4.98
+targeted,X-learner,0.76,3.139
+targeted,Logistic with interactions,0.706,3.575

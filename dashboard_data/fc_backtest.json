@@ -1,0 +1,17 @@
+[
+{
+"level": "Course x region",
+"mape_model": 0.0999,
+"mape_same_term_last_year": 0.1437
+},
+{
+"level": "Course",
+"mape_model": 0.0595,
+"mape_same_term_last_year": 0.1352
+},
+{
+"level": "Total",
+"mape_model": 0.0268,
+"mape_same_term_last_year": 0.3428
+}
+]

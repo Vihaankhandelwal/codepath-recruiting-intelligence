@@ -1,0 +1,38 @@
+[
+{
+"comparison_group": "Waitlisted applicants (recommended)",
+"outcome": "Technical internship (rate)",
+"naive_difference": 15.1,
+"matched_effect": 10.94,
+"ci95_low": 7.7,
+"ci95_high": 14.18,
+"true_effect": 12.0
+},
+{
+"comparison_group": "Waitlisted applicants (recommended)",
+"outcome": "First-year salary, employed in tech ($)",
+"naive_difference": 11392.21,
+"matched_effect": 10265.15,
+"ci95_low": 9301.86,
+"ci95_high": 11228.44,
+"true_effect": 9000.0
+},
+{
+"comparison_group": "Similar students who never applied",
+"outcome": "Technical internship (rate)",
+"naive_difference": 18.21,
+"matched_effect": 14.38,
+"ci95_low": 11.39,
+"ci95_high": 17.36,
+"true_effect": 12.0
+},
+{
+"comparison_group": "Similar students who never applied",
+"outcome": "First-year salary, employed in tech ($)",
+"naive_difference": 13243.56,
+"matched_effect": 11657.91,
+"ci95_low": 10683.29,
+"ci95_high": 12632.53,
+"true_effect": 9000.0
+}
+]

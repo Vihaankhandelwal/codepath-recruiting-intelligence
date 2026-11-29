@@ -1,0 +1,8 @@
+covariate,smd_before,smd_after
+Community college,-0.108,0.012
+First-generation,0.027,0.008
+GPA band (1-4),0.321,-0.002
+Year in school,-0.026,0.01
+Had an internship before,0.041,0.097
+Coded before,0.259,-0.005
+Minority-serving school,0.124,-0.009

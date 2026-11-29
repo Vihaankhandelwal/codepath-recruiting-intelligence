@@ -1,0 +1,76 @@
+term,level,likely,low80,high80
+2027-Spring,Total,8612.9,8103.9,9139.2
+2027-Spring,Course: Applied AI Engineering,3055.6,2822.0,3308.6
+2027-Spring,Course: Cybersecurity,1205.4,1104.3,1323.7
+2027-Spring,Course: Intro to Software Engineering,2584.8,2385.3,2799.2
+2027-Spring,Course: Technical Interview Prep,1767.1,1645.4,1906.8
+2027-Spring,Region: Midwest,1486.1,1359.2,1621.8
+2027-Spring,Region: Northeast,2072.8,1927.8,2231.8
+2027-Spring,Region: South,2517.8,2309.2,2733.6
+2027-Spring,Region: West,2536.3,2336.2,2758.9
+2027-Spring,Applied AI Engineering | Midwest,518.4,438.5,607.3
+2027-Spring,Applied AI Engineering | Northeast,736.5,664.9,812.9
+2027-Spring,Applied AI Engineering | South,885.6,786.4,1003.2
+2027-Spring,Applied AI Engineering | West,915.2,790.7,1054.6
+2027-Spring,Cybersecurity | Midwest,190.3,159.1,229.9
+2027-Spring,Cybersecurity | Northeast,298.7,258.3,343.6
+2027-Spring,Cybersecurity | South,357.6,301.6,427.2
+2027-Spring,Cybersecurity | West,358.7,316.8,405.6
+2027-Spring,Intro to Software Engineering | Midwest,475.9,429.6,529.7
+2027-Spring,Intro to Software Engineering | Northeast,609.8,532.9,690.9
+2027-Spring,Intro to Software Engineering | South,740.0,640.2,845.4
+2027-Spring,Intro to Software Engineering | West,759.0,656.9,872.3
+2027-Spring,Technical Interview Prep | Midwest,301.4,260.0,347.6
+2027-Spring,Technical Interview Prep | Northeast,427.8,378.0,481.3
+2027-Spring,Technical Interview Prep | South,534.6,474.4,601.6
+2027-Spring,Technical Interview Prep | West,503.4,456.8,551.0
+2027-Summer,Total,5166.8,4768.6,5607.5
+2027-Summer,Course: Applied AI Engineering,1848.5,1670.7,2042.6
+2027-Summer,Course: Cybersecurity,729.6,657.9,814.5
+2027-Summer,Course: Intro to Software Engineering,1539.6,1395.4,1695.9
+2027-Summer,Course: Technical Interview Prep,1049.1,958.9,1159.2
+2027-Summer,Region: Midwest,895.2,798.8,992.7
+2027-Summer,Region: Northeast,1238.9,1130.1,1365.0
+2027-Summer,Region: South,1509.8,1368.7,1681.7
+2027-Summer,Region: West,1522.8,1374.0,1689.1
+2027-Summer,Applied AI Engineering | Midwest,314.7,262.7,378.5
+2027-Summer,Applied AI Engineering | Northeast,443.2,393.8,498.5
+2027-Summer,Applied AI Engineering | South,536.4,462.8,619.3
+2027-Summer,Applied AI Engineering | West,554.2,474.7,650.4
+2027-Summer,Cybersecurity | Midwest,115.2,93.9,141.3
+2027-Summer,Cybersecurity | Northeast,181.2,154.9,214.0
+2027-Summer,Cybersecurity | South,217.5,180.1,262.8
+2027-Summer,Cybersecurity | West,215.7,185.9,249.7
+2027-Summer,Intro to Software Engineering | Midwest,286.4,252.9,322.0
+2027-Summer,Intro to Software Engineering | Northeast,360.6,311.6,420.4
+2027-Summer,Intro to Software Engineering | South,440.2,374.2,522.9
+2027-Summer,Intro to Software Engineering | West,452.4,384.4,531.0
+2027-Summer,Technical Interview Prep | Midwest,179.0,152.1,211.2
+2027-Summer,Technical Interview Prep | Northeast,254.0,219.7,293.5
+2027-Summer,Technical Interview Prep | South,315.7,276.7,362.0
+2027-Summer,Technical Interview Prep | West,300.4,267.4,338.0
+2027-Fall,Total,12041.7,10983.0,13256.3
+2027-Fall,Course: Applied AI Engineering,4353.0,3878.3,4902.0
+2027-Fall,Course: Cybersecurity,1719.1,1515.7,1955.1
+2027-Fall,Course: Intro to Software Engineering,3551.6,3185.3,3993.7
+2027-Fall,Course: Technical Interview Prep,2418.0,2175.5,2678.4
+2027-Fall,Region: Midwest,2081.8,1842.9,2342.3
+2027-Fall,Region: Northeast,2876.6,2588.8,3207.8
+2027-Fall,Region: South,3539.0,3165.7,3972.8
+2027-Fall,Region: West,3544.2,3151.6,3988.7
+2027-Fall,Applied AI Engineering | Midwest,742.6,604.1,903.1
+2027-Fall,Applied AI Engineering | Northeast,1040.7,913.4,1188.7
+2027-Fall,Applied AI Engineering | South,1261.4,1073.3,1490.3
+2027-Fall,Applied AI Engineering | West,1308.3,1089.4,1572.2
+2027-Fall,Cybersecurity | Midwest,270.4,217.4,340.6
+2027-Fall,Cybersecurity | Northeast,425.5,359.7,506.8
+2027-Fall,Cybersecurity | South,518.8,414.9,645.0
+2027-Fall,Cybersecurity | West,504.4,429.2,594.2
+2027-Fall,Intro to Software Engineering | Midwest,660.7,575.1,761.0
+2027-Fall,Intro to Software Engineering | Northeast,823.8,697.9,984.9
+2027-Fall,Intro to Software Engineering | South,1024.6,854.9,1209.9
+2027-Fall,Intro to Software Engineering | West,1042.5,873.2,1248.9
+2027-Fall,Technical Interview Prep | Midwest,408.1,341.2,495.8
+2027-Fall,Technical Interview Prep | Northeast,586.6,501.5,685.2
+2027-Fall,Technical Interview Prep | South,734.2,628.5,853.3
+2027-Fall,Technical Interview Prep | West,689.1,609.0,780.9

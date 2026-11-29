@@ -1,0 +1,4 @@
+policy,visitors,apply_starts,expected_starts,start_rate,regret_vs_best_possible,last_2_weeks_rate,rate_open,rate_closing_soon,rate_closed,extra_starts_vs_static,lift_vs_static_pct
+Static page (one message),67500,2125,2043.288,0.0303,1454.2019,0.0148,0.0352,0.0457,0.0124,0.0,0.0
+"A/B test, then winner",67500,2031,2046.9475,0.0303,1450.5425,0.0155,0.0344,0.0481,0.013,3.6595,0.1791
+Adaptive engine (bandit),67500,2987,3020.3262,0.0447,477.1638,0.0582,0.0365,0.0483,0.0588,977.0381,47.817

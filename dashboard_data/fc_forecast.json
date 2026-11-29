@@ -1,0 +1,107 @@
+[
+{
+"term": "2027-Spring",
+"level": "Total",
+"likely": 8612.9,
+"low80": 8103.9,
+"high80": 9139.2
+},
+{
+"term": "2027-Spring",
+"level": "Course: Applied AI Engineering",
+"likely": 3055.6,
+"low80": 2822.0,
+"high80": 3308.6
+},
+{
+"term": "2027-Spring",
+"level": "Course: Cybersecurity",
+"likely": 1205.4,
+"low80": 1104.3,
+"high80": 1323.7
+},
+{
+"term": "2027-Spring",
+"level": "Course: Intro to Software Engineering",
+"likely": 2584.8,
+"low80": 2385.3,
+"high80": 2799.2
+},
+{
+"term": "2027-Spring",
+"level": "Course: Technical Interview Prep",
+"likely": 1767.1,
+"low80": 1645.4,
+"high80": 1906.8
+},
+{
+"term": "2027-Summer",
+"level": "Total",
+"likely": 5166.8,
+"low80": 4768.6,
+"high80": 5607.5
+},
+{
+"term": "2027-Summer",
+"level": "Course: Applied AI Engineering",
+"likely": 1848.5,
+"low80": 1670.7,
+"high80": 2042.6
+},
+{
+"term": "2027-Summer",
+"level": "Course: Cybersecurity",
+"likely": 729.6,
+"low80": 657.9,
+"high80": 814.5
+},
+{
+"term": "2027-Summer",
+"level": "Course: Intro to Software Engineering",
+"likely": 1539.6,
+"low80": 1395.4,
+"high80": 1695.9
+},
+{
+"term": "2027-Summer",
+"level": "Course: Technical Interview Prep",
+"likely": 1049.1,
+"low80": 958.9,
+"high80": 1159.2
+},
+{
+"term": "2027-Fall",
+"level": "Total",
+"likely": 12041.7,
+"low80": 10983.0,
+"high80": 13256.3
+},
+{
+"term": "2027-Fall",
+"level": "Course: Applied AI Engineering",
+"likely": 4353.0,
+"low80": 3878.3,
+"high80": 4902.0
+},
+{
+"term": "2027-Fall",
+"level": "Course: Cybersecurity",
+"likely": 1719.1,
+"low80": 1515.7,
+"high80": 1955.1
+},
+{
+"term": "2027-Fall",
+"level": "Course: Intro to Software Engineering",
+"likely": 3551.6,
+"low80": 3185.3,
+"high80": 3993.7
+},
+{
+"term": "2027-Fall",
+"level": "Course: Technical Interview Prep",
+"likely": 2418.0,
+"low80": 2175.5,
+"high80": 2678.4
+}
+]

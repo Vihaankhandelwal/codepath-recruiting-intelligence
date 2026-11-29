@@ -1,0 +1,51 @@
+[
+{
+"doubt_id": "jobs",
+"views": 375052,
+"signups": 1792,
+"signups_per_1000_views": 4.7756,
+"prob_best_doubt": 0.9645
+},
+{
+"doubt_id": "free",
+"views": 132087,
+"signups": 573,
+"signups_per_1000_views": 4.3325,
+"prob_best_doubt": 0.02
+},
+{
+"doubt_id": "ai_course",
+"views": 22509,
+"signups": 86,
+"signups_per_1000_views": 3.7975,
+"prob_best_doubt": 0.0118
+},
+{
+"doubt_id": "get_in",
+"views": 20165,
+"signups": 71,
+"signups_per_1000_views": 3.5009,
+"prob_best_doubt": 0.0035
+},
+{
+"doubt_id": "non_cs",
+"views": 19931,
+"signups": 62,
+"signups_per_1000_views": 3.0986,
+"prob_best_doubt": 0.0002
+},
+{
+"doubt_id": "time",
+"views": 45117,
+"signups": 97,
+"signups_per_1000_views": 2.153,
+"prob_best_doubt": 0.0
+},
+{
+"doubt_id": "what",
+"views": 19981,
+"signups": 31,
+"signups_per_1000_views": 1.57,
+"prob_best_doubt": 0.0
+}
+]

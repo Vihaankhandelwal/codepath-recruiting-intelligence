@@ -1,0 +1,11 @@
+[
+{
+"mean_abs_error_pts_uncalibrated": 1.5080560991,
+"mean_abs_error_pts_calibrated": 0.922069213,
+"info_sessions_error_pts_uncalibrated": 3.1793327729,
+"info_sessions_error_pts_calibrated": 2.2937114228,
+"ci90_covers_truth_share": 0.8,
+"mape_model": 0.0298378304,
+"mape_naive_last_weeks": 0.3760001619
+}
+]

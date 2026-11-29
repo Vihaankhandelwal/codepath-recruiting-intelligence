@@ -1,0 +1,110 @@
+[
+{
+"term": "2027-Spring",
+"course": "Applied AI Engineering",
+"case": "likely",
+"applications": 3056,
+"enrollments": 1161,
+"sections": 39,
+"tas": 47
+},
+{
+"term": "2027-Spring",
+"course": "Cybersecurity",
+"case": "likely",
+"applications": 1205,
+"enrollments": 506,
+"sections": 17,
+"tas": 21
+},
+{
+"term": "2027-Spring",
+"course": "Intro to Software Engineering",
+"case": "likely",
+"applications": 2585,
+"enrollments": 1163,
+"sections": 39,
+"tas": 47
+},
+{
+"term": "2027-Spring",
+"course": "Technical Interview Prep",
+"case": "likely",
+"applications": 1767,
+"enrollments": 707,
+"sections": 24,
+"tas": 29
+},
+{
+"term": "2027-Summer",
+"course": "Applied AI Engineering",
+"case": "likely",
+"applications": 1848,
+"enrollments": 702,
+"sections": 24,
+"tas": 29
+},
+{
+"term": "2027-Summer",
+"course": "Cybersecurity",
+"case": "likely",
+"applications": 730,
+"enrollments": 306,
+"sections": 11,
+"tas": 13
+},
+{
+"term": "2027-Summer",
+"course": "Intro to Software Engineering",
+"case": "likely",
+"applications": 1540,
+"enrollments": 693,
+"sections": 24,
+"tas": 28
+},
+{
+"term": "2027-Summer",
+"course": "Technical Interview Prep",
+"case": "likely",
+"applications": 1049,
+"enrollments": 420,
+"sections": 14,
+"tas": 17
+},
+{
+"term": "2027-Fall",
+"course": "Applied AI Engineering",
+"case": "likely",
+"applications": 4353,
+"enrollments": 1654,
+"sections": 56,
+"tas": 67
+},
+{
+"term": "2027-Fall",
+"course": "Cybersecurity",
+"case": "likely",
+"applications": 1719,
+"enrollments": 722,
+"sections": 25,
+"tas": 29
+},
+{
+"term": "2027-Fall",
+"course": "Intro to Software Engineering",
+"case": "likely",
+"applications": 3552,
+"enrollments": 1598,
+"sections": 54,
+"tas": 64
+},
+{
+"term": "2027-Fall",
+"course": "Technical Interview Prep",
+"case": "likely",
+"applications": 2418,
+"enrollments": 967,
+"sections": 33,
+"tas": 39
+}
+]

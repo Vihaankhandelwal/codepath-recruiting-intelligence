@@ -1,0 +1,131 @@
+date,skill,postings_with_skill,total_postings
+2026-06-01,AI agents / LLM apps,20,288
+2026-06-01,Python,215,288
+2026-06-01,Java,135,288
+2026-06-01,Cloud (AWS/GCP/Azure),95,288
+2026-06-01,Cybersecurity basics,39,288
+2026-06-08,AI agents / LLM apps,26,270
+2026-06-08,Python,212,270
+2026-06-08,Java,138,270
+2026-06-08,Cloud (AWS/GCP/Azure),75,270
+2026-06-08,Cybersecurity basics,25,270
+2026-06-15,AI agents / LLM apps,21,266
+2026-06-15,Python,198,266
+2026-06-15,Java,126,266
+2026-06-15,Cloud (AWS/GCP/Azure),80,266
+2026-06-15,Cybersecurity basics,36,266
+2026-06-22,AI agents / LLM apps,28,277
+2026-06-22,Python,210,277
+2026-06-22,Java,119,277
+2026-06-22,Cloud (AWS/GCP/Azure),89,277
+2026-06-22,Cybersecurity basics,39,277
+2026-06-29,AI agents / LLM apps,27,288
+2026-06-29,Python,211,288
+2026-06-29,Java,143,288
+2026-06-29,Cloud (AWS/GCP/Azure),80,288
+2026-06-29,Cybersecurity basics,35,288
+2026-07-06,AI agents / LLM apps,17,256
+2026-07-06,Python,176,256
+2026-07-06,Java,113,256
+2026-07-06,Cloud (AWS/GCP/Azure),93,256
+2026-07-06,Cybersecurity basics,37,256
+2026-07-13,AI agents / LLM apps,22,242
+2026-07-13,Python,161,242
+2026-07-13,Java,136,242
+2026-07-13,Cloud (AWS/GCP/Azure),85,242
+2026-07-13,Cybersecurity basics,34,242
+2026-07-20,AI agents / LLM apps,22,278
+2026-07-20,Python,213,278
+2026-07-20,Java,109,278
+2026-07-20,Cloud (AWS/GCP/Azure),71,278
+2026-07-20,Cybersecurity basics,28,278
+2026-07-27,AI agents / LLM apps,22,244
+2026-07-27,Python,191,244
+2026-07-27,Java,112,244
+2026-07-27,Cloud (AWS/GCP/Azure),72,244
+2026-07-27,Cybersecurity basics,30,244
+2026-08-03,AI agents / LLM apps,15,221
+2026-08-03,Python,170,221
+2026-08-03,Java,108,221
+2026-08-03,Cloud (AWS/GCP/Azure),66,221
+2026-08-03,Cybersecurity basics,27,221
+2026-08-10,AI agents / LLM apps,23,281
+2026-08-10,Python,209,281
+2026-08-10,Java,152,281
+2026-08-10,Cloud (AWS/GCP/Azure),95,281
+2026-08-10,Cybersecurity basics,28,281
+2026-08-17,AI agents / LLM apps,22,284
+2026-08-17,Python,203,284
+2026-08-17,Java,142,284
+2026-08-17,Cloud (AWS/GCP/Azure),81,284
+2026-08-17,Cybersecurity basics,30,284
+2026-08-24,AI agents / LLM apps,19,252
+2026-08-24,Python,184,252
+2026-08-24,Java,105,252
+2026-08-24,Cloud (AWS/GCP/Azure),63,252
+2026-08-24,Cybersecurity basics,27,252
+2026-08-31,AI agents / LLM apps,21,224
+2026-08-31,Python,156,224
+2026-08-31,Java,101,224
+2026-08-31,Cloud (AWS/GCP/Azure),63,224
+2026-08-31,Cybersecurity basics,30,224
+2026-09-07,AI agents / LLM apps,21,285
+2026-09-07,Python,221,285
+2026-09-07,Java,120,285
+2026-09-07,Cloud (AWS/GCP/Azure),74,285
+2026-09-07,Cybersecurity basics,34,285
+2026-09-14,AI agents / LLM apps,22,233
+2026-09-14,Python,169,233
+2026-09-14,Java,90,233
+2026-09-14,Cloud (AWS/GCP/Azure),73,233
+2026-09-14,Cybersecurity basics,23,233
+2026-09-21,AI agents / LLM apps,15,274
+2026-09-21,Python,203,274
+2026-09-21,Java,107,274
+2026-09-21,Cloud (AWS/GCP/Azure),82,274
+2026-09-21,Cybersecurity basics,34,274
+2026-09-28,AI agents / LLM apps,40,251
+2026-09-28,Python,192,251
+2026-09-28,Java,98,251
+2026-09-28,Cloud (AWS/GCP/Azure),80,251
+2026-09-28,Cybersecurity basics,37,251
+2026-10-05,AI agents / LLM apps,39,224
+2026-10-05,Python,174,224
+2026-10-05,Java,80,224
+2026-10-05,Cloud (AWS/GCP/Azure),72,224
+2026-10-05,Cybersecurity basics,40,224
+2026-10-12,AI agents / LLM apps,57,266
+2026-10-12,Python,200,266
+2026-10-12,Java,98,266
+2026-10-12,Cloud (AWS/GCP/Azure),78,266
+2026-10-12,Cybersecurity basics,34,266
+2026-10-19,AI agents / LLM apps,46,275
+2026-10-19,Python,196,275
+2026-10-19,Java,103,275
+2026-10-19,Cloud (AWS/GCP/Azure),92,275
+2026-10-19,Cybersecurity basics,59,275
+2026-10-26,AI agents / LLM apps,37,253
+2026-10-26,Python,192,253
+2026-10-26,Java,88,253
+2026-10-26,Cloud (AWS/GCP/Azure),85,253
+2026-10-26,Cybersecurity basics,36,253
+2026-11-02,AI agents / LLM apps,48,271
+2026-11-02,Python,210,271
+2026-11-02,Java,115,271
+2026-11-02,Cloud (AWS/GCP/Azure),81,271
+2026-11-02,Cybersecurity basics,37,271
+2026-11-09,AI agents / LLM apps,44,253
+2026-11-09,Python,185,253
+2026-11-09,Java,101,253
+2026-11-09,Cloud (AWS/GCP/Azure),69,253
+2026-11-09,Cybersecurity basics,49,253
+2026-11-16,AI agents / LLM apps,62,299
+2026-11-16,Python,204,299
+2026-11-16,Java,133,299
+2026-11-16,Cloud (AWS/GCP/Azure),82,299
+2026-11-16,Cybersecurity basics,50,299
+2026-11-23,AI agents / LLM apps,45,273
+2026-11-23,Python,210,273
+2026-11-23,Java,107,273
+2026-11-23,Cloud (AWS/GCP/Azure),79,273
+2026-11-23,Cybersecurity basics,64,273

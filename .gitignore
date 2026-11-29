@@ -6,3 +6,5 @@ data/campus_table.csv
 data/demo/
 tests/results.xml
 .pytest_cache/
+clips_out/
+logs/

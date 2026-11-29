@@ -1,0 +1,22 @@
+[
+{
+"outcome": "Technical internship (rate)",
+"naive_difference": 15.1,
+"matched_effect": 10.94,
+"ci95_low": 7.7,
+"ci95_high": 14.18,
+"ipw_effect": 12.16,
+"e_value": 2.16,
+"true_effect": 12.0
+},
+{
+"outcome": "First-year salary, employed in tech ($)",
+"naive_difference": 11392.21,
+"matched_effect": 10265.15,
+"ci95_low": 9301.86,
+"ci95_high": 11228.44,
+"ipw_effect": 9690.25,
+"e_value": null,
+"true_effect": 9000.0
+}
+]

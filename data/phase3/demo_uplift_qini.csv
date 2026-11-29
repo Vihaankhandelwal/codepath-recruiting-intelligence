@@ -1,0 +1,9 @@
+arm,model,extra_finishers_top30_per_1000,extra_finishers_random30_per_1000,qini_area
+general,T-learner,2.704,2.639,1.481
+general,X-learner,2.148,2.639,1.558
+general,Logistic with interactions,2.008,2.639,-0.424
+general,True effects,7.88,2.639,3.089
+targeted,T-learner,18.16,5.87,5.566
+targeted,X-learner,18.279,5.87,6.378
+targeted,Logistic with interactions,14.146,5.87,5.331
+targeted,True effects,14.873,5.87,7.257

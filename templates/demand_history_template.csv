@@ -1,0 +1,125 @@
+term,course,region,applications,enrollments,partner_schools
+2021-Fall,Intro to Software Engineering,West,389,171,8
+2021-Fall,Intro to Software Engineering,South,415,209,12
+2021-Fall,Intro to Software Engineering,Northeast,380,170,17
+2021-Fall,Intro to Software Engineering,Midwest,279,128,21
+2021-Fall,Technical Interview Prep,West,266,109,8
+2021-Fall,Technical Interview Prep,South,373,157,12
+2021-Fall,Technical Interview Prep,Northeast,274,114,17
+2021-Fall,Technical Interview Prep,Midwest,234,80,21
+2021-Fall,Cybersecurity,West,175,75,8
+2021-Fall,Cybersecurity,South,165,60,12
+2021-Fall,Cybersecurity,Northeast,134,67,17
+2021-Fall,Cybersecurity,Midwest,101,40,21
+2022-Spring,Intro to Software Engineering,West,399,185,10
+2022-Spring,Intro to Software Engineering,South,335,149,12
+2022-Spring,Intro to Software Engineering,Northeast,342,152,17
+2022-Spring,Intro to Software Engineering,Midwest,247,109,22
+2022-Spring,Technical Interview Prep,West,286,119,10
+2022-Spring,Technical Interview Prep,South,252,99,12
+2022-Spring,Technical Interview Prep,Northeast,233,101,17
+2022-Spring,Technical Interview Prep,Midwest,159,56,22
+2022-Spring,Cybersecurity,West,156,58,10
+2022-Spring,Cybersecurity,South,161,69,12
+2022-Spring,Cybersecurity,Northeast,146,62,17
+2022-Spring,Cybersecurity,Midwest,82,37,22
+2022-Summer,Intro to Software Engineering,West,232,126,10
+2022-Summer,Intro to Software Engineering,South,236,90,14
+2022-Summer,Intro to Software Engineering,Northeast,178,71,19
+2022-Summer,Intro to Software Engineering,Midwest,136,59,22
+2022-Summer,Technical Interview Prep,West,122,43,10
+2022-Summer,Technical Interview Prep,South,169,68,14
+2022-Summer,Technical Interview Prep,Northeast,115,43,19
+2022-Summer,Technical Interview Prep,Midwest,105,46,22
+2022-Summer,Cybersecurity,West,76,36,10
+2022-Summer,Cybersecurity,South,77,34,14
+2022-Summer,Cybersecurity,Northeast,91,35,19
+2022-Summer,Cybersecurity,Midwest,64,28,22
+2022-Fall,Intro to Software Engineering,West,539,253,10
+2022-Fall,Intro to Software Engineering,South,542,240,16
+2022-Fall,Intro to Software Engineering,Northeast,408,184,19
+2022-Fall,Intro to Software Engineering,Midwest,312,130,22
+2022-Fall,Technical Interview Prep,West,360,153,10
+2022-Fall,Technical Interview Prep,South,319,128,16
+2022-Fall,Technical Interview Prep,Northeast,377,156,19
+2022-Fall,Technical Interview Prep,Midwest,235,92,22
+2022-Fall,Cybersecurity,West,155,68,10
+2022-Fall,Cybersecurity,South,261,114,16
+2022-Fall,Cybersecurity,Northeast,164,71,19
+2022-Fall,Cybersecurity,Midwest,135,63,22
+2023-Spring,Intro to Software Engineering,West,551,225,13
+2023-Spring,Intro to Software Engineering,South,456,214,16
+2023-Spring,Intro to Software Engineering,Northeast,296,132,19
+2023-Spring,Intro to Software Engineering,Midwest,237,102,22
+2023-Spring,Technical Interview Prep,West,310,111,13
+2023-Spring,Technical Interview Prep,South,349,148,16
+2023-Spring,Technical Interview Prep,Northeast,269,121,19
+2023-Spring,Technical Interview Prep,Midwest,206,86,22
+2023-Spring,Cybersecurity,West,166,67,13
+2023-Spring,Cybersecurity,South,153,68,16
+2023-Spring,Cybersecurity,Northeast,138,53,19
+2023-Spring,Cybersecurity,Midwest,85,39,22
+2023-Summer,Intro to Software Engineering,West,242,107,13
+2023-Summer,Intro to Software Engineering,South,286,118,17
+2023-Summer,Intro to Software Engineering,Northeast,224,110,20
+2023-Summer,Intro to Software Engineering,Midwest,160,67,23
+2023-Summer,Technical Interview Prep,West,165,75,13
+2023-Summer,Technical Interview Prep,South,202,74,17
+2023-Summer,Technical Interview Prep,Northeast,135,52,20
+2023-Summer,Technical Interview Prep,Midwest,92,41,23
+2023-Summer,Cybersecurity,West,95,31,13
+2023-Summer,Cybersecurity,South,98,44,17
+2023-Summer,Cybersecurity,Northeast,95,34,20
+2023-Summer,Cybersecurity,Midwest,60,25,23
+2023-Summer,Applied AI Engineering,West,236,74,13
+2023-Summer,Applied AI Engineering,South,201,81,17
+2023-Summer,Applied AI Engineering,Northeast,177,60,20
+2023-Summer,Applied AI Engineering,Midwest,100,36,23
+2023-Fall,Intro to Software Engineering,West,571,251,14
+2023-Fall,Intro to Software Engineering,South,573,264,17
+2023-Fall,Intro to Software Engineering,Northeast,533,225,20
+2023-Fall,Intro to Software Engineering,Midwest,347,168,23
+2023-Fall,Technical Interview Prep,West,442,176,14
+2023-Fall,Technical Interview Prep,South,422,155,17
+2023-Fall,Technical Interview Prep,Northeast,405,169,20
+2023-Fall,Technical Interview Prep,Midwest,224,102,23
+2023-Fall,Cybersecurity,West,232,104,14
+2023-Fall,Cybersecurity,South,218,106,17
+2023-Fall,Cybersecurity,Northeast,178,66,20
+2023-Fall,Cybersecurity,Midwest,150,73,23
+2023-Fall,Applied AI Engineering,West,467,174,14
+2023-Fall,Applied AI Engineering,South,546,198,17
+2023-Fall,Applied AI Engineering,Northeast,348,127,20
+2023-Fall,Applied AI Engineering,Midwest,252,94,23
+2024-Spring,Intro to Software Engineering,West,486,197,14
+2024-Spring,Intro to Software Engineering,South,493,207,17
+2024-Spring,Intro to Software Engineering,Northeast,458,206,22
+2024-Spring,Intro to Software Engineering,Midwest,271,137,23
+2024-Spring,Technical Interview Prep,West,362,165,14
+2024-Spring,Technical Interview Prep,South,383,155,17
+2024-Spring,Technical Interview Prep,Northeast,288,114,22
+2024-Spring,Technical Interview Prep,Midwest,186,72,23
+2024-Spring,Cybersecurity,West,235,87,14
+2024-Spring,Cybersecurity,South,204,81,17
+2024-Spring,Cybersecurity,Northeast,168,73,22
+2024-Spring,Cybersecurity,Midwest,107,44,23
+2024-Spring,Applied AI Engineering,West,437,178,14
+2024-Spring,Applied AI Engineering,South,395,145,17
+2024-Spring,Applied AI Engineering,Northeast,370,142,22
+2024-Spring,Applied AI Engineering,Midwest,201,81,23
+2024-Summer,Intro to Software Engineering,West,300,145,15
+2024-Summer,Intro to Software Engineering,South,301,137,17
+2024-Summer,Intro to Software Engineering,Northeast,211,93,22
+2024-Summer,Intro to Software Engineering,Midwest,178,85,24
+2024-Summer,Technical Interview Prep,West,248,103,15
+2024-Summer,Technical Interview Prep,South,226,84,17
+2024-Summer,Technical Interview Prep,Northeast,157,61,22
+2024-Summer,Technical Interview Prep,Midwest,110,43,24
+2024-Summer,Cybersecurity,West,120,50,15
+2024-Summer,Cybersecurity,South,117,53,17
+2024-Summer,Cybersecurity,Northeast,123,63,22
+2024-Summer,Cybersecurity,Midwest,82,34,24
+2024-Summer,Applied AI Engineering,West,250,93,15
+2024-Summer,Applied AI Engineering,South,285,118,17
+2024-Summer,Applied AI Engineering,Northeast,213,82,22
+2024-Summer,Applied AI Engineering,Midwest,159,64,24

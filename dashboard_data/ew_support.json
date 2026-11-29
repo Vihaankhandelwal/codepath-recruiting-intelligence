@@ -1,0 +1,34 @@
+[
+{
+"support": "none",
+"students": 144,
+"still_enrolled_week6": 0.354,
+"vs_nothing_pts": 0.0,
+"ci95_low_pts": -11.047,
+"ci95_high_pts": 11.047
+},
+{
+"support": "ta_checkin",
+"students": 146,
+"still_enrolled_week6": 0.5,
+"vs_nothing_pts": 14.583,
+"ci95_low_pts": 3.323,
+"ci95_high_pts": 25.844
+},
+{
+"support": "deadline_extension",
+"students": 139,
+"still_enrolled_week6": 0.388,
+"vs_nothing_pts": 3.432,
+"ci95_low_pts": -7.823,
+"ci95_high_pts": 14.687
+},
+{
+"support": "study_group",
+"students": 141,
+"still_enrolled_week6": 0.39,
+"vs_nothing_pts": 3.59,
+"ci95_low_pts": -7.627,
+"ci95_high_pts": 14.808
+}
+]

@@ -1,0 +1,98 @@
+[
+{
+"policy": "No reminders",
+"reminders_sent_per_1000": 0,
+"finish_rate_dr": 0.2962,
+"ci95_low": 0.2811,
+"ci95_high": 0.3114,
+"finish_rate_ipw": 0.2973,
+"finish_rate_true": 0.3043,
+"extra_finishers_per_1000": 0.0,
+"extra_finishers_per_1000_reminders": 0.0,
+"recommended": false
+},
+{
+"policy": "General reminder to everyone",
+"reminders_sent_per_1000": 1000,
+"finish_rate_dr": 0.3116,
+"ci95_low": 0.2964,
+"ci95_high": 0.3268,
+"finish_rate_ipw": 0.3123,
+"finish_rate_true": 0.3067,
+"extra_finishers_per_1000": 2.4145,
+"extra_finishers_per_1000_reminders": 2.4145,
+"recommended": false
+},
+{
+"policy": "Targeted reminder to everyone",
+"reminders_sent_per_1000": 1000,
+"finish_rate_dr": 0.3364,
+"ci95_low": 0.3207,
+"ci95_high": 0.352,
+"finish_rate_ipw": 0.336,
+"finish_rate_true": 0.3331,
+"extra_finishers_per_1000": 28.7566,
+"extra_finishers_per_1000_reminders": 28.7566,
+"recommended": false
+},
+{
+"policy": "Targeted to the 50% most at risk (usual fix)",
+"reminders_sent_per_1000": 500,
+"finish_rate_dr": 0.314,
+"ci95_low": 0.2986,
+"ci95_high": 0.3294,
+"finish_rate_ipw": 0.3144,
+"finish_rate_true": 0.3195,
+"extra_finishers_per_1000": 15.1714,
+"extra_finishers_per_1000_reminders": 30.3429,
+"recommended": false
+},
+{
+"policy": "Uplift policy (T-learner)",
+"reminders_sent_per_1000": 755,
+"finish_rate_dr": 0.338,
+"ci95_low": 0.3224,
+"ci95_high": 0.3536,
+"finish_rate_ipw": 0.3369,
+"finish_rate_true": 0.3327,
+"extra_finishers_per_1000": 28.3614,
+"extra_finishers_per_1000_reminders": 37.5647,
+"recommended": true
+},
+{
+"policy": "Uplift policy (X-learner)",
+"reminders_sent_per_1000": 813,
+"finish_rate_dr": 0.3311,
+"ci95_low": 0.3156,
+"ci95_high": 0.3466,
+"finish_rate_ipw": 0.3282,
+"finish_rate_true": 0.3374,
+"extra_finishers_per_1000": 33.0612,
+"extra_finishers_per_1000_reminders": 40.6657,
+"recommended": false
+},
+{
+"policy": "Uplift policy (logistic with interactions)",
+"reminders_sent_per_1000": 785,
+"finish_rate_dr": 0.3341,
+"ci95_low": 0.3184,
+"ci95_high": 0.3497,
+"finish_rate_ipw": 0.3354,
+"finish_rate_true": 0.3365,
+"extra_finishers_per_1000": 32.1434,
+"extra_finishers_per_1000_reminders": 40.947,
+"recommended": false
+},
+{
+"policy": "Oracle (true effects, not knowable)",
+"reminders_sent_per_1000": 585,
+"finish_rate_dr": 0.3336,
+"ci95_low": 0.3182,
+"ci95_high": 0.3491,
+"finish_rate_ipw": 0.3291,
+"finish_rate_true": 0.3442,
+"extra_finishers_per_1000": 39.8639,
+"extra_finishers_per_1000_reminders": 68.1434,
+"recommended": false
+}
+]

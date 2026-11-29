@@ -1,0 +1,2 @@
+mean_abs_error_pts_uncalibrated,mean_abs_error_pts_calibrated,info_sessions_error_pts_uncalibrated,info_sessions_error_pts_calibrated,ci90_covers_truth_share,mape_model,mape_naive_last_weeks
+1.5080560990591052,0.9220692129625041,3.1793327728715832,2.293711422781601,0.8,0.02983783044381395,0.3760001619320596

@@ -1,0 +1,37 @@
+term,course,case,applications,enrollments,sections,tas
+2027-Spring,Applied AI Engineering,low,2822,1072,36,43
+2027-Spring,Applied AI Engineering,likely,3056,1161,39,47
+2027-Spring,Applied AI Engineering,high,3309,1257,42,51
+2027-Spring,Cybersecurity,low,1104,464,16,19
+2027-Spring,Cybersecurity,likely,1205,506,17,21
+2027-Spring,Cybersecurity,high,1324,556,19,23
+2027-Spring,Intro to Software Engineering,low,2385,1073,36,43
+2027-Spring,Intro to Software Engineering,likely,2585,1163,39,47
+2027-Spring,Intro to Software Engineering,high,2799,1260,42,51
+2027-Spring,Technical Interview Prep,low,1645,658,22,27
+2027-Spring,Technical Interview Prep,likely,1767,707,24,29
+2027-Spring,Technical Interview Prep,high,1907,763,26,31
+2027-Summer,Applied AI Engineering,low,1671,635,22,26
+2027-Summer,Applied AI Engineering,likely,1848,702,24,29
+2027-Summer,Applied AI Engineering,high,2043,776,26,32
+2027-Summer,Cybersecurity,low,658,276,10,12
+2027-Summer,Cybersecurity,likely,730,306,11,13
+2027-Summer,Cybersecurity,high,814,342,12,14
+2027-Summer,Intro to Software Engineering,low,1395,628,21,26
+2027-Summer,Intro to Software Engineering,likely,1540,693,24,28
+2027-Summer,Intro to Software Engineering,high,1696,763,26,31
+2027-Summer,Technical Interview Prep,low,959,384,13,16
+2027-Summer,Technical Interview Prep,likely,1049,420,14,17
+2027-Summer,Technical Interview Prep,high,1159,464,16,19
+2027-Fall,Applied AI Engineering,low,3878,1474,50,59
+2027-Fall,Applied AI Engineering,likely,4353,1654,56,67
+2027-Fall,Applied AI Engineering,high,4902,1863,63,75
+2027-Fall,Cybersecurity,low,1516,637,22,26
+2027-Fall,Cybersecurity,likely,1719,722,25,29
+2027-Fall,Cybersecurity,high,1955,821,28,33
+2027-Fall,Intro to Software Engineering,low,3185,1433,48,58
+2027-Fall,Intro to Software Engineering,likely,3552,1598,54,64
+2027-Fall,Intro to Software Engineering,high,3994,1797,60,72
+2027-Fall,Technical Interview Prep,low,2175,870,29,35
+2027-Fall,Technical Interview Prep,likely,2418,967,33,39
+2027-Fall,Technical Interview Prep,high,2678,1071,36,43

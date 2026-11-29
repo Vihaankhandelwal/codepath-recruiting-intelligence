@@ -84,3 +84,73 @@ if (P4 / "holdout_plan.csv").exists():
     dump("holdout_plan", hp.groupby(["stratum", "arm"]).size().unstack(fill_value=0).reset_index())
     pw = pd.read_csv(P4 / "holdout_power.csv")
     dump("holdout_power", pw[pw.true_lift == 1.0].drop(columns="true_lift"))
+
+# ---------------------------------------------------------------- extended modules
+def opt(name, path, f=lambda d: d):
+    if Path(path).exists():
+        dump(name, f(pd.read_csv(path)))
+
+
+C = D / "choice"
+opt("choice_tradeoffs", C / "trade_offs.csv")
+opt("choice_importance", C / "importance.csv")
+opt("choice_scenarios", C / "scenarios.csv")
+opt("choice_recovery", C / "recovery_check.csv")
+if (C / "simulator_students.json").exists():
+    sim = json.loads((C / "simulator_students.json").read_text())
+    dump("choice_students", pd.DataFrame([{"cc": int(s["cc"]), "fg": int(s["fg"]), **{f"b{i}": v for i, v in enumerate(s["b"])}}
+                                          for s in sim["students"]]))
+opt("uplift_policies", P3 / "demo_uplift_policies.csv")
+opt("uplift_qini", P3 / "demo_uplift_qini.csv")
+opt("uplift_segments", P3 / "demo_uplift_segments.csv")
+opt("mmm_contrib", P4 / "demo_mmm_contributions.csv")
+opt("mmm_geo", P4 / "demo_mmm_geo.csv")
+opt("mmm_geo_gap", P4 / "demo_mmm_geo_gap.csv")
+opt("mmm_plan", P4 / "demo_mmm_plan.csv")
+opt("mmm_plan_summary", P4 / "demo_mmm_plan_summary.csv")
+opt("mmm_check", P4 / "demo_mmm_check.csv")
+W = D / "website"
+opt("web_policies", W / "demo_policy_comparison.csv")
+opt("web_learned", W / "demo_learned_messages.csv")
+opt("web_daily", W / "demo_daily_rates.csv")
+E = D / "early_warning"
+opt("ew_check", E / "demo_model_check.csv")
+opt("ew_hazard", E / "demo_hazard_by_week.csv")
+opt("ew_support", E / "demo_support_test.csv")
+opt("ew_risk", E / "demo_risk_list_week3.csv", lambda d: d.head(8))
+I = D / "impact"
+opt("impact_effects", I / "demo_effects.csv")
+opt("impact_design", I / "demo_design_comparison.csv")
+opt("impact_balance", I / "demo_balance.csv")
+F = D / "forecast"
+opt("fc_forecast", F / "demo_forecast.csv", lambda d: d[d.level.str.match("Total|Course: ")])
+opt("fc_staffing", F / "demo_staffing.csv", lambda d: d[d.case == "likely"])
+opt("fc_backtest", F / "demo_backtest.csv")
+opt("fc_history", F / "demo_history_total.csv")
+CL = D / "clips"
+opt("clip_bandit", CL / "demo_bandit_vs_equal.csv")
+opt("clip_doubts", CL / "demo_doubt_conversion.csv")
+opt("skill_trends", D / "demo_skill_trends.csv", lambda d: d[d.changes > 0])
+
+if x.exists():   # finer test areas for the extended modules
+    area_of = [("choice", "Choice simulator"), ("uplift", "Uplift reminders"), ("geo", "Mix model + geo tests"),
+               ("calibration", "Mix model + geo tests"), ("planner", "Mix model + geo tests"), ("adstock", "Mix model + geo tests"),
+               ("weekly", "Mix model + geo tests"), ("bandit", "Website engine"), ("server", "Website engine"),
+               ("website", "Website engine"), ("early", "Early warning"), ("risk", "Early warning"), ("course", "Early warning"),
+               ("matching", "Impact evaluation"), ("methods", "Impact evaluation"), ("forecast", "Demand forecast"),
+               ("staffing", "Demand forecast"), ("vtt", "Clip cutting + learning"), ("crop", "Clip cutting + learning"),
+               ("cut", "Clip cutting + learning"), ("clip", "Clip cutting + learning"), ("change", "Skills trends"),
+               ("segment", "Skills trends"), ("extended_cli", "Command line")]
+    rows = {}
+    for tc in ET.parse(x).iter("testcase"):
+        mod = tc.get("classname").split(".")[-1].replace("test_", "")
+        if mod == "extensions":
+            n = tc.get("name").replace("test_", "")
+            area = next((a for k, a in area_of if n.startswith(k)), "Extended modules")
+        else:
+            area = names.get(mod, mod)
+        ok = not any(c.tag in ("failure", "error") for c in tc)
+        skip = any(c.tag == "skipped" for c in tc)
+        a = rows.setdefault(area, {"area": area, "tests": 0, "passed": 0, "skipped": 0})
+        a["tests"] += 1; a["passed"] += ok and not skip; a["skipped"] += skip
+    dump("tests", pd.DataFrame(list(rows.values())))

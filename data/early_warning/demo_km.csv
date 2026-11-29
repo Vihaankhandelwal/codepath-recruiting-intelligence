@@ -1,0 +1,51 @@
+group,week,still_enrolled
+All students,1,1.0
+All students,2,0.956
+All students,3,0.9115
+All students,4,0.8
+All students,5,0.725
+All students,6,0.698
+All students,7,0.674
+All students,8,0.6475
+All students,9,0.6255
+All students,10,0.607
+works_20plus=0,1,1.0
+works_20plus=0,2,0.9715
+works_20plus=0,3,0.9368
+works_20plus=0,4,0.8489
+works_20plus=0,5,0.7887
+works_20plus=0,6,0.7726
+works_20plus=0,7,0.7463
+works_20plus=0,8,0.7255
+works_20plus=0,9,0.7093
+works_20plus=0,10,0.6901
+works_20plus=1,1,1.0
+works_20plus=1,2,0.9275
+works_20plus=1,3,0.8649
+works_20plus=1,4,0.7098
+works_20plus=1,5,0.6074
+works_20plus=1,6,0.5605
+works_20plus=1,7,0.5405
+works_20plus=1,8,0.5036
+works_20plus=1,9,0.4708
+works_20plus=1,10,0.4538
+first_gen=0,1,1.0
+first_gen=0,2,0.96
+first_gen=0,3,0.9172
+first_gen=0,4,0.814
+first_gen=0,5,0.7423
+first_gen=0,6,0.7181
+first_gen=0,7,0.6958
+first_gen=0,8,0.6716
+first_gen=0,9,0.6502
+first_gen=0,10,0.6288
+first_gen=1,1,1.0
+first_gen=1,2,0.9514
+first_gen=1,3,0.9049
+first_gen=1,4,0.7838
+first_gen=1,5,0.7049
+first_gen=1,6,0.6746
+first_gen=1,7,0.6486
+first_gen=1,8,0.6195
+first_gen=1,9,0.5968
+first_gen=1,10,0.5816

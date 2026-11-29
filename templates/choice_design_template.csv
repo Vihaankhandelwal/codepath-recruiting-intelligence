@@ -1,0 +1,49 @@
+version,task,alt,hours,credit,certificate,format,start,interview_prep,employer
+1,1,1,10,No college credit,Certificate,Self-paced,Spring start,Interview prep included,Guaranteed first-round interview
+1,1,2,3,College credit,No certificate,Live online,Fall start,No interview prep,No employer access
+1,2,1,3,No college credit,No certificate,Hybrid (some in person),Spring start,No interview prep,No employer access
+1,2,2,8,College credit,Certificate,Live online,Fall start,Interview prep included,Employer showcase
+1,3,1,10,College credit,No certificate,Live online,Summer start,No interview prep,Guaranteed first-round interview
+1,3,2,3,No college credit,Certificate,Self-paced,Spring start,Interview prep included,Employer showcase
+1,4,1,8,College credit,No certificate,Self-paced,Summer start,Interview prep included,No employer access
+1,4,2,3,No college credit,No certificate,Live online,Fall start,No interview prep,Guaranteed first-round interview
+1,5,1,8,College credit,Certificate,Hybrid (some in person),Fall start,Interview prep included,No employer access
+1,5,2,5,No college credit,No certificate,Self-paced,Summer start,Interview prep included,Guaranteed first-round interview
+1,6,1,3,College credit,No certificate,Self-paced,Fall start,Interview prep included,Employer showcase
+1,6,2,10,No college credit,Certificate,Hybrid (some in person),Spring start,No interview prep,No employer access
+1,7,1,3,No college credit,Certificate,Live online,Summer start,No interview prep,No employer access
+1,7,2,8,College credit,No certificate,Hybrid (some in person),Fall start,Interview prep included,Guaranteed first-round interview
+1,8,1,10,No college credit,Certificate,Self-paced,Fall start,No interview prep,Employer showcase
+1,8,2,5,College credit,No certificate,Live online,Spring start,Interview prep included,Guaranteed first-round interview
+1,9,1,8,No college credit,No certificate,Hybrid (some in person),Summer start,Interview prep included,Employer showcase
+1,9,2,5,College credit,Certificate,Self-paced,Spring start,No interview prep,Guaranteed first-round interview
+1,10,1,10,No college credit,No certificate,Self-paced,Fall start,No interview prep,No employer access
+1,10,2,5,College credit,Certificate,Hybrid (some in person),Summer start,No interview prep,Employer showcase
+1,11,1,10,College credit,No certificate,Live online,Spring start,No interview prep,Employer showcase
+1,11,2,5,No college credit,Certificate,Hybrid (some in person),Summer start,Interview prep included,Guaranteed first-round interview
+1,12,1,8,No college credit,Certificate,Live online,Spring start,Interview prep included,No employer access
+1,12,2,5,College credit,Certificate,Hybrid (some in person),Summer start,No interview prep,Employer showcase
+2,1,1,8,No college credit,No certificate,Self-paced,Fall start,Interview prep included,Employer showcase
+2,1,2,8,College credit,Certificate,Hybrid (some in person),Spring start,No interview prep,No employer access
+2,2,1,10,No college credit,Certificate,Live online,Summer start,Interview prep included,Employer showcase
+2,2,2,5,College credit,No certificate,Self-paced,Fall start,Interview prep included,Guaranteed first-round interview
+2,3,1,3,No college credit,Certificate,Hybrid (some in person),Spring start,Interview prep included,Guaranteed first-round interview
+2,3,2,10,College credit,No certificate,Live online,Summer start,No interview prep,No employer access
+2,4,1,8,No college credit,Certificate,Self-paced,Summer start,Interview prep included,Guaranteed first-round interview
+2,4,2,3,College credit,No certificate,Live online,Fall start,No interview prep,No employer access
+2,5,1,10,No college credit,No certificate,Hybrid (some in person),Fall start,No interview prep,Guaranteed first-round interview
+2,5,2,3,College credit,Certificate,Live online,Spring start,No interview prep,Employer showcase
+2,6,1,10,College credit,Certificate,Hybrid (some in person),Fall start,Interview prep included,No employer access
+2,6,2,3,No college credit,No certificate,Hybrid (some in person),Summer start,No interview prep,Employer showcase
+2,7,1,8,No college credit,No certificate,Live online,Spring start,No interview prep,Guaranteed first-round interview
+2,7,2,5,College credit,Certificate,Hybrid (some in person),Fall start,Interview prep included,Employer showcase
+2,8,1,10,College credit,No certificate,Hybrid (some in person),Spring start,No interview prep,Employer showcase
+2,8,2,3,No college credit,Certificate,Self-paced,Summer start,Interview prep included,No employer access
+2,9,1,8,College credit,Certificate,Self-paced,Fall start,No interview prep,Employer showcase
+2,9,2,5,No college credit,No certificate,Hybrid (some in person),Summer start,Interview prep included,No employer access
+2,10,1,5,No college credit,No certificate,Self-paced,Spring start,No interview prep,No employer access
+2,10,2,5,College credit,Certificate,Live online,Summer start,Interview prep included,Guaranteed first-round interview
+2,11,1,10,No college credit,No certificate,Live online,Spring start,Interview prep included,No employer access
+2,11,2,8,College credit,Certificate,Self-paced,Summer start,No interview prep,Guaranteed first-round interview
+2,12,1,3,No college credit,Certificate,Live online,Fall start,No interview prep,Guaranteed first-round interview
+2,12,2,5,College credit,No certificate,Self-paced,Spring start,Interview prep included,Employer showcase

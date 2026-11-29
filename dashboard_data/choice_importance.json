@@ -1,0 +1,30 @@
+[
+{
+"attribute": "Weekly hours",
+"importance": 0.421
+},
+{
+"attribute": "Employer access",
+"importance": 0.158
+},
+{
+"attribute": "Interview prep",
+"importance": 0.108
+},
+{
+"attribute": "College credit",
+"importance": 0.099
+},
+{
+"attribute": "Format",
+"importance": 0.087
+},
+{
+"attribute": "Certificate",
+"importance": 0.066
+},
+{
+"attribute": "Start term",
+"importance": 0.062
+}
+]

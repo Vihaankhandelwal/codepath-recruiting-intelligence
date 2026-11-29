@@ -1,0 +1,2 @@
+auc_next_week_dropout,share_of_dropouts_in_top10pct_flagged,dropout_rate_flagged,dropout_rate_everyone,calibration_max_gap_pts
+0.834,0.49,0.251,0.051,0.918

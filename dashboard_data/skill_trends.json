@@ -1,0 +1,35 @@
+[
+{
+"skill": "AI agents / LLM apps",
+"weeks": 26,
+"share_latest_4wk": 0.1816,
+"changes": 1,
+"last_change_date": "2026-09-28",
+"share_before": 0.0813,
+"share_after": 0.1767,
+"direction": "rising",
+"jump_pts": 9.5409
+},
+{
+"skill": "Java",
+"weeks": 26,
+"share_latest_4wk": 0.4161,
+"changes": 1,
+"last_change_date": "2026-08-24",
+"share_before": 0.4798,
+"share_after": 0.398,
+"direction": "falling",
+"jump_pts": -8.1794
+},
+{
+"skill": "Cybersecurity basics",
+"weeks": 26,
+"share_latest_4wk": 0.1825,
+"changes": 1,
+"last_change_date": "2026-09-28",
+"share_before": 0.1201,
+"share_after": 0.1717,
+"direction": "rising",
+"jump_pts": 5.1572
+}
+]

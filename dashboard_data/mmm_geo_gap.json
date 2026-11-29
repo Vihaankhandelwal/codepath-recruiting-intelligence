@@ -1,0 +1,522 @@
+[
+{
+"week": 0,
+"treated": 672,
+"synthetic": 735.7418079414
+},
+{
+"week": 1,
+"treated": 696,
+"synthetic": 738.6661374221
+},
+{
+"week": 2,
+"treated": 757,
+"synthetic": 736.2483277884
+},
+{
+"week": 3,
+"treated": 689,
+"synthetic": 668.1367526885
+},
+{
+"week": 4,
+"treated": 680,
+"synthetic": 720.3509790405
+},
+{
+"week": 5,
+"treated": 710,
+"synthetic": 709.674835902
+},
+{
+"week": 6,
+"treated": 662,
+"synthetic": 662.035907552
+},
+{
+"week": 7,
+"treated": 636,
+"synthetic": 596.5613558091
+},
+{
+"week": 8,
+"treated": 616,
+"synthetic": 641.2402300714
+},
+{
+"week": 9,
+"treated": 563,
+"synthetic": 620.847528733
+},
+{
+"week": 10,
+"treated": 593,
+"synthetic": 535.8584801744
+},
+{
+"week": 11,
+"treated": 557,
+"synthetic": 554.2914529458
+},
+{
+"week": 12,
+"treated": 523,
+"synthetic": 562.2058950216
+},
+{
+"week": 13,
+"treated": 464,
+"synthetic": 495.4071294426
+},
+{
+"week": 14,
+"treated": 475,
+"synthetic": 503.3519745876
+},
+{
+"week": 15,
+"treated": 475,
+"synthetic": 532.1668944769
+},
+{
+"week": 16,
+"treated": 516,
+"synthetic": 529.2864146168
+},
+{
+"week": 17,
+"treated": 470,
+"synthetic": 499.8715897854
+},
+{
+"week": 18,
+"treated": 514,
+"synthetic": 513.9878831187
+},
+{
+"week": 19,
+"treated": 526,
+"synthetic": 543.9499839489
+},
+{
+"week": 20,
+"treated": 536,
+"synthetic": 513.8531005751
+},
+{
+"week": 21,
+"treated": 454,
+"synthetic": 521.898448057
+},
+{
+"week": 22,
+"treated": 542,
+"synthetic": 482.1254655834
+},
+{
+"week": 23,
+"treated": 533,
+"synthetic": 473.0838223475
+},
+{
+"week": 24,
+"treated": 461,
+"synthetic": 524.962954815
+},
+{
+"week": 25,
+"treated": 456,
+"synthetic": 464.7192339767
+},
+{
+"week": 26,
+"treated": 417,
+"synthetic": 476.4605187702
+},
+{
+"week": 27,
+"treated": 438,
+"synthetic": 457.4046147979
+},
+{
+"week": 28,
+"treated": 407,
+"synthetic": 419.0133899085
+},
+{
+"week": 29,
+"treated": 437,
+"synthetic": 440.0058137329
+},
+{
+"week": 30,
+"treated": 473,
+"synthetic": 423.0073340318
+},
+{
+"week": 31,
+"treated": 391,
+"synthetic": 393.3684553526
+},
+{
+"week": 32,
+"treated": 359,
+"synthetic": 373.0669975919
+},
+{
+"week": 33,
+"treated": 371,
+"synthetic": 367.986245317
+},
+{
+"week": 34,
+"treated": 367,
+"synthetic": 402.6019487817
+},
+{
+"week": 35,
+"treated": 416,
+"synthetic": 377.8421354179
+},
+{
+"week": 36,
+"treated": 419,
+"synthetic": 427.3589973046
+},
+{
+"week": 37,
+"treated": 453,
+"synthetic": 424.520586232
+},
+{
+"week": 38,
+"treated": 449,
+"synthetic": 418.5694380477
+},
+{
+"week": 39,
+"treated": 497,
+"synthetic": 505.5029784389
+},
+{
+"week": 40,
+"treated": 538,
+"synthetic": 529.5383001113
+},
+{
+"week": 41,
+"treated": 587,
+"synthetic": 581.6944607046
+},
+{
+"week": 42,
+"treated": 584,
+"synthetic": 580.3176451418
+},
+{
+"week": 43,
+"treated": 667,
+"synthetic": 630.2328129583
+},
+{
+"week": 44,
+"treated": 651,
+"synthetic": 616.2143579249
+},
+{
+"week": 45,
+"treated": 646,
+"synthetic": 646.7524093636
+},
+{
+"week": 46,
+"treated": 659,
+"synthetic": 725.0954367057
+},
+{
+"week": 47,
+"treated": 722,
+"synthetic": 713.3260366911
+},
+{
+"week": 48,
+"treated": 683,
+"synthetic": 704.2898156971
+},
+{
+"week": 49,
+"treated": 754,
+"synthetic": 760.3138480562
+},
+{
+"week": 50,
+"treated": 788,
+"synthetic": 745.5858788244
+},
+{
+"week": 51,
+"treated": 753,
+"synthetic": 760.7230456049
+},
+{
+"week": 52,
+"treated": 757,
+"synthetic": 714.4213730114
+},
+{
+"week": 53,
+"treated": 759,
+"synthetic": 745.2721092921
+},
+{
+"week": 54,
+"treated": 776,
+"synthetic": 732.7745181521
+},
+{
+"week": 55,
+"treated": 743,
+"synthetic": 725.7370952884
+},
+{
+"week": 56,
+"treated": 681,
+"synthetic": 683.8578087387
+},
+{
+"week": 57,
+"treated": 677,
+"synthetic": 654.6240784085
+},
+{
+"week": 58,
+"treated": 679,
+"synthetic": 685.9098628641
+},
+{
+"week": 59,
+"treated": 646,
+"synthetic": 630.7597008616
+},
+{
+"week": 60,
+"treated": 596,
+"synthetic": 652.6627022822
+},
+{
+"week": 61,
+"treated": 560,
+"synthetic": 626.3837177577
+},
+{
+"week": 62,
+"treated": 544,
+"synthetic": 555.6197904179
+},
+{
+"week": 63,
+"treated": 580,
+"synthetic": 537.2073591907
+},
+{
+"week": 64,
+"treated": 537,
+"synthetic": 558.8572505736
+},
+{
+"week": 65,
+"treated": 552,
+"synthetic": 553.438823018
+},
+{
+"week": 66,
+"treated": 486,
+"synthetic": 528.2753397166
+},
+{
+"week": 67,
+"treated": 465,
+"synthetic": 479.6319273041
+},
+{
+"week": 68,
+"treated": 532,
+"synthetic": 509.4595709527
+},
+{
+"week": 69,
+"treated": 522,
+"synthetic": 535.6033477782
+},
+{
+"week": 70,
+"treated": 530,
+"synthetic": 506.3095822691
+},
+{
+"week": 71,
+"treated": 507,
+"synthetic": 512.0104052981
+},
+{
+"week": 72,
+"treated": 517,
+"synthetic": 523.1394191931
+},
+{
+"week": 73,
+"treated": 570,
+"synthetic": 569.5294283053
+},
+{
+"week": 74,
+"treated": 521,
+"synthetic": 530.9746617299
+},
+{
+"week": 75,
+"treated": 520,
+"synthetic": 540.0503688035
+},
+{
+"week": 76,
+"treated": 491,
+"synthetic": 495.3674536423
+},
+{
+"week": 77,
+"treated": 484,
+"synthetic": 508.3545336072
+},
+{
+"week": 78,
+"treated": 476,
+"synthetic": 453.6080181549
+},
+{
+"week": 79,
+"treated": 460,
+"synthetic": 473.2186244688
+},
+{
+"week": 80,
+"treated": 434,
+"synthetic": 416.5277334572
+},
+{
+"week": 81,
+"treated": 408,
+"synthetic": 402.5640283501
+},
+{
+"week": 82,
+"treated": 380,
+"synthetic": 375.1534604973
+},
+{
+"week": 83,
+"treated": 426,
+"synthetic": 366.146553939
+},
+{
+"week": 84,
+"treated": 388,
+"synthetic": 358.1037984718
+},
+{
+"week": 85,
+"treated": 400,
+"synthetic": 348.5177965351
+},
+{
+"week": 86,
+"treated": 433,
+"synthetic": 356.9461799146
+},
+{
+"week": 87,
+"treated": 401,
+"synthetic": 384.6963521971
+},
+{
+"week": 88,
+"treated": 473,
+"synthetic": 377.3422413494
+},
+{
+"week": 89,
+"treated": 464,
+"synthetic": 443.1793052128
+},
+{
+"week": 90,
+"treated": 510,
+"synthetic": 406.7305712485
+},
+{
+"week": 91,
+"treated": 541,
+"synthetic": 470.3370958871
+},
+{
+"week": 92,
+"treated": 568,
+"synthetic": 488.9992024579
+},
+{
+"week": 93,
+"treated": 626,
+"synthetic": 525.1483179618
+},
+{
+"week": 94,
+"treated": 600,
+"synthetic": 596.3536667062
+},
+{
+"week": 95,
+"treated": 647,
+"synthetic": 615.8894240579
+},
+{
+"week": 96,
+"treated": 653,
+"synthetic": 612.8238447789
+},
+{
+"week": 97,
+"treated": 727,
+"synthetic": 663.5169450683
+},
+{
+"week": 98,
+"treated": 715,
+"synthetic": 725.2400550214
+},
+{
+"week": 99,
+"treated": 693,
+"synthetic": 715.5908098381
+},
+{
+"week": 100,
+"treated": 689,
+"synthetic": 765.7869637949
+},
+{
+"week": 101,
+"treated": 690,
+"synthetic": 771.8178040588
+},
+{
+"week": 102,
+"treated": 632,
+"synthetic": 731.4854219376
+},
+{
+"week": 103,
+"treated": 681,
+"synthetic": 675.1446627242
+}
+]
