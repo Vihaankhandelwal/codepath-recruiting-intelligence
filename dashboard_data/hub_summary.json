@@ -1,0 +1,122 @@
+[
+{
+"name": "Northern Virginia Community College",
+"city": "Annandale",
+"state": "VA",
+"lat": 38.833361,
+"lon": -77.236718,
+"employers_nearby": 1,
+"postings_nearby": 10,
+"metro": "Washington-Arlington-Alexandria, DC-VA-MD-WV",
+"tech_jobs": 69060.0,
+"remote_employers": 1
+},
+{
+"name": "Austin Community College District",
+"city": "Austin",
+"state": "TX",
+"lat": 30.326304,
+"lon": -97.713778,
+"employers_nearby": 2,
+"postings_nearby": 2,
+"metro": "Austin-Round Rock-San Marcos, TX",
+"tech_jobs": 31960.0,
+"remote_employers": 1
+},
+{
+"name": "Arizona State University Campus Immersion",
+"city": "Tempe",
+"state": "AZ",
+"lat": 33.417721,
+"lon": -111.934383,
+"employers_nearby": 0,
+"postings_nearby": 0,
+"metro": "Phoenix-Mesa-Chandler, AZ",
+"tech_jobs": 29380.0,
+"remote_employers": 1
+},
+{
+"name": "College of Southern Nevada",
+"city": "Las Vegas",
+"state": "NV",
+"lat": 36.158114,
+"lon": -115.233099,
+"employers_nearby": 0,
+"postings_nearby": 0,
+"metro": "Las Vegas-Henderson-North Las Vegas, NV",
+"tech_jobs": 2900.0,
+"remote_employers": 1
+},
+{
+"name": "The University of Texas at San Antonio",
+"city": "San Antonio",
+"state": "TX",
+"lat": 29.583709,
+"lon": -98.620657,
+"employers_nearby": 0,
+"postings_nearby": 0,
+"metro": "San Antonio-New Braunfels, TX",
+"tech_jobs": 8010.0,
+"remote_employers": 1
+},
+{
+"name": "Kennesaw State University",
+"city": "Kennesaw",
+"state": "GA",
+"lat": 34.038807,
+"lon": -84.583052,
+"employers_nearby": 0,
+"postings_nearby": 0,
+"metro": "Atlanta-Sandy Springs-Roswell, GA",
+"tech_jobs": 36300.0,
+"remote_employers": 1
+},
+{
+"name": "Valencia College",
+"city": "Orlando",
+"state": "FL",
+"lat": 28.520783,
+"lon": -81.464275,
+"employers_nearby": 0,
+"postings_nearby": 0,
+"metro": "Orlando-Kissimmee-Sanford, FL",
+"tech_jobs": 13440.0,
+"remote_employers": 1
+},
+{
+"name": "University of Houston",
+"city": "Houston",
+"state": "TX",
+"lat": 29.720393,
+"lon": -95.343537,
+"employers_nearby": 0,
+"postings_nearby": 0,
+"metro": "Houston-Pasadena-The Woodlands, TX",
+"tech_jobs": 22940.0,
+"remote_employers": 1
+},
+{
+"name": "Tarrant County College District",
+"city": "Fort Worth",
+"state": "TX",
+"lat": 32.757362,
+"lon": -97.337149,
+"employers_nearby": 0,
+"postings_nearby": 0,
+"metro": "Dallas-Fort Worth-Arlington, TX",
+"tech_jobs": 67030.0,
+"remote_employers": 1
+},
+{
+"name": "University of California-Irvine",
+"city": "Irvine",
+"state": "CA",
+"lat": 33.648434,
+"lon": -117.841248,
+"employers_nearby": 2,
+"postings_nearby": 4,
+"metro": "Los Angeles-Long Beach-Anaheim, CA",
+"tech_jobs": 55540.0,
+"remote_employers": 1
+}
+]

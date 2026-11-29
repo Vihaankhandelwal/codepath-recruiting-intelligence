@@ -45,6 +45,9 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python3 ai_visibility.py --out data/monitors
+      - name: Employer sponsors per hub (uses this week's postings)
+        continue-on-error: true
+        run: python3 sponsors.py --out data/sponsors
       - name: Rebuild dashboard data
         run: python3 export_dashboard.py
       - name: Commit results

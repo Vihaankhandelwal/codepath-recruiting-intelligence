@@ -4,7 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
   workflow_run:                 # commits made by the monitors workflow don't trigger push events, so redeploy after it
-    workflows: ["Weekly monitors"]
+    workflows: ["Weekly monitors", "Business data"]
     types: [completed]
 permissions:
   contents: read

@@ -1,0 +1,11 @@
+name,city,state,lat,lon,employers_nearby,postings_nearby,metro,tech_jobs,remote_employers
+Northern Virginia Community College,Annandale,VA,38.833361,-77.236718,1,10,"Washington-Arlington-Alexandria, DC-VA-MD-WV",69060.0,1
+Austin Community College District,Austin,TX,30.326304,-97.713778,2,2,"Austin-Round Rock-San Marcos, TX",31960.0,1
+Arizona State University Campus Immersion,Tempe,AZ,33.417721,-111.934383,0,0,"Phoenix-Mesa-Chandler, AZ",29380.0,1
+College of Southern Nevada,Las Vegas,NV,36.158114,-115.233099,0,0,"Las Vegas-Henderson-North Las Vegas, NV",2900.0,1
+The University of Texas at San Antonio,San Antonio,TX,29.583709,-98.620657,0,0,"San Antonio-New Braunfels, TX",8010.0,1
+Kennesaw State University,Kennesaw,GA,34.038807,-84.583052,0,0,"Atlanta-Sandy Springs-Roswell, GA",36300.0,1
+Valencia College,Orlando,FL,28.520783,-81.464275,0,0,"Orlando-Kissimmee-Sanford, FL",13440.0,1
+University of Houston,Houston,TX,29.720393,-95.343537,0,0,"Houston-Pasadena-The Woodlands, TX",22940.0,1
+Tarrant County College District,Fort Worth,TX,32.757362,-97.337149,0,0,"Dallas-Fort Worth-Arlington, TX",67030.0,1
+University of California-Irvine,Irvine,CA,33.648434,-117.841248,2,4,"Los Angeles-Long Beach-Anaheim, CA",55540.0,1

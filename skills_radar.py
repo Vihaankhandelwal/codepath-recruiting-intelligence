@@ -30,7 +30,12 @@ GREENHOUSE = ["airbnb", "stripe", "databricks", "figma", "robinhood", "coinbase"
               "squarespace", "toast", "okta", "elastic", "hubspot", "nuro", "waymo", "flexport", "gusto",
               "chime", "verkada", "airtable", "vercel", "wealthfront", "grammarly", "zscaler", "sofi",
               "doordashusa", "appliedintuition", "pure storage".replace(" ", ""), "rubrik", "snowflake",
-              "crowdstrike", "intuit", "epicgames"]
+              "crowdstrike", "intuit", "epicgames",
+              # added for geographic coverage of the hub regions (Texas, Southeast, Mid-Atlantic, Midwest, Southwest);
+              # boards that don't exist are skipped
+              "calendly", "salesloft", "greenlight", "bumble", "redventures", "braze", "addepar", "jumptrading",
+              "imc", "tempus", "sproutsocial", "fetchrewards", "axon", "olo", "appian", "cvent", "khoros",
+              "q2ebanking", "kasisto", "ncino", "pindrop", "bitsight", "masterclass", "chess"]
 LEVER = ["palantir", "spotify", "plaid", "rippling", "attentive", "zoox", "kraken", "ro", "matchgroup", "whoop"]
 
 EARLY = re.compile(r"\b(?:intern(?:ship)?|new grad|new graduate|university grad|graduate|early career|entry[- ]level|"

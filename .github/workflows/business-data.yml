@@ -1,0 +1,49 @@
+name: Business data
+# Monthly (and on demand): funder prospects from IRS 990 e-file data, CS graduate earnings from College Scorecard,
+# and employer sponsors per regional hub. Commits the results, which redeploys the website.
+on:
+  schedule:
+    - cron: "43 9 3 * *"          # 3rd of each month, 09:43 UTC
+  workflow_dispatch:
+    inputs:
+      years:
+        description: "IRS filing years to scan"
+        default: "2025 2024"
+  push:
+    branches: [main]
+    paths: [funders.py, earnings_gap.py, sponsors.py, .github/workflows/business-data.yml]
+permissions:
+  contents: write
+concurrency:
+  group: business-data
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt requests
+      - name: CS graduate earnings (College Scorecard field of study)
+        continue-on-error: true
+        run: python3 earnings_gap.py --download --cache raw/fos --out data/
+      - name: Employer sponsors per hub
+        continue-on-error: true
+        run: python3 sponsors.py --out data/sponsors
+      - name: Funder prospects (IRS Form 990 e-file)
+        continue-on-error: true
+        run: python3 funders.py --download --years ${{ github.event.inputs.years || '2025 2024' }} --cache raw/irs --out data/funders
+      - name: Rebuild dashboard data
+        run: python3 export_dashboard.py
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data dashboard_data
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "Business data: $(date -u +%F)"
+          git pull --rebase origin main
+          git push

@@ -1,0 +1,47 @@
+[
+{
+"hub": "Austin Community College District",
+"company": "mongodb",
+"postings": 1,
+"roles": "Software engineering (general)",
+"example_title": "2027 - Software Engineering Intern, AMER",
+"where": "Austin, TX",
+"miles": 4
+},
+{
+"hub": "Austin Community College District",
+"company": "rubrik",
+"postings": 1,
+"roles": "Software engineering (general)",
+"example_title": "Sales Engineering Intern, Summer 2027",
+"where": "Austin, TX",
+"miles": 4
+},
+{
+"hub": "Northern Virginia Community College",
+"company": "palantir",
+"postings": 10,
+"roles": "Software engineering (general)",
+"example_title": "Forward Deployed Infrastructure Engineer, New Grad - US Government",
+"where": "Washington, DC",
+"miles": 12
+},
+{
+"hub": "University of California-Irvine",
+"company": "doordashusa",
+"postings": 2,
+"roles": "Software engineering (general)",
+"example_title": "Software Engineer I, Entry-Level (Graduation Date: Fall 2026-Summer 2027) - US",
+"where": "Los Angeles, CA",
+"miles": 36
+},
+{
+"hub": "University of California-Irvine",
+"company": "matchgroup",
+"postings": 2,
+"roles": "Mobile",
+"example_title": "Android Engineer Intern",
+"where": "Los Angeles, CA",
+"miles": 36
+}
+]

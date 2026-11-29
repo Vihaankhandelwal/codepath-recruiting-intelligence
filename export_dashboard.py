@@ -75,7 +75,8 @@ if x.exists():
     names = {"campus": "Campus engine", "clips": "Clip finder", "phase3": "Phase 3 reminders and tests",
              "phase4": "Phase 4 attribution", "validate": "Input checks", "cli": "Command line", "skills": "Skills radar",
              "portfolio": "Portfolio optimizer", "job_market": "Job-market layer", "site_check": "Website checker",
-             "ai_visibility": "AI-visibility tracker"}
+             "ai_visibility": "AI-visibility tracker", "earnings_gap": "Earnings gap", "funders": "Funder prospects",
+             "sponsors": "Employer sponsors"}
     dump("tests", pd.DataFrame([dict(v, area=names.get(k, k)) for k, v in rows.items()]))
 
 if (D / "new_partner_blind_test.csv").exists():
@@ -183,6 +184,13 @@ if (D / "all_scored.csv").exists():
         occ = int(j["occupations"].max()) if "occupations" in j and j["occupations"].notna().any() else 1
         dump("job_meta", pd.DataFrame([{"label": "software developer jobs" if occ <= 1 else "tech jobs",
                                         "occupations": occ, "metros": int(j.cbsa.nunique()), "matched": int(j.tech_jobs.notna().sum())}]))
+    # CS graduate earnings gap (written by earnings_gap.py in the monthly GitHub Actions run)
+    if (D / "earnings_gap.csv").exists():
+        g = pd.read_csv(D / "earnings_gap.csv").set_index("unitid")
+        m["ce"] = [int(g.cs_earn.get(u)) if pd.notna(g.cs_earn.get(u)) else 0 for u in a.unitid]
+        m["cg"] = [int(g.gap_vs_state.get(u)) if pd.notna(g.gap_vs_state.get(u)) else 0 for u in a.unitid]
+        m["gi"] = [float(g.gap_index.get(u, 0.5)) for u in a.unitid]
+        m["sm"] = [int(g.state_median.get(u)) if pd.notna(g.state_median.get(u)) else 0 for u in a.unitid]
     dump("map", m)
 
 # ---------------------------------------------------------------- portfolio optimizer
@@ -206,3 +214,19 @@ if (D / "skills_history").exists():
         h["share"] = (h.postings_with_skill / h.total_postings).round(3)
         dump("skills_weekly", h[["date", "skill", "share", "total_postings"]])
 opt("skill_trends_real", D / "skill_trends.csv")
+
+# ---------------------------------------------------------------- funders, sponsors (GitHub Actions, monthly)
+F = D / "funders"
+if (F / "prospects.csv").exists():
+    dump("funder_prospects", pd.read_csv(F / "prospects.csv").head(60))
+    opt("funder_current", F / "codepath_funders.csv")
+    g = pd.read_csv(F / "grants.csv")
+    dump("funder_meta", pd.DataFrame([{"method": (F / "method.txt").read_text() if (F / "method.txt").exists() else "",
+                                       "grants": len(g), "funders": int(g.funder_ein.nunique()),
+                                       "years": ", ".join(sorted(set(map(str, g.tax_year)))),
+                                       "by_grantee": "; ".join(f"{k}: {v}" for k, v in g.groupby("grantee").funder_ein.nunique().sort_values(ascending=False).items())}]))
+S = D / "sponsors"
+if (S / "hub_summary.csv").exists():
+    dump("hub_summary", pd.read_csv(S / "hub_summary.csv"))
+    dump("hub_employers", pd.read_csv(S / "hub_employers.csv"))
+    opt("remote_employers", S / "remote_employers.csv")
