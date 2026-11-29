@@ -80,7 +80,8 @@ def page_issues(name: str, url: str, html: str, today: dt.date) -> tuple[list, d
     for a in soup.find_all("a"):
         label = re.sub(r"\s+", " ", a.get_text(" ")).strip()
         href = (a.get("href") or "").strip()
-        if label and APPLY.search(label) and len(label) < 60 and (href in ("", "#") or href.lower().startswith("javascript")):
+        question = label.endswith("?") or re.match(r"(who|what|how|when|where|why|can|do|does|is|are)\b", label, re.I)
+        if label and APPLY.search(label) and not question and len(label) < 60 and (href in ("", "#") or href.lower().startswith("javascript")):
             issues.append({"severity": "high", "check": "dead_apply_link", "page": name, "url": url,
                            "detail": f'"{label}" button has no link (href="{href}")'})
         full = urljoin(url, href)

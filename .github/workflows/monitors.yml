@@ -35,6 +35,8 @@ jobs:
           python3 skill_trends.py --history data/skills_history --out data/
       - name: Local job market (BLS OEWS + Census metro areas)
         continue-on-error: true
+        env:
+          BLS_API_KEY: ${{ secrets.BLS_API_KEY }}   # optional, free: adds all six tech occupations and wages
         run: python3 job_market.py --download --cache raw/job_market --out data/
       - name: AI-visibility tracker
         continue-on-error: true

@@ -6,7 +6,10 @@ its metro area and to that metro's tech employment from the U.S. Bureau of Labor
 and Wage Statistics (OEWS, metropolitan file), then adds a job-aware version of the opportunity score.
 
 Data (both public, downloaded by the GitHub Actions workflow because they are blocked from some sandboxes):
-  OEWS metro file   https://www.bls.gov/oes/special-requests/oesm{YY}ma.zip  (latest available year)
+  OEWS metro data   BLS Public Data API v2 (api.bls.gov), series OEUM{area}000000{occ}{type}, latest year. Without a
+                    key: software developer employment for every metro (BLS allows 25 queries a day). With a free key
+                    in BLS_API_KEY: all six tech occupations plus the software developer median wage. The bulk file
+                    (oesm{YY}ma.zip) is tried first; bls.gov blocks it from cloud servers, so the API is the usual path.
   Metro boundaries  https://www2.census.gov/geo/tiger/GENZ2023/shp/cb_2023_us_cbsa_500k.zip  (Census CBSAs)
 
 Matching: point-in-polygon on the college's coordinates; colleges outside every metro or micro area are matched to
@@ -69,7 +72,7 @@ def load_cbsa(path):
     out = []
     for sr in r.iterShapeRecords():
         rec = dict(zip(fields, sr.record))
-        out.append((str(rec["CBSAFP"]).zfill(5), rec.get("NAME", ""), shape(sr.shape.__geo_interface__)))
+        out.append((str(rec["CBSAFP"]).zfill(5), rec.get("NAME", ""), shape(sr.shape.__geo_interface__), rec.get("LSAD", "M1")))
     return out
 
 
@@ -77,7 +80,7 @@ def assign_metro(colleges: pd.DataFrame, areas, max_miles: float = 40.0) -> pd.S
     """CBSA code for each college: containing area, else nearest area within max_miles, else None."""
     from shapely.geometry import Point
     from shapely.strtree import STRtree
-    geoms = [g for _, _, g in areas]
+    geoms = [a[2] for a in areas]
     tree = STRtree(geoms)
     out = []
     for lat, lon in zip(colleges["lat"], colleges["lon"]):
@@ -105,6 +108,54 @@ def build(scored: pd.DataFrame, metro: pd.DataFrame, cbsa_codes: pd.Series) -> p
     return df
 
 
+API = "https://api.bls.gov/publicAPI/v2/timeseries/data/"
+
+
+def series_id(cbsa: str, occ: str, dtype: str) -> str:
+    """OEWS series: OEU + M (metro) + 7-digit area + 000000 (all industries) + 6-digit SOC + 2-digit data type."""
+    return f"OEUM{str(cbsa).zfill(7)}000000{occ.replace('-', '')}{dtype}"
+
+
+def parse_api(payload: dict) -> list:
+    """BLS API response -> rows of (area, occ, dtype, value); missing or footnoted values are skipped."""
+    rows = []
+    for ser in payload.get("Results", {}).get("series", []):
+        sid, data = ser.get("seriesID", ""), ser.get("data", [])
+        if len(sid) != 25 or not data:
+            continue
+        val = num([data[0].get("value")]).iloc[0]
+        if pd.notna(val):
+            rows.append((sid[4:11].lstrip("0").zfill(5), f"{sid[17:19]}-{sid[19:23]}", sid[23:25], float(val)))
+    return rows
+
+
+def oews_from_api(metros: dict, key: str | None = None, post=None) -> pd.DataFrame:
+    """Query the BLS API for every metro; returns rows in the OEWS file's column layout."""
+    import requests
+    post = post or (lambda body: requests.post(API, json=body, headers=UA, timeout=120).json())
+    occs = list(TECH) if key else ["15-1252"]
+    types = ["01", "13"] if key else ["01"]
+    ids = [series_id(c, o, t) for c in metros for o in occs for t in types]
+    size = 50 if key else 25
+    rows = []
+    for i in range(0, len(ids), size):
+        body = {"seriesid": ids[i:i + size], "latest": True}
+        if key:
+            body["registrationkey"] = key
+        res = post(body)
+        if res.get("status") != "REQUEST_SUCCEEDED" and not res.get("Results"):
+            print(f"BLS API: {res.get('status')} {res.get('message')}")
+            if "threshold" in " ".join(map(str, res.get("message", []))).lower():
+                break
+        rows += parse_api(res)
+    df = pd.DataFrame(rows, columns=["AREA", "OCC_CODE", "TYPE", "VALUE"])
+    if df.empty:
+        return pd.DataFrame(columns=["AREA", "AREA_TITLE", "OCC_CODE", "TOT_EMP", "JOBS_1000", "A_MEDIAN"])
+    wide = df.pivot_table(index=["AREA", "OCC_CODE"], columns="TYPE", values="VALUE", aggfunc="first").reset_index()
+    return pd.DataFrame({"AREA": wide.AREA, "AREA_TITLE": wide.AREA.map(metros), "OCC_CODE": wide.OCC_CODE,
+                         "TOT_EMP": wide.get("01"), "JOBS_1000": np.nan, "A_MEDIAN": wide.get("13")})
+
+
 def download(dest: Path):
     import requests
     dest.mkdir(parents=True, exist_ok=True)
@@ -120,10 +171,17 @@ def download(dest: Path):
             print(f"OEWS: {url} -> {oews.name}")
             break
         print(f"OEWS {url}: HTTP {r.status_code}")
-    if oews is None:
-        raise SystemExit("Could not download the OEWS metro file from bls.gov")
     r = requests.get(CBSA_URL, headers=UA, timeout=180); r.raise_for_status()
     cbsa = dest / "cb_2023_us_cbsa_500k.zip"; cbsa.write_bytes(r.content)
+    if oews is None:
+        import os
+        metros = {c: n for c, n, _, lsad in load_cbsa(cbsa) if lsad == "M1"}
+        key = os.environ.get("BLS_API_KEY") or None
+        print(f"Using the BLS API for {len(metros)} metro areas ({'with' if key else 'without'} a key)")
+        df = oews_from_api(metros, key)
+        if df.empty:
+            raise SystemExit("No OEWS data from bls.gov or the BLS API")
+        oews = dest / "oews_from_api.csv"; df.to_csv(oews, index=False)
     return oews, cbsa
 
 

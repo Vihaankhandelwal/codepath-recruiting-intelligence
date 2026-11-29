@@ -15,6 +15,8 @@ def test_dead_apply_buttons_are_flagged_working_ones_are_not():
                      '<a href="https://applications.codepath.org/">Apply Now</a><a href="">Read more</a>')
     dead = [x for x in i if x["check"] == "dead_apply_link"]
     assert len(dead) == 2 and all(x["severity"] == "high" for x in dead)
+    i, _, _ = issues('<a href="#">Who can apply for your courses?</a><a href="#">How do I apply</a>')   # FAQ toggles
+    assert not [x for x in i if x["check"] == "dead_apply_link"]
 
 
 def test_past_terms_are_stale_but_current_ones_and_news_pages_are_not():

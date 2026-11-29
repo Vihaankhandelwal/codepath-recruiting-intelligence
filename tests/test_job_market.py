@@ -10,9 +10,9 @@ import job_market as jm  # noqa: E402
 @pytest.fixture
 def cbsa_shp(tmp_path):
     w = shapefile.Writer(str(tmp_path / "cbsa"), shapeType=shapefile.POLYGON)
-    w.field("CBSAFP", "C", 5); w.field("NAME", "C", 60)
-    w.poly([[[-122.6, 37.2], [-121.7, 37.2], [-121.7, 38.0], [-122.6, 38.0], [-122.6, 37.2]]]); w.record("41860", "San Francisco-Oakland-Fremont, CA")
-    w.poly([[[-98.0, 29.2], [-97.4, 29.2], [-97.4, 30.6], [-98.0, 30.6], [-98.0, 29.2]]]); w.record("12420", "Austin-Round Rock, TX")
+    w.field("CBSAFP", "C", 5); w.field("NAME", "C", 60); w.field("LSAD", "C", 2)
+    w.poly([[[-122.6, 37.2], [-121.7, 37.2], [-121.7, 38.0], [-122.6, 38.0], [-122.6, 37.2]]]); w.record("41860", "San Francisco-Oakland-Fremont, CA", "M1")
+    w.poly([[[-98.0, 29.2], [-97.4, 29.2], [-97.4, 30.6], [-98.0, 30.6], [-98.0, 29.2]]]); w.record("12420", "Austin-Round Rock, TX", "M1")
     w.close()
     return tmp_path / "cbsa.shp"
 
@@ -50,3 +50,19 @@ def test_job_aware_score_rewards_strong_local_hiring(cbsa_shp):
     a, b, c = df.job_aware_opp
     assert a > b > c and c == 75.0                         # no metro -> 0.75 x opportunity
     assert df.job_index.between(0, 1).all()
+
+
+def test_bls_api_series_ids_and_parsing():
+    sid = jm.series_id("41860", "15-1252", "01")
+    assert sid == "OEUM004186000000015125201" and len(sid) == 25
+    calls = []
+
+    def fake_post(body):
+        calls.append(body)
+        return {"status": "REQUEST_SUCCEEDED", "Results": {"series": [
+            {"seriesID": s, "data": [{"year": "2025", "value": "1,234" if s.endswith("01") else "-"}]} for s in body["seriesid"]]}}
+    df = jm.oews_from_api({f"{i:05d}": f"Metro {i}" for i in range(30)}, key=None, post=fake_post)
+    assert len(calls) == 2 and all(len(c["seriesid"]) <= 25 for c in calls)   # 30 series, 25 per query without a key
+    assert len(df) == 30 and (df.TOT_EMP == 1234).all() and df.AREA.iloc[0] == "00000"
+    m = jm.tech_by_metro(df)
+    assert m.tech_jobs.sum() == 30 * 1234
