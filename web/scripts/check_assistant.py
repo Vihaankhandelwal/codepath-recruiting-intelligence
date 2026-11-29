@@ -29,7 +29,7 @@ CASES = [
     ("Which partners does CodePath have?", "15 current CodePath partners"),
     ("What is the outreach test plan?", "holdout plan"),
     ("What are the limitations?", "Only 15 current CodePath partners"),
-    ("What did the survey find?", "SJSU survey"),
+    ("What did the survey find?", "SJSU student survey"),
     ("What are CodePath's weaknesses?", "Weaknesses"),
     ("How visible is CodePath in ChatGPT and Gemini?", "Week 2 audit"),
     ("What did the SEO audit find?", "Semrush"),

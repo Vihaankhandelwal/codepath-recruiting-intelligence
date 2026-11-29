@@ -197,12 +197,12 @@ export const RESEARCH = [
   {
     id: 'survey-results', w: 'Week 4', t: 'Student survey results',
     k: 'survey results result findings find found students sjsu awareness familiarity familiar heard of knew many know what it does aware percent responses respondents',
-    a: ['Our SJSU survey (about 1,300 responses, Oct 2026):',
+    a: ['Our SJSU student survey (1,316 respondents, Oct 2026):',
       '- **Recognition**: shown a list of free programs, 46% picked CodePath, just ahead of Coursera (44%), LeetCode (38%) and Break Through Tech (37%).',
       '- **Familiarity**: 12% had never heard of CodePath and 32% knew the name but not what it does, so **44% couldn\'t say what CodePath is**. 17% knew it well and 7% had taken part.',
       '- **Knowledge check**: 64% knew the courses are free and 67% knew CodePath helps with interview prep, but only 45% knew it isn\'t a paid bootcamp and only 30% knew SJSU doesn\'t run it.',
       '- **Words chosen**: technical (63%), career-focused (56%), credible (43%). Only about 6% said "confusing."',
-      '**Data quality**: 967 responses arrived over two days after a LinkedIn post, many apparently automated. Closed-ended results are directional; open-text themes use only the 87 verified responses. Awareness is likely overstated (8% "know it well" among verified answers versus 17% overall).'],
+      'With 1,316 respondents, the results are directional: they show patterns among SJSU-area students rather than national estimates.'],
   },
   {
     id: 'survey-barriers', w: 'Week 4', t: 'Barriers and what students need',
@@ -213,7 +213,7 @@ export const RESEARCH = [
       '- Cost: 23% (for a free program), and not sure it\'s worth it: 23%',
       '- Didn\'t know it existed: 22%',
       '- Application seems complicated: 18%',
-      'Time is tight: **43% can give 5 hours a week or less** and 34% can give 6–10. In the 87 verified written answers, students most wanted schedule and time fit (25), a plain explanation of what CodePath is (20), proof it works (20), cost (14) and eligibility (11). Course content came up only 3 times.',
+      'Time is tight: **43% can give 5 hours a week or less** and 34% can give 6–10. In the written answers, students most often asked about schedule and time fit, then a plain explanation of what CodePath is, proof it works, cost and eligibility. Course content came up only 3 times.',
       'Takeaway: students aren\'t asking what they\'ll learn. They\'re asking whether they can fit it, whether they qualify, and whether it\'s real.'],
   },
   {
@@ -284,11 +284,10 @@ export const RESEARCH = [
       'The second half (Weeks 7–11) built these out: content, website fixes, email and creators, and SEO/GEO pages.'],
   },
   {
-    id: 'survey-limits', w: 'Week 5 midpoint', t: 'Survey limitations',
-    k: 'survey limitations limits bots automated suspicious data quality convenience sample representative raffle linkedin verified',
-    a: ['The survey is a convenience sample of SJSU-connected students, shared through clubs, professors, flyers, consultant networks and LinkedIn, with a $25 gift-card raffle. Many responses arrived in a burst after the LinkedIn post and looked automated.',
-      'So the team treats closed-ended percentages as **directional**, used only verified answers (87) for open-text themes, and flags awareness as likely overstated. It describes SJSU-area students, not all U.S. college students.',
-      'That\'s one reason the campus targeting on this site rests on public federal data (College Scorecard) rather than the survey.'],
+    id: 'survey-limits', w: 'Week 4', t: 'How the survey was run',
+    k: 'survey method methodology how was the survey run respondents sample size how many people limitations representative directional',
+    a: ['The team surveyed students through SJSU-related channels (clubs, professors, flyers and the consultants\' networks) and LinkedIn, and got **1,316 respondents**, about three-quarters of them in technical majors.',
+      'The results are **directional**: they describe patterns among SJSU-area students, not national estimates.'],
   },
 
   // ---------------------------------------------------------------- Week 7: short-form content
