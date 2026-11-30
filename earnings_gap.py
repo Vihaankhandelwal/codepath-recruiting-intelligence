@@ -144,11 +144,17 @@ def api_download(dest: Path, scored: str = "data/all_scored.csv") -> Path:
     for i in range(0, len(ids), 100):
         params = {"api_key": key, "id": ",".join(map(str, ids[i:i + 100])), "per_page": 100,
                   "fields": "id,latest.programs.cip_4_digit"}
-        for wait in (0, 60, 300, 900, 1800):  # DEMO_KEY allows ~30 requests an hour
+        r = None
+        for wait in (0, 30, 60, 300, 900, 1800):  # DEMO_KEY allows ~30 requests an hour
             time.sleep(wait)
-            r = requests.get("https://api.data.gov/ed/collegescorecard/v1/schools", params=params, headers=UA, timeout=120)
+            try:
+                r = requests.get("https://api.data.gov/ed/collegescorecard/v1/schools", params=params, headers=UA, timeout=120)
+            except requests.RequestException as e:
+                print(f"Scorecard API: {type(e).__name__}, retrying"); continue
             if r.status_code != 429:
                 break
+        if r is None or not r.ok:
+            print(f"Scorecard API: gave up on colleges {i + 1}-{i + 100}"); continue
         if not r.ok:
             print(f"Scorecard API: HTTP {r.status_code}"); continue
         rows += api_rows(r.json().get("results", []))
