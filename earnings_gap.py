@@ -90,8 +90,10 @@ def download(dest: Path) -> Path:
         except Exception as e:
             print(f"{page}: {type(e).__name__}")
     urls += ["https://ed-public-download.scorecard.network/downloads/Most-Recent-Cohorts-Field-of-Study.zip"]
+    browser = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36",
+               "Referer": "https://collegescorecard.ed.gov/data/"}
     for url in dict.fromkeys(urls):
-        r = requests.get(url, headers=UA, timeout=600)
+        r = requests.get(url, headers=browser, timeout=600)
         print(f"{url}: HTTP {r.status_code}")
         if r.ok and r.content[:2] == b"PK":
             z = zipfile.ZipFile(io.BytesIO(r.content))
@@ -99,7 +101,59 @@ def download(dest: Path) -> Path:
             out = dest / Path(name).name
             out.write_bytes(z.read(name))
             return out
-    raise SystemExit("Could not download the College Scorecard field-of-study file")
+    return api_download(dest)
+
+
+def _walk(obj, prefix=""):
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            yield from _walk(v, f"{prefix}.{k}" if prefix else k)
+    else:
+        yield prefix, obj
+
+
+def api_rows(results) -> list[dict]:
+    """Flatten College Scorecard API results into field-of-study rows (UNITID, CIPCODE, CREDLEV, earnings)."""
+    out = []
+    for school in results:
+        progs = school.get("latest.programs.cip_4_digit") or []
+        for p in progs:
+            flat = dict(_walk(p))
+            row = {"UNITID": school.get("id"), "CIPCODE": flat.get("code"), "CREDLEV": flat.get("credential.level")}
+            for k, v in flat.items():
+                if v is None or "median" not in k or "earnings" not in k:
+                    continue
+                if re.search(r"4_yr\.overall_median", k) and "EARN_MDN_4YR" not in row:
+                    row["EARN_MDN_4YR"] = v
+                elif re.search(r"1_yr\.overall_median", k) and "EARN_MDN_1YR" not in row:
+                    row["EARN_MDN_1YR"] = v
+            out.append(row)
+    return out
+
+
+def api_download(dest: Path, scored: str = "data/all_scored.csv") -> Path:
+    """Fallback: the College Scorecard API (api.data.gov), 100 colleges per request.
+    Uses SCORECARD_API_KEY if set, otherwise DEMO_KEY (enough for one monthly run)."""
+    import os, time, requests
+    key = os.environ.get("SCORECARD_API_KEY") or "DEMO_KEY"
+    ids = pd.read_csv(scored, usecols=["unitid"])["unitid"].dropna().astype(int).tolist()
+    rows = []
+    for i in range(0, len(ids), 100):
+        params = {"api_key": key, "id": ",".join(map(str, ids[i:i + 100])), "per_page": 100,
+                  "fields": "id,latest.programs.cip_4_digit"}
+        r = requests.get("https://api.data.gov/ed/collegescorecard/v1/schools", params=params, headers=UA, timeout=120)
+        if r.status_code == 429:
+            time.sleep(60); r = requests.get(r.url, headers=UA, timeout=120)
+        if not r.ok:
+            print(f"Scorecard API: HTTP {r.status_code}"); continue
+        rows += api_rows(r.json().get("results", []))
+        time.sleep(1)
+    if not rows:
+        raise SystemExit("Could not get College Scorecard field-of-study data")
+    out = dest / "fos_api.csv"
+    pd.DataFrame(rows).to_csv(out, index=False)
+    print(f"Scorecard API: {len(rows):,} program rows")
+    return out
 
 
 def main():

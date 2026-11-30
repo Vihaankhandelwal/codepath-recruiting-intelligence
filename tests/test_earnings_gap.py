@@ -31,3 +31,16 @@ def test_gap_against_state_median_and_neutral_default():
     assert d.loc[5, "state_median"] == d.loc[5, "national_median"]                      # too few TX colleges
     assert d.loc[6, "gap_index"] == 0.5 and d.loc[6, "impact_opp"] == 100.0              # no data -> neutral
     assert d.loc[1, "gap_vs_codepath"] == 35000
+
+
+def test_api_rows_flatten():
+    from earnings_gap import api_rows, cs_earnings
+    import pandas as pd
+    res = [{"id": 1, "latest.programs.cip_4_digit": [
+        {"code": "1107", "credential": {"level": 3}, "earnings": {"4_yr": {"overall_median_earnings": 90000},
+                                                                   "1_yr": {"overall_median_earnings": 60000}}},
+        {"code": "5203", "credential": {"level": 3}, "earnings": {"4_yr": {"overall_median_earnings": 50000}}}]}]
+    rows = api_rows(res)
+    assert rows[0]["EARN_MDN_4YR"] == 90000 and rows[0]["CREDLEV"] == 3
+    g = cs_earnings(pd.DataFrame(rows).astype(str))
+    assert g.cs_earn.iloc[0] == 90000 and g.credential.iloc[0] == "bachelor's"

@@ -25,6 +25,10 @@ import io
 import math
 import re
 import zipfile
+try:  # IRS bulk zips use Deflate64, which the standard library cannot read
+    import zipfile_deflate64  # noqa: F401  (patches zipfile)
+except ImportError:
+    pass
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
@@ -137,6 +141,26 @@ def scan_zip(path_or_bytes) -> list[dict]:
             try:
                 rows += parse_return(z.read(n))
             except ET.ParseError:
+                continue
+            except NotImplementedError:
+                return rows + _scan_with_unzip(path_or_bytes)
+    return rows
+
+
+def _scan_with_unzip(path_or_bytes) -> list[dict]:
+    """Fallback for zips Python cannot decompress: stream members through the system unzip tool."""
+    import subprocess, tempfile
+    if isinstance(path_or_bytes, bytes):
+        tmp = tempfile.NamedTemporaryFile(suffix=".zip", delete=False); tmp.write(path_or_bytes); tmp.close()
+        path_or_bytes = tmp.name
+    names = [n for n in zipfile.ZipFile(path_or_bytes).namelist() if n.lower().endswith(".xml")]
+    rows = []
+    for i in range(0, len(names), 500):
+        for n in names[i:i + 500]:
+            try:
+                data = subprocess.run(["unzip", "-p", str(path_or_bytes), n], capture_output=True, check=True).stdout
+                rows += parse_return(data)
+            except (subprocess.CalledProcessError, ET.ParseError, FileNotFoundError):
                 continue
     return rows
 
