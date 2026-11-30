@@ -244,3 +244,5 @@ ul.plain { margin: 0; padding-left: 18px; } ul.plain li { margin: 0 0 10px; }
 .msg-data { margin-top: 8px; font-size: 14px; } .msg-data summary { cursor: pointer; color: var(--slate); }
 .typing::after { content: '▍'; animation: blink 1s steps(1) infinite; } @keyframes blink { 50% { opacity: 0 } }
 @media (max-width: 640px) { .ai-bar { padding: 0 14px 14px; } }
+.grid.two-1 { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 20px; }
+@media (max-width: 1000px) { .grid.two-1 { grid-template-columns: minmax(0, 1fr); } }

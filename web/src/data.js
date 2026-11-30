@@ -1,5 +1,5 @@
 // All datasets exported by ../export_dashboard.py, bundled at build time.
-const files = import.meta.glob('./data/{blind,clusters,coverage,doubts,hubspot,loo,map,postings,recovery,roles,skills,states,targets,tests,campus_metrics,portfolio,portfolio_frontier,portfolio_sensitivity,site_check,site_check_history,ai_visibility,skills_weekly,skill_trends_real,job_meta}.json', { eager: true, import: 'default' })
+const files = import.meta.glob('./data/{blind,clusters,coverage,doubts,hubspot,loo,map,postings,recovery,roles,skills,states,targets,tests,campus_metrics,portfolio,portfolio_frontier,portfolio_sensitivity,site_check,site_check_history,ai_visibility,skills_weekly,skill_trends_real,job_meta,funder_prospects,funder_current,funder_meta,hub_summary,hub_employers,remote_employers}.json', { eager: true, import: 'default' })
 
 const D = {}
 for (const [p, j] of Object.entries(files)) {

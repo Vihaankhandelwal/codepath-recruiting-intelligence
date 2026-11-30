@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import D, { metric, find, fmt, ordinal } from './data'
 import { Stage, Panel, Bars, Table, Tag, Tabs, CollegeMap, C } from './ui'
 import Chat from './Chat'
-import { Plan, Why, Monitors } from './Plan'
+import { Plan, Why, Monitors, Grow } from './Plan'
 import { answer } from './assistant'
 import { TARGETS, kitFor, kitsCsv, kitsMarkdown, findTarget } from './outreach'
 import hubspotCsv from './files/hubspot_import.csv?raw'
@@ -14,7 +14,7 @@ import surveyMd from './files/choice_survey.md?raw'
 
 if (typeof window !== 'undefined') window.__ask = answer // lets the test script query the assistant
 
-const NAV = [['context', 'Today'], ['where', 'Where'], ['trust', 'Trust'], ['plan', 'Plan'], ['what', 'Skills'], ['doubts', 'Doubts'], ['kit', 'Outreach'], ['monitors', 'Monitors'], ['ask', 'Ask'], ['ready', 'Downloads']]
+const NAV = [['context', 'Today'], ['where', 'Where'], ['trust', 'Trust'], ['plan', 'Plan'], ['grow', 'Grow'], ['what', 'Skills'], ['doubts', 'Doubts'], ['kit', 'Outreach'], ['monitors', 'Monitors'], ['ask', 'Ask'], ['ready', 'Downloads']]
 const SHOWN_TESTS = ['Campus engine', 'Skills radar', 'Clip finder', 'Clip cutting + learning', 'Input checks', 'Command line']
 const IDS = NAV.map((n) => n[0])
 const tests = (D.tests || []).filter((t) => SHOWN_TESTS.includes(t.area))
@@ -50,6 +50,7 @@ export default function App() {
         <Where />
         <Trust />
         <Plan />
+        <Grow />
         <What />
         <Doubts />
         <Kit />
@@ -113,6 +114,7 @@ function Context() {
 }
 
 const HAS_JOBS = (D.map || []).some((s) => s.tj > 0)
+const HAS_GAP = (D.map || []).some((s) => s.ce > 0)
 const JOBS = (D.job_meta || [{}])[0].label || 'software developer jobs'
 function Where() {
   const [list, setList] = useState('mission')
@@ -121,7 +123,11 @@ function Where() {
     .map((s) => ({ name: s.n, state: s.s, opportunity: Math.round(s.o * (0.75 + 0.5 * (s.ji || 0))), fit_score: s.f, fit_low: s.fl, fit_high: s.fh, stable: s.st,
       why: s.jm ? `${s.jm}: ${fmt.n(s.tj)} ${JOBS}${s.jw ? `, software developer median ${fmt.usd(s.jw)}` : ''}` : 'no metro tech job data nearby' }))
     .sort((a, b) => b.opportunity - a.opportunity).slice(0, 12)
-  const rows = by === 'jobs' && HAS_JOBS ? jobRows : (D.targets || []).filter((r) => r.list === list).sort((a, b) => b.opportunity - a.opportunity).slice(0, 12)
+  const gapRows = (D.map || []).filter((s) => !s.p && s.o > 0 && (list === 'all' || s.m || +s.pe >= 0.4))
+    .map((s) => ({ name: s.n, state: s.s, opportunity: Math.round(s.o * (0.8 + 0.4 * (s.gi ?? 0.5))), fit_score: s.f, fit_low: s.fl, fit_high: s.fh, stable: s.st,
+      why: s.ce ? `CS graduates earn ${fmt.usd(s.ce)} vs a state norm of ${fmt.usd(s.sm)}` : 'CS earnings not reported (small program)' }))
+    .sort((a, b) => b.opportunity - a.opportunity).slice(0, 12)
+  const rows = by === 'gap' && HAS_GAP ? gapRows : by === 'jobs' && HAS_JOBS ? jobRows : (D.targets || []).filter((r) => r.list === list).sort((a, b) => b.opportunity - a.opportunity).slice(0, 12)
   return (
     <Stage id="where" stage="Where to recruit" question="Which colleges should CodePath partner with next?"
       lede={`Each college gets a fit score (how closely it resembles CodePath's current partners) and an opportunity score (fit × estimated CS students). The range is the fit score's spread over 40 refits; stable schools stay in the top 100 in at least 80% of them. The mission list keeps minority-serving colleges and colleges where 40%+ of students get Pell grants.${HAS_JOBS ? ` "+ local jobs" re-weights each college by the ${JOBS.replace(' jobs', '')} employment in its metro area (BLS OEWS), up to 25% either way, so colleges whose graduates can get hired nearby rise.` : ''}`}>
@@ -129,7 +135,7 @@ function Where() {
         <Panel title="Top 12 by opportunity">
           <div className="tab-row">
             <Tabs label="Which list" value={list} onChange={setList} options={[{ v: 'mission', label: 'Mission list' }, { v: 'all', label: 'All colleges' }]} />
-            {HAS_JOBS && <Tabs label="Rank by" value={by} onChange={setBy} options={[{ v: 'opp', label: 'Opportunity' }, { v: 'jobs', label: '+ local jobs' }]} />}
+            {(HAS_JOBS || HAS_GAP) && <Tabs label="Rank by" value={by} onChange={setBy} options={[{ v: 'opp', label: 'Opportunity' }, ...(HAS_JOBS ? [{ v: 'jobs', label: '+ local jobs' }] : []), ...(HAS_GAP ? [{ v: 'gap', label: '+ earnings gap' }] : [])]} />}
           </div>
           <Bars rows={rows} label={(r) => `${r.name}, ${r.state}`} value={(r) => r.opportunity} text={(r) => fmt.n(r.opportunity)}
             note={(r) => `Fit ${Math.round(r.fit_score)} (range ${Math.round(r.fit_low)}–${Math.round(r.fit_high)}), ${+r.stable ? 'stable' : 'less stable'}. ${r.why}.`} />

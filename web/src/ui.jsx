@@ -57,7 +57,7 @@ export function Table({ cols, rows, rowClass, dense }) {
         <tbody>
           {rows.map((r, i) => (
             <tr key={i} className={rowClass ? rowClass(r) : ''} title={r.__title}>
-              {cols.map((c) => <td key={c.h} className={c.num ? 'num' : ''}>{c.f ? c.f(r) : r[c.k]}</td>)}
+              {cols.map((c) => <td key={c.h} className={c.num ? 'num' : ''}>{c.f ? c.f(r, i) : r[c.k]}</td>)}
             </tr>
           ))}
         </tbody>

@@ -100,6 +100,7 @@ function schoolAnswer(s) {
       `Fit score **${s.f}** of 100 (range ${s.fl}–${s.fh} over 40 refits${s.st ? ', stable' : ''}): how closely it resembles CodePath's current partners. About ${n0(s.cs)} CS students; ${Math.round(+s.pe * 100)}% of its students get Pell grants${s.m ? '; minority-serving' : ''}.`,
       `Why: ${s.w}.`,
       topDrivers(s) ? `In the model, its score is ${topDrivers(s)}.` : '',
+      s.ce ? `CS graduates here earn a median $${n0(s.ce)}${s.cg > 2000 ? `, about $${n0(s.cg)} below the state norm, so CodePath's outcomes would be a big lift` : ''} (College Scorecard).` : '',
       s.tj ? `Local hiring: the ${s.jm} metro has about ${n0(s.tj)} ${(D.job_meta || [{}])[0].label || 'software developer jobs'} (BLS OEWS).` : '',
       cl ? `It's part of the **${cl.cluster}** cluster (${cl.schools} target schools close together), a good fit for a regional deal.` : ''].filter(Boolean),
     sources: ['College Scorecard (Nov 2026)', 'Campus engine scores'],
@@ -250,6 +251,20 @@ export function answer(question) {
     const k = +((qn.match(/\b(\d{1,2})\b/) || [])[1]) || 10
     const r = (D.portfolio || []).find((x) => x.k === Math.min(30, Math.max(1, k)) && x.radius_mi === 50 && x.mission_weight === 1 && x.alpha === 0.25)
     if (r) return { text: [`The optimal set of **${r.k} new partners** (50-mile hubs, reach plus mission), solved exactly as a maximal-covering integer program:`, ...r.colleges.split(' | ').map((n, i) => `${i + 1}. ${n}`), `Together: ${n0(r.cs_students_partnered)} CS students at the new partners and ${n0(r.cs_students_nearby)} more at ${r.nearby_colleges} nearby colleges a hub can reach. That's ${(r.gain_vs_top_k * 100).toFixed(1)}% more reach than taking the top ${r.k} one by one. Change the number and settings in the Plan section.`], sources: ['Portfolio optimizer (HiGHS)', 'College Scorecard (Nov 2026)'], followups: ['Plan the next 20 partners', 'How do we know the ranking works?'] }
+  }
+  // grow: funders, hub sponsors, earnings gap
+  if (!schools.length && has(qn, 'funder', 'foundation', 'grant', 'donor', 'fundrais', 'who (should|to) (pitch|ask)', 'philanthrop')) {
+    const fp = D.funder_prospects || [], fm = (D.funder_meta || [])[0]
+    if (!fp.length) return { text: ['The funder scan reads foundations\' IRS grant filings on GitHub Actions and is still running. When it finishes, the Grow section lists foundations that fund CodePath\'s peers but not CodePath.'], sources: ['IRS Form 990 e-file data'] }
+    return { text: [`Foundations to pitch, ranked by link prediction on ${n0(fm.grants)} grants from IRS filings (they fund CodePath\'s peers but not CodePath):`, ...fp.slice(0, 8).map((r, i) => `${i + 1}. **${r.funder}** (${r.state}): funds ${r.peers_funded}`), 'The full list is in the Grow section.'], sources: ['IRS Form 990-PF and Schedule I e-file data'], followups: ['Which employers could sponsor the hubs?', 'Where would CodePath have the most impact?'] }
+  }
+  if (!schools.length && has(qn, 'sponsor', 'employers? (near|for|could)', 'which employers', 'companies (near|hiring)')) {
+    const hubs = D.hub_summary || [], emp = D.hub_employers || []
+    return { text: ['Employer sponsors near the 10 recommended hubs (open intern and new-grad tech roles within 50 miles, plus metro software jobs from BLS):', ...hubs.map((h) => { const e = emp.filter((x) => x.hub === h.name).map((x) => x.company); return `- **${h.name}** (${h.city}, ${h.state}): ${e.length ? e.join(', ') : 'no tracked employer nearby yet'}${h.tech_jobs ? `; ${n0(h.tech_jobs)} software jobs in the metro` : ''}` })], sources: ['Public job boards', 'BLS OEWS'], followups: ['Which 10 schools should we sign next?'] }
+  }
+  if (!schools.length && has(qn, 'earn', 'salary gap', 'most impact', 'biggest impact', 'where would codepath', 'lift')) {
+    const g = (D.map || []).filter((s) => !s.p && s.ce > 0 && s.o > 0).sort((a, b) => b.o * (0.8 + 0.4 * b.gi) - a.o * (0.8 + 0.4 * a.gi)).slice(0, 8)
+    if (g.length) return { text: ['Targets where CS graduates earn least relative to their state, weighted by opportunity (College Scorecard earnings by program):', ...g.map((s, i) => `${i + 1}. **${s.n}**, ${s.s}: CS grads earn $${n0(s.ce)} vs a $${n0(s.sm)} state norm`), 'CodePath reports a $95,000 median first-year salary, so the lift is largest here.'], sources: ['College Scorecard field-of-study data'] }
   }
   // live monitors
   if (has(qn, 'website (health|check)', 'site check', 'monitor', 'is (the|codepath.?s) (web)?site broken', 'dead (button|link)', 'broken link')) {

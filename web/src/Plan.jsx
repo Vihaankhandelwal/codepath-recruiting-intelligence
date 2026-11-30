@@ -175,3 +175,59 @@ export function Monitors() {
     </Stage>
   )
 }
+
+// ---------------------------------------------------------------- grow: funders, hub sponsors, earnings gap
+const usd = (v) => (v >= 1e6 ? `$${(v / 1e6).toFixed(v >= 1e7 ? 0 : 1)}M` : v >= 1e3 ? `$${Math.round(v / 1e3)}K` : `$${Math.round(v)}`)
+export function Grow() {
+  const [tab, setTab] = useState('funders')
+  const fp = D.funder_prospects || [], fm = (D.funder_meta || [])[0], fc = D.funder_current || []
+  const hubs = D.hub_summary || [], emp = D.hub_employers || []
+  const gap = ALL.filter((s) => !s.p && s.ce > 0 && s.o > 0)
+  const gapTop = [...gap].sort((a, b) => b.o * (0.8 + 0.4 * b.gi) - a.o * (0.8 + 0.4 * a.gi)).slice(0, 12)
+  return (
+    <Stage id="grow" stage="Grow" question="Who to ask for money, who to sign as sponsors, and where the impact is biggest"
+      lede="Three public datasets turn the recruiting plan into a business plan: foundations' IRS grant filings (who funds CodePath's peers but not CodePath), live job boards and BLS data (employers hiring near each new hub), and College Scorecard earnings by program (where CS graduates earn least, so CodePath's outcomes add the most).">
+      <Tabs label="View" value={tab} onChange={setTab} options={[{ v: 'funders', label: 'Funders to pitch' }, { v: 'sponsors', label: 'Employer sponsors by hub' }, { v: 'impact', label: 'Where impact is biggest' }]} />
+      {tab === 'funders' && (fp.length ? (
+        <div className="grid two-1 mt">
+          <Panel title="Foundations that fund CodePath's peers, but not CodePath" note={`Ranked by link prediction on the funder-to-nonprofit graph (${fm?.method || ''}). From ${fmt.n(fm?.grants)} grants by ${fmt.n(fm?.funders)} funders in IRS e-filed returns (tax years ${fm?.years}).`}>
+            <Table dense cols={[{ h: '#', f: (r, i) => i + 1, num: 1 }, { h: 'Foundation', f: (r) => <span><b>{r.funder}</b> <span className="muted">{r.state}</span></span> },
+              { h: 'Peers it funds', f: (r) => r.peers_funded }, { h: 'To peers', f: (r) => usd(r.to_peers), num: 1 }, { h: 'Total giving', f: (r) => (r.total_giving ? usd(r.total_giving) : '—'), num: 1 }]}
+              rows={fp.slice(0, 20)} />
+          </Panel>
+          <Panel title="How to read it" note="">
+            <ul className="plain">
+              <li><b>The pitch writes itself.</b> Each foundation already funds organizations like CodePath. Lead with the peer it funds and what CodePath adds (for-credit courses at 65 institutions).</li>
+              <li><b>Why link prediction.</b> Peers that share many of CodePath's funders count more, the same idea as "people you may know."</li>
+              {fc.length > 0 && <li><b>Already funding CodePath in the filings:</b> {fc.slice(0, 6).map((r) => r.funder).join(', ')}{fc.length > 6 ? ` and ${fc.length - 6} more` : ''}.</li>}
+              <li><b>Coverage:</b> {fm?.by_grantee}.</li>
+            </ul>
+          </Panel>
+        </div>
+      ) : <p className="mt">The first scan of IRS grant filings is running on GitHub Actions; results appear here when it finishes.</p>)}
+      {tab === 'sponsors' && (
+        <div className="mt">
+          <Table cols={[{ h: 'Hub (from the Plan section)', f: (r) => <span><b>{r.name}</b> <span className="muted">{r.city}, {r.state}</span></span> },
+            { h: 'Metro software jobs', f: (r) => (r.tech_jobs ? fmt.n(r.tech_jobs) : '—'), num: 1 },
+            { h: 'Employers hiring interns / new grads within 50 mi', f: (r) => { const e = emp.filter((x) => x.hub === r.name); return e.length ? e.map((x) => `${x.company} (${x.postings})`).join(', ') : <span className="muted">none on the tracked boards yet</span> } }]}
+            rows={hubs} />
+          <p className="muted small mt">Employers come from the public job boards the skills radar tracks ({(D.remote_employers || []).length} more hire remotely anywhere in the U.S.); the list grows each week. Metro jobs: BLS OEWS. Each row is the start of a regional deal: the colleges, the local employers who could sponsor, and the size of the local talent market.</p>
+        </div>
+      )}
+      {tab === 'impact' && (gap.length ? (
+        <div className="grid two mt">
+          <Panel title="Targets where CS graduates earn least, weighted by opportunity" note="CS graduates' median earnings (College Scorecard, by program) versus the median for the same credential in the same state.">
+            <Table dense cols={[{ h: 'College', f: (r) => <span><b>{r.n}</b>, {r.s}</span> }, { h: 'CS grads earn', f: (r) => usd(r.ce), num: 1 }, { h: 'State norm', f: (r) => usd(r.sm), num: 1 }, { h: 'Gap', f: (r) => (r.cg > 0 ? `−${usd(r.cg)}` : `+${usd(-r.cg)}`), num: 1 }]} rows={gapTop} />
+          </Panel>
+          <Panel title="Why it matters">
+            <ul className="plain">
+              <li><b>The funder story.</b> CodePath reports a $95,000 median first-year salary for its graduates. Where a college's CS graduates earn well below that, the lift from CodePath is largest and easiest to show.</li>
+              <li><b>The ranking option.</b> The Where section's lists can weight opportunity by this gap (up to 20% more where it's largest).</li>
+              <li><b>Coverage.</b> Earnings for {fmt.n(gap.length)} target colleges; small programs are suppressed by the Department of Education and treated as neutral.</li>
+            </ul>
+          </Panel>
+        </div>
+      ) : <p className="mt">CS earnings data is loading on the monthly GitHub Actions run; results appear here when it finishes.</p>)}
+    </Stage>
+  )
+}

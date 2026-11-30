@@ -65,6 +65,7 @@ export function kitFor(s) {
     mission(s) ? `**Mission match.** ${s.m ? 'Minority-serving' : 'Broad-access'}, with ${pct(s.pe)} of students on Pell grants. 74% of CodePath students are low-income, first-generation or from underrepresented groups.` : `**Pell share ${pct(s.pe)}.** Lead with career outcomes and the AI curriculum rather than the access mission.`,
     near ? `**Nearest partner: ${near}.** A peer reference ${np.d < 60 ? 'close enough for a joint info session or shared Tech Fellow' : 'in the same network to cite in the pitch'}.` : '',
     s.tj ? `**Local hiring:** the ${s.jm} metro has about ${n0(s.tj)} ${JOBS}${s.jw ? `, with a software developer median wage of $${n0(s.jw)}` : ''} (BLS OEWS), so graduates can get hired nearby.` : '',
+    s.ce && s.cg > 2000 ? `**Earnings gap:** its CS graduates earn a median ${'$'}${n0(s.ce)}, about ${'$'}${n0(s.cg)} below the state norm (College Scorecard). CodePath graduates report a ${'$'}95,000 median first-year salary.` : '',
     cl ? `**Part of the ${cl.cluster} cluster** (${cl.schools} target colleges within 35 km). Pitch it alongside its neighbors as a regional cohort.` : '',
   ].filter(Boolean)
 
