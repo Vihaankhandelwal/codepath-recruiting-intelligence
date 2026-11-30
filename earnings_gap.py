@@ -145,7 +145,9 @@ def api_download(dest: Path, scored: str = "data/all_scored.csv") -> Path:
         params = {"api_key": key, "id": ",".join(map(str, ids[i:i + 100])), "per_page": 100,
                   "fields": "id,latest.programs.cip_4_digit"}
         r = None
-        for wait in (0, 30, 60, 300, 900, 1800):  # DEMO_KEY allows ~30 requests an hour
+        # DEMO_KEY is shared and runs out fast: retry briefly, then stop and keep the last saved data
+        waits = (0, 30, 60, 300, 900) if key != "DEMO_KEY" else (0, 30)
+        for wait in waits:
             time.sleep(wait)
             try:
                 r = requests.get("https://api.data.gov/ed/collegescorecard/v1/schools", params=params, headers=UA, timeout=120)
@@ -153,6 +155,9 @@ def api_download(dest: Path, scored: str = "data/all_scored.csv") -> Path:
                 print(f"Scorecard API: {type(e).__name__}, retrying"); continue
             if r.status_code != 429:
                 break
+        if r is not None and r.status_code == 429 and key == "DEMO_KEY":
+            raise SystemExit("Scorecard API: DEMO_KEY rate limit reached; add a SCORECARD_API_KEY secret "
+                             "(free at https://api.data.gov/signup) and rerun")
         if r is None or not r.ok:
             print(f"Scorecard API: gave up on colleges {i + 1}-{i + 100}"); continue
         if not r.ok:
