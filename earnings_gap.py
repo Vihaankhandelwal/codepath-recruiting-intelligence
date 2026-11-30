@@ -62,10 +62,13 @@ def cs_earnings(fos: pd.DataFrame) -> pd.DataFrame:
     g = f.groupby("UNITID").agg(cs_earn=("cs_earn", "median"), credential=("CREDLEV", "first"),
                                 horizon=("horizon", "first"), programs=("cs_earn", "size")).reset_index()
     g["credential"] = g["credential"].map(LEVEL)
-    return g.rename(columns={"UNITID": "unitid"})
+    g = g.rename(columns={"UNITID": "unitid"})
+    g["unitid"] = pd.to_numeric(g["unitid"], errors="coerce").astype("Int64")
+    return g.dropna(subset=["unitid"])
 
 
 def build(scored: pd.DataFrame, earn: pd.DataFrame) -> pd.DataFrame:
+    scored = scored.assign(unitid=pd.to_numeric(scored["unitid"], errors="coerce").astype("Int64"))
     df = scored[["unitid", "name", "state", "opportunity", "partner"]].merge(earn, on="unitid", how="left")
     df["state_median"] = df.groupby(["state", "credential"])["cs_earn"].transform("median")
     df["national_median"] = df.groupby("credential")["cs_earn"].transform("median")
@@ -141,9 +144,11 @@ def api_download(dest: Path, scored: str = "data/all_scored.csv") -> Path:
     for i in range(0, len(ids), 100):
         params = {"api_key": key, "id": ",".join(map(str, ids[i:i + 100])), "per_page": 100,
                   "fields": "id,latest.programs.cip_4_digit"}
-        r = requests.get("https://api.data.gov/ed/collegescorecard/v1/schools", params=params, headers=UA, timeout=120)
-        if r.status_code == 429:
-            time.sleep(60); r = requests.get(r.url, headers=UA, timeout=120)
+        for wait in (0, 60, 300, 900, 1800):  # DEMO_KEY allows ~30 requests an hour
+            time.sleep(wait)
+            r = requests.get("https://api.data.gov/ed/collegescorecard/v1/schools", params=params, headers=UA, timeout=120)
+            if r.status_code != 429:
+                break
         if not r.ok:
             print(f"Scorecard API: HTTP {r.status_code}"); continue
         rows += api_rows(r.json().get("results", []))
