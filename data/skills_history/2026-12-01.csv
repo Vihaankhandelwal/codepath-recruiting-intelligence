@@ -1,0 +1,28 @@
+date,skill,postings_with_skill,total_postings
+2026-12-01,Communication & teamwork,271,286
+2026-12-01,Python,215,286
+2026-12-01,C++,135,286
+2026-12-01,Data structures & algorithms,128,286
+2026-12-01,Java,121,286
+2026-12-01,Machine learning,118,286
+2026-12-01,Cloud (AWS/GCP/Azure),105,286
+2026-12-01,LLMs / generative AI,90,286
+2026-12-01,JavaScript,90,286
+2026-12-01,Data analysis,82,286
+2026-12-01,TypeScript,71,286
+2026-12-01,Testing,70,286
+2026-12-01,Git,61,286
+2026-12-01,REST APIs,60,286
+2026-12-01,SQL,52,286
+2026-12-01,React,44,286
+2026-12-01,Networking,36,286
+2026-12-01,Linux,22,286
+2026-12-01,Docker/Kubernetes,19,286
+2026-12-01,Go,18,286
+2026-12-01,Kotlin,12,286
+2026-12-01,Security fundamentals,11,286
+2026-12-01,Node.js,9,286
+2026-12-01,Swift,6,286
+2026-12-01,HTML/CSS,5,286
+2026-12-01,Android,4,286
+2026-12-01,iOS,3,286

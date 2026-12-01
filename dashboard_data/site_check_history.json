@@ -8,5 +8,15 @@
 "stale_term": 2,
 "number_mismatch": 3,
 "internal_label": 3
+},
+{
+"date": "2026-12-01",
+"pages_ok": 11,
+"issues": 8,
+"dead_apply_link": 0,
+"broken_link": 0,
+"stale_term": 2,
+"number_mismatch": 3,
+"internal_label": 3
 }
 ]

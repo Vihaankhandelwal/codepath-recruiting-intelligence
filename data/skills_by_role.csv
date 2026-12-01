@@ -1,24 +1,24 @@
 role,skills,share
-AI / ML / Data science,C++,0.43529411764705883
-AI / ML / Data science,Cloud (AWS/GCP/Azure),0.10588235294117647
-AI / ML / Data science,Communication & teamwork,0.9647058823529412
-AI / ML / Data science,Data analysis,0.49411764705882355
-AI / ML / Data science,Data structures & algorithms,0.2823529411764706
-AI / ML / Data science,Git,0.10588235294117647
-AI / ML / Data science,Go,0.023529411764705882
-AI / ML / Data science,Java,0.16470588235294117
-AI / ML / Data science,JavaScript,0.03529411764705882
-AI / ML / Data science,Kotlin,0.023529411764705882
-AI / ML / Data science,LLMs / generative AI,0.4117647058823529
-AI / ML / Data science,Linux,0.011764705882352941
-AI / ML / Data science,Machine learning,0.9411764705882353
-AI / ML / Data science,Networking,0.11764705882352941
-AI / ML / Data science,Node.js,0.03529411764705882
-AI / ML / Data science,Python,0.8941176470588236
-AI / ML / Data science,REST APIs,0.058823529411764705
-AI / ML / Data science,SQL,0.2823529411764706
-AI / ML / Data science,Security fundamentals,0.011764705882352941
-AI / ML / Data science,Testing,0.2
+AI / ML / Data science,C++,0.42168674698795183
+AI / ML / Data science,Cloud (AWS/GCP/Azure),0.10843373493975904
+AI / ML / Data science,Communication & teamwork,0.963855421686747
+AI / ML / Data science,Data analysis,0.4819277108433735
+AI / ML / Data science,Data structures & algorithms,0.2891566265060241
+AI / ML / Data science,Git,0.10843373493975904
+AI / ML / Data science,Go,0.024096385542168676
+AI / ML / Data science,Java,0.14457831325301204
+AI / ML / Data science,JavaScript,0.03614457831325301
+AI / ML / Data science,Kotlin,0.024096385542168676
+AI / ML / Data science,LLMs / generative AI,0.42168674698795183
+AI / ML / Data science,Linux,0.012048192771084338
+AI / ML / Data science,Machine learning,0.9397590361445783
+AI / ML / Data science,Networking,0.12048192771084337
+AI / ML / Data science,Node.js,0.03614457831325301
+AI / ML / Data science,Python,0.891566265060241
+AI / ML / Data science,REST APIs,0.060240963855421686
+AI / ML / Data science,SQL,0.2891566265060241
+AI / ML / Data science,Security fundamentals,0.012048192771084338
+AI / ML / Data science,Testing,0.21686746987951808
 Data / Analytics,Communication & teamwork,0.9
 Data / Analytics,Data analysis,0.7
 Data / Analytics,Data structures & algorithms,0.2
@@ -56,33 +56,33 @@ Security,Python,0.6666666666666666
 Security,REST APIs,0.3333333333333333
 Security,SQL,0.3333333333333333
 Security,Security fundamentals,0.8333333333333334
-Software engineering (general),Android,0.005319148936170213
-Software engineering (general),C++,0.5585106382978723
-Software engineering (general),Cloud (AWS/GCP/Azure),0.4787234042553192
-Software engineering (general),Communication & teamwork,0.9361702127659575
-Software engineering (general),Data analysis,0.19680851063829788
-Software engineering (general),Data structures & algorithms,0.5531914893617021
-Software engineering (general),Docker/Kubernetes,0.09574468085106383
-Software engineering (general),Git,0.24468085106382978
-Software engineering (general),Go,0.07446808510638298
-Software engineering (general),HTML/CSS,0.010638297872340425
-Software engineering (general),Java,0.5957446808510638
-Software engineering (general),JavaScript,0.4521276595744681
-Software engineering (general),Kotlin,0.031914893617021274
-Software engineering (general),LLMs / generative AI,0.2872340425531915
-Software engineering (general),Linux,0.10106382978723404
-Software engineering (general),Machine learning,0.20212765957446807
-Software engineering (general),Networking,0.14361702127659576
-Software engineering (general),Node.js,0.031914893617021274
-Software engineering (general),Python,0.7287234042553191
-Software engineering (general),REST APIs,0.24468085106382978
-Software engineering (general),React,0.21808510638297873
-Software engineering (general),SQL,0.10638297872340426
-Software engineering (general),Security fundamentals,0.026595744680851064
-Software engineering (general),Swift,0.015957446808510637
-Software engineering (general),Testing,0.22872340425531915
-Software engineering (general),TypeScript,0.3670212765957447
-Software engineering (general),iOS,0.005319148936170213
+Software engineering (general),Android,0.00558659217877095
+Software engineering (general),C++,0.553072625698324
+Software engineering (general),Cloud (AWS/GCP/Azure),0.5027932960893855
+Software engineering (general),Communication & teamwork,0.9385474860335196
+Software engineering (general),Data analysis,0.19553072625698323
+Software engineering (general),Data structures & algorithms,0.553072625698324
+Software engineering (general),Docker/Kubernetes,0.1005586592178771
+Software engineering (general),Git,0.2569832402234637
+Software engineering (general),Go,0.08379888268156424
+Software engineering (general),HTML/CSS,0.0111731843575419
+Software engineering (general),Java,0.5921787709497207
+Software engineering (general),JavaScript,0.45251396648044695
+Software engineering (general),Kotlin,0.03910614525139665
+Software engineering (general),LLMs / generative AI,0.2737430167597765
+Software engineering (general),Linux,0.09497206703910614
+Software engineering (general),Machine learning,0.2011173184357542
+Software engineering (general),Networking,0.1452513966480447
+Software engineering (general),Node.js,0.0335195530726257
+Software engineering (general),Python,0.7262569832402235
+Software engineering (general),REST APIs,0.2569832402234637
+Software engineering (general),React,0.22905027932960895
+Software engineering (general),SQL,0.10614525139664804
+Software engineering (general),Security fundamentals,0.027932960893854747
+Software engineering (general),Swift,0.0223463687150838
+Software engineering (general),Testing,0.2346368715083799
+Software engineering (general),TypeScript,0.3854748603351955
+Software engineering (general),iOS,0.00558659217877095
 Web / Full-stack,Communication & teamwork,1.0
 Web / Full-stack,Git,0.25
 Web / Full-stack,HTML/CSS,0.75
