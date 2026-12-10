@@ -19,7 +19,6 @@ import json
 import re
 import time
 import urllib.request
-from collections import Counter
 from pathlib import Path
 
 import pandas as pd

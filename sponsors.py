@@ -16,7 +16,6 @@ import argparse
 import re
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 
 from portfolio import miles_matrix
@@ -103,6 +102,23 @@ def parse_location(text: str, table: dict) -> list:
     return out
 
 
+# Job-board slugs (greenhouse/lever account names) -> company names people recognize
+DISPLAY_NAMES = {
+    "affirm": "Affirm", "appian": "Appian", "axon": "Axon", "braze": "Braze", "brex": "Brex", "cloudflare": "Cloudflare",
+    "coinbase": "Coinbase", "databricks": "Databricks", "datadog": "Datadog", "doordashusa": "DoorDash", "duolingo": "Duolingo",
+    "epicgames": "Epic Games", "figma": "Figma", "imc": "IMC Trading", "jumptrading": "Jump Trading", "lyft": "Lyft",
+    "matchgroup": "Match Group", "mongodb": "MongoDB", "palantir": "Palantir", "pinterest": "Pinterest",
+    "purestorage": "Pure Storage", "redventures": "Red Ventures", "robinhood": "Robinhood", "roblox": "Roblox",
+    "rubrik": "Rubrik", "samsara": "Samsara", "scaleai": "Scale AI", "spotify": "Spotify", "stripe": "Stripe",
+    "verkada": "Verkada", "waymo": "Waymo", "zoox": "Zoox",
+}
+
+
+def display_name(slug) -> str:
+    s = str(slug)
+    return DISPLAY_NAMES.get(s.lower(), s if any(c.isupper() for c in s) else s.title())
+
+
 def hubs_from_portfolio(scen: pd.DataFrame, scored: pd.DataFrame, k=10, radius=50, weight=1.0) -> pd.DataFrame:
     r = scen[(scen.k == k) & (scen.radius_mi == radius) & (scen.mission_weight == weight)].iloc[0]
     names = r.colleges.split(" | ")
@@ -115,7 +131,7 @@ def match(postings: pd.DataFrame, hubs: pd.DataFrame, table: dict, radius=50):
     for _, p in postings.iterrows():
         for loc in parse_location(p.location, table):
             if loc[0] == "remote":
-                remote.append(p.company)
+                remote.append(display_name(p.company))
             else:
                 rows.append({**p.to_dict(), "city": loc[0].title(), "state": loc[1], "lat": loc[2], "lon": loc[3]})
     pl = pd.DataFrame(rows)
@@ -126,7 +142,7 @@ def match(postings: pd.DataFrame, hubs: pd.DataFrame, table: dict, radius=50):
             near = pl[d[i] <= radius].copy()
             near["miles"] = d[i][d[i] <= radius]
             for co, g in near.groupby("company"):
-                out.append({"hub": h["name"], "company": co, "postings": g.drop_duplicates(["title"]).shape[0],
+                out.append({"hub": h["name"], "company": display_name(co), "postings": g.drop_duplicates(["title"]).shape[0],
                             "roles": "; ".join(sorted(g.role.unique())), "example_title": g.title.iloc[0],
                             "where": f"{g.sort_values('miles').city.iloc[0]}, {g.sort_values('miles').state.iloc[0]}",
                             "miles": round(float(g.miles.min()))})

@@ -1,10 +1,10 @@
-const { chromium } = require('/home/claude/.npm-global/lib/node_modules/@playwright/mcp/node_modules/playwright-core');
+const { chromium } = require('playwright-core')   // npm i playwright-core; run from website_code/: node tools/clicktest.js;
 (async()=>{
- const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+ const b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',args:['--no-sandbox']});
  const p=await b.newPage();
  const fs=require('fs');
- for (const f of fs.readdirSync('out/previews')){
-  await p.goto('file://'+process.cwd()+'/out/previews/'+f);
+ for (const f of fs.readdirSync('previews').filter(f=>f.endsWith('.html'))){
+  await p.goto('file://'+process.cwd()+'/previews/'+f);
   const n=await p.locator('details').count();
   let opened=0;
   for(let i=1;i<n;i++){ await p.locator('summary').nth(i).click(); if(await p.locator('details').nth(i).evaluate(e=>e.open)) opened++; }

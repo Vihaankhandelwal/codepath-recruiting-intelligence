@@ -79,7 +79,6 @@ def demo_history(seed=0, start="2021-Fall", n_terms=16):
 
 # ---------------------------------------------------------------- model
 def _design(df, series, t0, lam_cols=None):
-    n = len(df)
     sidx = df.series.map({s: i for i, s in enumerate(series)}).to_numpy()
     S = len(series)
     t = (df.ti.to_numpy() - t0) / 3.0                      # years
@@ -138,7 +137,6 @@ def reconcile(f):
     draws = f.attrs["draws"]
     for term, g in f.groupby("term", sort=False):
         idx = g.index.to_numpy()
-        bottom = g.likely.to_numpy()
         keys = list(zip(g.course, g.region))
         courses, regions = sorted(set(g.course)), sorted(set(g.region))
         S = [np.ones(len(keys))] + [np.array([k[0] == c for k in keys], float) for c in courses] \

@@ -1,4 +1,3 @@
-import re
 import numpy as np, pandas as pd
 import campus_engine as ce
 

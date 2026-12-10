@@ -8,8 +8,8 @@
 {
 "area": "Campus engine",
 "tests": 15,
-"passed": 15,
-"skipped": 0
+"passed": 10,
+"skipped": 5
 },
 {
 "area": "Command line",
@@ -21,6 +21,12 @@
 "area": "Clip finder",
 "tests": 5,
 "passed": 5,
+"skipped": 0
+},
+{
+"area": "Earnings gap",
+"tests": 3,
+"passed": 3,
 "skipped": 0
 },
 {
@@ -78,6 +84,12 @@
 "skipped": 0
 },
 {
+"area": "Funder prospects",
+"tests": 6,
+"passed": 6,
+"skipped": 0
+},
+{
 "area": "Job-market layer",
 "tests": 4,
 "passed": 4,
@@ -109,6 +121,12 @@
 },
 {
 "area": "Skills radar",
+"tests": 3,
+"passed": 3,
+"skipped": 0
+},
+{
+"area": "Employer sponsors",
 "tests": 3,
 "passed": 3,
 "skipped": 0

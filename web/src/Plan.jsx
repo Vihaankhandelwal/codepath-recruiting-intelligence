@@ -199,6 +199,7 @@ export function Grow() {
             <ul className="plain">
               <li><b>The pitch writes itself.</b> Each foundation already funds organizations like CodePath. Lead with the peer it funds and what CodePath adds (for-credit courses at 65 institutions).</li>
               <li><b>Why link prediction.</b> Peers that share many of CodePath's funders count more, the same idea as "people you may know."</li>
+              <li><b>Only funders that choose their own grantees.</b> Donor-advised funds and giving platforms (Fidelity Charitable, Schwab Charitable, AmazonSmile and the like) pass individual donors' choices through, so there is no one to pitch. They are left out of the ranking.</li>
               {fc.length > 0 && <li><b>Already funding CodePath in the filings:</b> {fc.slice(0, 6).map((r) => r.funder).join(', ')}{fc.length > 6 ? ` and ${fc.length - 6} more` : ''}.</li>}
               <li><b>Coverage:</b> {fm?.by_grantee}.</li>
             </ul>

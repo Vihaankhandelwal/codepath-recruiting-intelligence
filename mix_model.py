@@ -189,7 +189,6 @@ class MMM:
         return rho, float(np.sqrt((1 + rho) / (1 - rho)))
 
     def init(self):
-        R = len(self.regions)
         return np.r_[np.log(self.y.mean(0) + 1), np.zeros(2 * NF), np.tile([0.0, 0.0, np.log(0.2)], len(CHANNELS))]
 
     def fit(self, th0=None):

@@ -1,6 +1,45 @@
 # CodePath Recruiting Intelligence
 
-A student consulting project for CodePath (SJSU, Fall 2026). It builds every data-science project we proposed into one recruiting system: where to recruit, who would apply, what to say, how to remind, whether it worked, who to keep, what CodePath causes, and how many seats to plan for.
+[![Tests](https://github.com/Vihaankhandelwal/codepath-recruiting-intelligence/actions/workflows/tests.yml/badge.svg)](https://github.com/Vihaankhandelwal/codepath-recruiting-intelligence/actions/workflows/tests.yml)
+[![Publish website](https://github.com/Vihaankhandelwal/codepath-recruiting-intelligence/actions/workflows/pages.yml/badge.svg)](https://github.com/Vihaankhandelwal/codepath-recruiting-intelligence/actions/workflows/pages.yml)
+[![Weekly monitors](https://github.com/Vihaankhandelwal/codepath-recruiting-intelligence/actions/workflows/monitors.yml/badge.svg)](https://github.com/Vihaankhandelwal/codepath-recruiting-intelligence/actions/workflows/monitors.yml)
+
+**Live site: https://vihaankhandelwal.github.io/codepath-recruiting-intelligence/**
+
+A student consulting project for CodePath (SJSU Marketing Association, Fall 2026). It answers the question that comes before every outreach campaign: **which colleges should CodePath partner with next, why each one, and what to send them.** Everything runs on public data, the site needs no login or server, and GitHub Actions refreshes it every week.
+
+## Start here
+
+| If you want to... | Go to |
+| --- | --- |
+| Use the results | The [live site](https://vihaankhandelwal.github.io/codepath-recruiting-intelligence/): college map and target lists, the 10-hub plan, outreach emails for any college, and **Ask It Anything** |
+| Read what it found and how to hand it over | [`docs/report_recruiting_intelligence.md`](docs/report_recruiting_intelligence.md) |
+| Read the final-report sections | [`docs/final_report_sections.md`](docs/final_report_sections.md) (email mock-up #2, course page fixes, three new pages, Recruiting Intelligence) |
+| Paste the website fixes into HubSpot | [`website_code/`](website_code/README.md): course page answer blocks, FAQs and schema, three new pages, before/after videos |
+| Import targets into HubSpot | [`data/hubspot_import.csv`](data/hubspot_import.csv) (147 colleges), or the Downloads section of the site |
+| Rebuild everything | `pip install -r requirements.txt && ./run_all.sh` |
+| Change the website | [`web/`](web/README.md) (React + Vite) |
+
+## What's in the repo
+
+| Folder or file | What it is |
+| --- | --- |
+| `campus_engine.py`, `blind_test.py`, `portfolio.py`, `job_market.py`, `earnings_gap.py` | **Where to recruit**: scores 2,085 colleges, checks the model, picks the best set of hubs, adds local jobs and graduate earnings |
+| `skills_radar.py`, `skill_trends.py`, `doubts_and_clips.py`, `cut_clips.py`, `clip_bandit.py` | **What to say**: skills employers ask for, student doubts matched to clips from CodePath's videos |
+| `phase3_nudges.py`, `uplift_nudges.py`, `phase4_attribution.py`, `mix_model.py`, `website_bandit.py`, `bandit_server.py` | **Remind and measure**: reminder planner, A/B test kit, channel credit, school holdouts, website headline tests (ready for CodePath's data; demo data until then) |
+| `choice_study.py`, `early_warning.py`, `impact_eval.py`, `demand_forecast.py` | Further tools that need CodePath's own data (simulated until it's shared) |
+| `site_check.py`, `ai_visibility.py`, `sponsors.py`, `funders.py` | Weekly and monthly monitors: codepath.org checker, AI-visibility tracker, employers near each hub, foundation prospects |
+| `validate.py`, `templates/` | Input checks and one example file per input; any file with personal data is refused |
+| `export_dashboard.py`, `dashboard_data/`, `web/` | The website and the JSON behind it |
+| `data/` | Every output, as CSV |
+| `website_code/` | HubSpot-ready code for the course page fixes and new pages, previews and videos |
+| `docs/` | Report sections and the project slides outline |
+| `tests/` | 141 automated tests (`python3 -m pytest -q tests/`) |
+| `.github/workflows/` | `tests.yml` (every push), `pages.yml` (publishes the site), `monitors.yml` (Mondays), `business-data.yml` (monthly) |
+
+## The full system
+
+It builds every data-science project we proposed into one recruiting system: where to recruit, who would apply, what to say, how to remind, whether it worked, who to keep, what CodePath causes, and how many seats to plan for.
 
 | Stage | Question | Script | Data |
 | --- | --- | --- | --- |
@@ -16,9 +55,9 @@ A student consulting project for CodePath (SJSU, Fall 2026). It builds every dat
 | Prove | What does CodePath itself add to internships and pay? | `impact_eval.py` | Anonymized outcomes + waitlist (simulated until shared) |
 | Plan | How many applications, sections and TAs next term? | `demand_forecast.py` | Application counts by term (simulated until shared) |
 
-**See the results:** `web/` is a standalone website of the finished, real-data results (no login, no Claude account): the college map and target lists, why the ranking can be trusted, employer skills, student doubts and clips, CodePath's public 2025 numbers, downloadable deliverables, an **Outreach kit** (a one-page brief plus personalized department and career-center emails for any of the 2,071 non-partner colleges, and a mail-merge CSV for the top 100), and **Ask the project**, an in-browser assistant that answers from the project's data, the team's 11 weeks of research (`web/src/research.js`) and CodePath's public record (no API key, no server, every answer sourced). `web/scripts/check_assistant.py` checks its routing on 35 questions. The tools that need CodePath's own data stay in this repo, ready for when that data is shared. `cd web && npm install && npm run dev` runs it locally; `npm run build:single` makes one HTML file anyone can open; `.github/workflows/pages.yml` publishes it with GitHub Pages. See `web/README.md`.
+**See the results:** `web/` is a standalone website of the finished, real-data results (no login, no Claude account): the college map and target lists, why the ranking can be trusted, employer skills, student doubts and clips, CodePath's public 2025 numbers, downloadable deliverables, an **Outreach kit** (a one-page brief plus personalized department and career-center emails for any of the 2,071 non-partner colleges, and a mail-merge CSV for the top 100), and **Ask It Anything** (the "Ask the project" section), an in-browser AI chatbot that answers from the project's data, the team's 11 weeks of research (`web/src/research.js`) and CodePath's public record (no API key, no server, every answer sourced). `web/scripts/check_assistant.py` checks its routing on 38 questions, on every push. The tools that need CodePath's own data stay in this repo, ready for when that data is shared. `cd web && npm install && npm run dev` runs it locally; `npm run build:single` makes one HTML file anyone can open; `.github/workflows/pages.yml` publishes it with GitHub Pages. See `web/README.md`.
 
-`validate.py` checks every CodePath file before any tool touches it. `tests/` holds 103 automated tests. `run_all.sh` rebuilds every output and runs them. `export_dashboard.py` feeds the live dashboard.
+`validate.py` checks every CodePath file before any tool touches it. `tests/` holds 141 automated tests, run on every push by `.github/workflows/tests.yml`. `run_all.sh` rebuilds every output and runs them. `export_dashboard.py` feeds the live dashboard.
 
 Every tool that needs CodePath's data runs today on **simulated data where the right answer is known**, and the tests check that it finds that answer. That is the honest way to show a tool works before the real data exists; none of those numbers describe CodePath.
 
@@ -36,7 +75,10 @@ No names, emails or other personal data are used anywhere. Every tool refuses a 
 | `job_market.py` | **Local job-market layer.** Places every college in its Census metro area (point in polygon) and joins BLS OEWS tech employment and software-developer wages, then offers a job-aware ranking (±25%). Data is fetched by the weekly workflow. | Real file formats, suppressed values, polygon and nearest matching (`tests/test_job_market.py`) |
 | `site_check.py` | **Website checker.** The Week 8 review as automated tests for codepath.org: dead Apply buttons, broken links, out-of-date terms, numbers that disagree across pages, internal wording. | Each Week 8 problem caught on fixtures (`tests/test_site_check.py`) |
 | `ai_visibility.py` | **AI-visibility tracker.** The Week 10 benchmark automated: 15 student prompts × 3 repeats per provider through the official APIs, logging mentions, rank and competitors. Runs for any provider whose key is a repository secret (`OPENAI_API_KEY`, `GEMINI_API_KEY`, `ANTHROPIC_API_KEY`). | Parsing and fake-provider runs (`tests/test_ai_visibility.py`) |
-| `.github/workflows/monitors.yml` | Runs the website checker, the skills radar snapshot, the job-market refresh and the AI-visibility tracker every Monday, commits the results and redeploys the site. | |
+| `earnings_gap.py` | **Where CS graduates earn least.** College Scorecard field-of-study earnings for CS graduates at each college, compared with the state median (1,043 of 2,085 colleges have data), so CodePath can see where its outcomes add the most. | ID matching, rate-limit handling and the gap arithmetic (`tests/test_earnings_gap.py`) |
+| `sponsors.py` | **Employers near each hub.** For each of the 10 recommended hubs, the employers with open intern and new-grad tech roles within 50 miles (from the skills radar's job boards) plus the metro's software jobs (BLS). | Location parsing, distance matching, display names (`tests/test_sponsors.py`) |
+| `funders.py` | **Foundation prospects** (optional, outside the project's scope): link prediction on IRS Form 990 grant filings to list foundations that fund CodePath's peers but not CodePath. Donor-advised funds and giving platforms are left out, since there is no one there to pitch. Runs monthly. | Parsing, ranking and pass-through exclusion (`tests/test_funders.py`) |
+| `.github/workflows/monitors.yml` | Runs the website checker, the skills radar snapshot, the job-market refresh, the AI-visibility tracker and the hub employers every Monday, commits the results and redeploys the site. `business-data.yml` refreshes earnings and foundation data monthly. | Every step's result is committed, so a failed source keeps last week's data |
 | `web/src/ai.js` | **In-browser AI for "Ask the project".** Search by meaning with all-MiniLM-L6-v2 (per-channel int8, 23 MB, cosine 0.99 to the original, served from the site), plus optional AI answers from a small local language model that writes only from retrieved project data. A button deletes the cached models. Nothing is sent to a server. | `web/scripts/check_assistant.py` and paraphrase tests in headless Chrome |
 
 ## Results
@@ -67,9 +109,10 @@ Two fixes over v1:
 - **Small-school noise.** CS share at small schools is noisy, so it is shrunk toward the state average (empirical Bayes).
 - **Missing minority-serving flags.** Scorecard's flag is blank for some schools, including FIU and Miami Dade. Enrollment-based eligibility now fills those gaps: 25%+ Hispanic, 40%+ Black, or 20%+ Native.
 
-### What employers want (real data, Nov 26, 2026)
+### What employers want (real data, refreshed every Monday)
 
-- 261 early-career tech postings from 27 companies. Python appears in 75%, data structures and algorithms in 44%, and LLM/generative-AI skills in 34%.
+- First run (Nov 26, 2026): 261 early-career tech postings from 27 companies. Python appeared in 75%, data structures and algorithms in 44%, and LLM/generative-AI skills in 34%.
+- Latest run (Dec 8, 2026): 282 postings from 32 companies. Python 74%, data structures and algorithms 43%, LLM/generative AI 32%. Weekly snapshots are in `data/skills_history/`.
 - `data/skills_coverage.csv` scores how much of each role family's top skills each CodePath pathway covers.
 
 ### Student doubts and answer clips
@@ -248,7 +291,7 @@ Nothing is written when a check fails.
 
 ## Testing
 
-`python3 -m pytest -q tests/` runs 103 tests in under two minutes (all 103 pass):
+`python3 -m pytest -q tests/` runs 141 tests in under two minutes. All pass; 5 of them need the College Scorecard file in `raw/` and are skipped without it. GitHub Actions runs them, plus a lint check, a website build and the assistant routing check, on every push.
 
 | Area | What is checked |
 | --- | --- |
@@ -266,13 +309,17 @@ Nothing is written when a check fails.
 | Early warning | AUC > 0.75, flagged students 3×+ the base dropout rate, calibrated within 5 points. Finds the week-3 stall and the TA check-in effect. Rows after a dropout refused. |
 | Impact evaluation | Balance under 0.1 after matching; the interval covers the true effect; closer than the raw gap; E-value > 1; methods note carries the numbers. |
 | Demand forecast | Courses and regions add up to the total; ranges ordered; beats "same term last year"; staffing arithmetic exact. |
+| Portfolio optimizer | Matches brute force on small instances; no baseline ever beats the optimum; colleges already near a partner get no extra credit; greedy stays within 0.5% of optimal. |
+| Job-market layer, earnings gap | Real BLS and Census file formats, suppressed values skipped, point-in-polygon and nearest-metro matching; Scorecard ID types and rate limits handled. |
+| Website checker, AI-visibility tracker | Each Week 8 website problem caught on fixtures; answers parsed for mentions, rank and competitors; fake-provider runs. |
+| Employer sponsors, funder prospects | Free-text job locations placed correctly; board names shown as company names; donor-advised funds left out of the prospect list but kept as CodePath funders. |
 | Clip cutting + learning | Repeated caption lines dropped, cues re-timed; crop follows clear moves and ignores small ones; a real 1080×1920 clip is cut with the crop on the speaker; the bandit beats equal promotion and finds the best clip. |
 
 The real-data campus tests run when the Scorecard file is in `raw/` (or `SCORECARD=path`); otherwise they are skipped.
 
 ## Limits
 
-- **Only 15 current CodePath partners are public** (14 match a school in the data). CodePath reports 50+ for-credit partners. Three more schools appear in a 2019 article. They are listed with confidence `low` and left out unless `--include-old-partners` is set. Results barely change either way.
+- **Only 15 current CodePath partners are public** (14 match a school in the data). CodePath reports 65 institutions running its courses for credit (2025). Three more schools appear in a 2019 article. They are listed with confidence `low` and left out unless `--include-old-partners` is set. Results barely change either way.
 - **Everything marked simulated is a demonstration that the tool finds a known answer, not a finding about CodePath.** The emails, holdout plan, power table, choice survey, website snippet and server, clip cutter and methods-note generator are real and usable now. Results need CodePath's own exports (or a survey/pilot CodePath approves). The templates and `validate.py` let them run without sharing personal data.
 - **Simulations are only as realistic as their assumptions.** Effect sizes in the demos (e.g. the website's 48%, the clip bandit's 40%) depend on how different the options were made; real gains are usually smaller. The tests check that each method recovers whatever the truth is, not that the truth is right.
 - **The choice study will lean toward campuses we can reach**; weight by school type when fielding more widely. The website engine needs enough traffic per context to learn (roughly a few thousand visits a week).

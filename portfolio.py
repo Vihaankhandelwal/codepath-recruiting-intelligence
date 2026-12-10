@@ -26,8 +26,6 @@ greedy heuristic, which has a (1 - 1/e) guarantee for this kind of coverage obje
 Usage: python3 portfolio.py --scored data/all_scored.csv --out data/portfolio
 """
 import argparse
-import json
-import math
 from pathlib import Path
 
 import numpy as np

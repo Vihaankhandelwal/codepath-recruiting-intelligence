@@ -78,3 +78,13 @@ def test_rank_falls_back_to_prior_without_codepath_funders():
     g = grants_table()
     pros, cur, method = fu.rank(g[g.grantee != "CodePath"])
     assert method.startswith("prior") and cur.empty and len(pros) == 6
+
+
+def test_pass_through_funders_are_not_prospects_but_still_count_as_codepath_funders():
+    g = grants_table()
+    extra = g[g.funder_ein == "4"].assign(funder_ein="7", funder="FIDELITY INVESTMENTS CHARITABLE GIFT FUND")
+    gift = extra.assign(grantee="CodePath", amount=5000.0)
+    pros, cur, _ = fu.rank(pd.concat([g, extra, gift], ignore_index=True))
+    assert "7" not in set(pros.funder_ein)                                  # nobody to pitch at a donor-advised fund
+    assert "FIDELITY INVESTMENTS CHARITABLE GIFT FUND" in set(cur.funder)    # but its gift to CodePath is still listed
+    assert fu.is_pass_through("AMAZONSMILE FOUNDATION") and not fu.is_pass_through("FIDELITY FOUNDATION")

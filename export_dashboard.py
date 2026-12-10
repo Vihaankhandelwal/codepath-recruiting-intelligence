@@ -215,11 +215,63 @@ if (D / "skills_history").exists():
         dump("skills_weekly", h[["date", "skill", "share", "total_postings"]])
 opt("skill_trends_real", D / "skill_trends.csv")
 
+# ---------------------------------------------------------------- skills radar (refreshed weekly by the monitors workflow)
+def keep_meta(name, rows, input_text):
+    """Rewrite a {rows, meta} file with new rows, keeping its code panel and updating its input line."""
+    f = OUT / f"{name}.json"
+    meta = json.loads(f.read_text()).get("meta", []) if f.exists() else []
+    meta = [{**m, "value": Path(m["label"]).read_text()} if Path(m.get("label", "")).suffix == ".py" and Path(m["label"]).exists() else m
+            for m in meta if m.get("label") != "Input"] + [{"label": "Input", "value": input_text}]   # code panel = current file
+    f.write_text(json.dumps({"rows": json.loads(rows.to_json(orient="records")), "meta": meta}, ensure_ascii=False, indent=0))
+    print(f"{name}.json: {len(rows)} rows")
+
+
+if (D / "skills_postings.csv").exists():
+    sp = pd.read_csv(D / "skills_postings.csv")
+    snaps = sorted((D / "skills_history").glob("*.csv")) if (D / "skills_history").exists() else []
+    when = pd.Timestamp(snaps[-1].stem) if snaps else pd.Timestamp(pd.to_datetime(sp.updated, utc=True, errors="coerce").max().date())
+    day = f"{when:%b} {when.day}, {when.year}"
+    src = f"Public Greenhouse and Lever job-board feeds, pulled {day}; early-career titles only"
+    keep_meta("postings", pd.DataFrame([{"postings": len(sp), "companies": int(sp.company.nunique()), "date": day}]), src)
+    ov = pd.read_csv(D / "skills_overall.csv")
+    keep_meta("skills", ov[ov.skills != "Communication & teamwork"].assign(share=lambda d: d.share.round(3)), src)
+    keep_meta("roles", pd.read_csv(D / "skills_roles.csv"), src)
+    keep_meta("coverage", pd.read_csv(D / "skills_coverage.csv")[["pathway", "role", "coverage", "covered_skills"]], src)
+
 # ---------------------------------------------------------------- funders, sponsors (GitHub Actions, monthly)
 F = D / "funders"
+KEEP_UPPER = {"TD", "NBA", "PNC", "IBM", "UPS", "AT&T", "USA", "US", "GS", "BNY", "II", "III", "IV", "NY", "CA", "TX", "FL",
+              "NJ", "DC", "LLC", "KPMG", "EY", "AARP", "CIT", "SAP", "HP", "AMD", "NFL", "MLB", "NHL", "CME", "ATT", "RBC"}
+NAME_FIX = {"JPMORGAN": "JPMorgan", "PWC": "PwC", "FDN": "Foundation", "NATL": "National", "MCKINSEY": "McKinsey",
+            "MCDONALDS": "McDonald's", "IMPACTASSETSINC": "ImpactAssets Inc", "PAYPAL": "PayPal", "EBAY": "eBay",
+            "KLA": "KLA", "JOBSFIRSTNYC": "JobsFirstNYC", "GITLAB": "GitLab", "DBA": "dba", "LINKEDIN": "LinkedIn",
+            "YOUTUBE": "YouTube", "SALESFORCE": "Salesforce", "MACKENZIE": "MacKenzie", "MCARTHUR": "MacArthur", "BLACKROCK": "BlackRock"}
+SMALL = {"and", "of", "the", "for", "in", "on", "at", "to"}
+
+
+def org_name(n):
+    """IRS e-files often store names in capitals ('THE BANK OF AMERICA CHARITABLE'): show them in title case."""
+    n = str(n).strip()
+    if sum(c.isupper() for c in n) < 0.6 * max(1, sum(c.isalpha() for c in n)):
+        return n                                   # already mixed case
+    out = []
+    for i, w in enumerate(n.split()):
+        core = w.strip(",.")
+        if core in NAME_FIX:
+            out.append(w.replace(core, NAME_FIX[core]))
+        elif core in KEEP_UPPER or (len(core) <= 3 and not any(c in "AEIOUY" for c in core) and core.isalpha()):
+            out.append(w)
+        elif i and core.lower() in SMALL:
+            out.append(w.lower())
+        else:
+            t = "-".join(p[:1].upper() + p[1:].lower() for p in w.split("-"))
+            out.append(t[:2] + t[2:3].upper() + t[3:] if t.startswith("Mc") and len(t) > 3 else t)   # McGovern
+    return " ".join(out)
+
+
 if (F / "prospects.csv").exists():
-    dump("funder_prospects", pd.read_csv(F / "prospects.csv").head(60))
-    opt("funder_current", F / "codepath_funders.csv")
+    dump("funder_prospects", pd.read_csv(F / "prospects.csv").head(60).assign(funder=lambda d: d.funder.map(org_name)))
+    opt("funder_current", F / "codepath_funders.csv", lambda d: d.assign(funder=d.funder.map(org_name)))
     g = pd.read_csv(F / "grants.csv")
     dump("funder_meta", pd.DataFrame([{"method": (F / "method.txt").read_text() if (F / "method.txt").exists() else "",
                                        "grants": len(g), "funders": int(g.funder_ein.nunique()),

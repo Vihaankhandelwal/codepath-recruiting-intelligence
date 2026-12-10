@@ -8,10 +8,12 @@ codepath.org runs on HubSpot, so every file is ready to paste into the HubSpot p
 | 01_cybersecurity_course_page | /courses/cybersecurity: hero line, answer block, 6-question FAQ, schema | text_changes.md, answer_block_and_faq.html, head_schema.html |
 | 02_applied_ai_course_page | /courses/applied-ai-engineering: same changes | same three files |
 | 03_new_page_free_cybersecurity_course | New page: "Is there a free cybersecurity course for students with no experience?" | page_body.html, head_schema.html, page_settings.md |
-| 04_new_page_is_codepath_legit | New page: "Is CodePath legit?" (Team B, Sreeja's design) | same |
-| 05_new_page_free_technical_interview_prep | New page: "Free technical interview prep for college students" (Team A's design) | same |
+| 04_new_page_is_codepath_legit | New page: "Is CodePath legit?" (designed with the team) | same |
+| 05_new_page_free_technical_interview_prep | New page: "Free technical interview prep for college students" (designed with the team) | same |
 | 06_swot_fix_list.md | CTA label, 404 login link, iOS/Android status | text edits only |
-| previews/ | Each block or page on its own, to open in a browser | .html |
+| previews/ | Each block or page on its own, to open in a browser, with desktop and phone screenshots | .html, .png |
+| videos/ | Scroll-throughs of the live Applied AI page and of our version, email mock-up #2 in Beehiiv, and the Recruiting Intelligence demo | .mp4 (and the .html they were recorded from) |
+| tools/ | build.py writes the previews; test.py checks HTML, JSON-LD and that schema answers match the page; clicktest.js opens every FAQ row | .py, .js |
 
 ## How to install in HubSpot
 1. **Text edits** (hero line, "Course at a glance", CTA labels): edit the text in the page editor, word for word from text_changes.md or 06_swot_fix_list.md.

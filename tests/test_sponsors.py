@@ -27,6 +27,11 @@ def test_match_counts_employers_within_radius_and_remote_separately():
                           "location": ["Austin, TX", "Round Rock, TX; Remote, US", "Atlanta, GA", "Seattle, WA"]})
     t[("round rock", "TX")] = (30.51, -97.68)
     emp, remote, placed = sp.match(posts, hubs, t, radius=50)
-    assert set(zip(emp.hub, emp.company)) == {("Hub A", "acme"), ("Hub B", "beta")}
-    assert emp[emp.company == "acme"].postings.iloc[0] == 2
-    assert remote == ["acme"] and placed == 4
+    assert set(zip(emp.hub, emp.company)) == {("Hub A", "Acme"), ("Hub B", "Beta")}   # board slugs shown as names
+    assert emp[emp.company == "Acme"].postings.iloc[0] == 2
+    assert remote == ["Acme"] and placed == 4
+
+
+def test_display_names_for_board_slugs():
+    assert sp.display_name("doordashusa") == "DoorDash" and sp.display_name("scaleai") == "Scale AI"
+    assert sp.display_name("newco") == "Newco" and sp.display_name("OpenAI") == "OpenAI"

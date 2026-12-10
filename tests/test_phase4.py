@@ -1,4 +1,4 @@
-import numpy as np, pandas as pd, pytest
+import pandas as pd, pytest
 import phase4_attribution as p4
 
 

@@ -1,0 +1,52 @@
+name: Tests
+# Runs the Python test suite, builds the website, and checks that the "Ask the project" assistant routes
+# its sample questions to the right answers. Runs on every push and pull request.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt shapely pyshp ruff
+      - name: Lint (pyflakes rules)
+        run: ruff check --select F,E9 .
+      - name: Test suite (Scorecard-dependent tests skip without the 200 MB file)
+        run: python3 -m pytest -q tests/
+  website:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: npm ci --ignore-scripts
+        working-directory: web
+      - run: npm run build
+        working-directory: web
+      - name: Assistant routing check (system Chrome on the runner)
+        working-directory: web
+        run: |
+          pip install playwright
+          npx vite preview --port 4173 &
+          sleep 3
+          CHROME=$(command -v google-chrome) python3 scripts/check_assistant.py

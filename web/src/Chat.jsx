@@ -59,11 +59,11 @@ export default function Chat() {
     if (!can || search !== 'off') return
     initSearch(knowledgeItems(), setSearch).catch((e) => { console.warn('search by meaning:', e); setSearch('error') })
   }
-  useEffect(() => { if (aiOn && can) { startSearch(); startLLM() } }, []) // eslint-disable-line react-hooks/exhaustive-deps
   const startLLM = () => {
     setLlm('loading'); setPct(0)
     initLLM(setPct).then(() => setLlm('ready')).catch(() => { setLlm('error'); setAiOn(false) })
   }
+  useEffect(() => { if (aiOn && can) { startSearch(); startLLM() } }, []) // eslint-disable-line react-hooks/exhaustive-deps
   const turnOnAI = () => {
     setAiOn(true); try { localStorage.setItem('cp-ai-answers', '1') } catch { /* private mode */ }
     startSearch(); startLLM()

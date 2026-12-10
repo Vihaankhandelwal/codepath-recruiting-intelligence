@@ -41,6 +41,9 @@ const toks = (s) => norm(s).split(' ').filter(Boolean)
 
 // ------------------------------------------------------------------ colleges
 const CORE_DROP = new Set(['university', 'college', 'community', 'the', 'of', 'main', 'campus', 'district', 'at'])
+const JOBS = (D.postings || [])[0] || {}
+const JOB_DAY = JOBS.date || 'Nov 26, 2026'
+const JOB_N = (JOBS.postings || 261).toLocaleString('en-US'), JOB_CO = JOBS.companies || 27
 const SCHOOLS = (D.map || []).map((s) => ({ ...s, key: norm(s.n), tok: toks(s.n), core: toks(s.n).filter((t) => !CORE_DROP.has(t)).join(' ') }))
 const DF = {}
 for (const s of SCHOOLS) for (const t of new Set(s.tok)) DF[t] = (DF[t] || 0) + 1
@@ -126,7 +129,7 @@ function findState(q) {
 const FAQ = [
   { k: 'what is this project about overview summary purpose', a: ['This project gives CodePath a data-driven answer to "which colleges should we partner with next?", plus the material to win students there.', 'We scored every U.S. public or nonprofit college with a computer science program (2,085 schools) on how much it resembles CodePath\'s current partners and how many students it could reach. We also mapped the skills employers ask for and the doubts that stop students from applying. Everything shown on this site runs on real public data.'] },
   { k: 'who built team made consulting sjsu', a: ['Built by Vihaan Khandelwal (B.S. Data Science, San José State University) as part of the SJSU Marketing Association\'s student consulting engagement with CodePath, Fall 2026.'] },
-  { k: 'data sources where data come from scorecard ipeds job feeds youtube', a: ['College data: the U.S. Department of Education\'s College Scorecard (Nov 2, 2026 release): enrollment, Pell share, first-generation share, CS completions, minority-serving status, location.', 'Partners: the 15 current CodePath partners named in public sources (14 match a school in Scorecard).', 'Skills: 261 early-career tech postings from 27 companies\' public Greenhouse and Lever job boards (Nov 26, 2026).', 'Doubts: our team\'s Fall 2026 SJSU student survey (1,316 respondents; results are directional) and AI-answer audit. Clips: YouTube captions of 8 CodePath videos.'] },
+  { k: 'data sources where data come from scorecard ipeds job feeds youtube', a: ['College data: the U.S. Department of Education\'s College Scorecard (Nov 2, 2026 release): enrollment, Pell share, first-generation share, CS completions, minority-serving status, location.', 'Partners: the 15 current CodePath partners named in public sources (14 match a school in Scorecard).', `Skills: ${JOB_N} early-career tech postings from ${JOB_CO} companies' public Greenhouse and Lever job boards (${JOB_DAY}).`, 'Doubts: our team\'s Fall 2026 SJSU student survey (1,316 respondents; results are directional) and AI-answer audit. Clips: YouTube captions of 8 CodePath videos.'] },
   { k: 'fit score how does model work positive unlabeled learning pu method algorithm', a: ['The fit score (0–100) measures how closely a college resembles CodePath\'s known partners on 7 traits: size, Pell share, first-generation share, CS share, minority-serving status, public/private, and 2-year/4-year.', 'Because a school without a partnership is "unknown", not "no", we use positive-unlabeled learning (Elkan–Noto): partners are the positives and every other school is unlabeled, so the model doesn\'t learn that non-partners are bad fits.'] },
   { k: 'opportunity score ranking how ranked rank', a: ['Opportunity = fit score × estimated CS students. A school ranks high if it looks like a CodePath partner and has many students to reach. The target list is sorted by opportunity, and each school carries a one-line reason.'] },
   { k: 'stable range refits uncertainty bootstrap', a: ['We refit the model on 40 resampled versions of the data. The fit range is the 10th–90th percentile across those refits. "Stable" means the school stays in the top 100 in at least 80% of them: 91 of the top 100 are stable.'] },
@@ -143,7 +146,7 @@ const FAQ = [
   { k: 'rerun update refresh new data code github', a: ['Everything is on GitHub and one command (./run_all.sh) rebuilds every result and reruns the tests. When the next College Scorecard release comes out, rerunning refreshes the target list.'] },
   { k: 'tests testing quality checked automated', a: [`${(D.tests || []).reduce((a, t) => a + +t.passed, 0)} automated tests pass. On the real data they check that all 14 partners are matched, the blind test holds, FIU and Miami Dade are flagged minority-serving, scores have no gaps, and the model beats random order and helps small partners.`] },
   { k: 'clip finder how clips found video transcripts', a: ['The clip finder reads the captions of CodePath\'s videos in one-minute windows and scores each window on keyword overlap and meaning (MiniLM sentence embeddings). It requires an answer phrase (e.g. "hours a week" for the time doubt) and centers the excerpt on the answer. A person reviews every pick.'] },
-  { k: 'skills how collected tagged postings employers', a: ['We pulled 261 internship and new-grad postings from 27 companies\' public job boards and tagged skills with a dictionary tested against known false positives. Coverage compares each CodePath pathway\'s listed skills with each role family\'s top-10 skills.'] },
+  { k: 'skills how collected tagged postings employers', a: [`We pulled ${JOB_N} internship and new-grad postings from ${JOB_CO} companies' public job boards and tagged skills with a dictionary tested against known false positives. Coverage compares each CodePath pathway's listed skills with each role family's top-10 skills. The monitors workflow refreshes them every Monday.`] },
 ]
 
 // ------------------------------------------------------------------ public facts about CodePath (each with its source)
@@ -230,7 +233,8 @@ export function answer(question) {
   const st = findState(q)
   const rs = researchSearch(q)
   const researchy = rs && rs.s >= 3 && has(qn, ...RESEARCH_WORDS.filter((w) => !['recommend', 'team', 'week'].includes(w)))
-  if (!schools.length && has(qn, 'partner') && has(qn, 'which', 'who', 'list', 'current', 'existing', 'known', 'how many', 'partners', 'have')) {
+  if (!schools.length && has(qn, 'partner') && has(qn, 'which', 'who', 'list', 'current', 'existing', 'known', 'how many', 'partners', 'have')
+    && !has(qn, 'next', 'plan', 'sign', 'new partners', 'portfolio', 'optimi')) {
     const p = SCHOOLS.filter((s) => s.p)
     return { text: [`We found **15 current CodePath partners** named in public sources; 14 match a college in Scorecard. CodePath reports for-credit cohorts at 65 institutions (2025), so its full list would sharpen every pick:`, ...p.map((s) => `- ${s.n} (${s.s})`)], sources: ['Public CodePath partner announcements'], followups: ['How do we know the ranking works?'] }
   }
@@ -241,13 +245,13 @@ export function answer(question) {
   const onlyState = st && !schools.length && qLeft.length && qLeft.join(' ') === (ABBR[st] || '').toLowerCase()
   // questions about CodePath itself (mission, impact, funding, courses...) answer from its public record
   if (!schools.length && !researchy && has(qn, 'codepath', 'code path', 'they', 'their', 'organization', 'nonprofit', 'founder', 'ceo', 'funding', 'revenue', 'budget', 'donor', 'employees', 'staff', 'eligib', 'who can apply', 'annual report', 'impact report', 'salary', 'alumni', 'milken', 'anthropic', 'claude')
-      && !has(qn, 'target', 'partner with next', 'recruit', 'rank', 'fit score', 'our ', 'model', 'skills? (do|employ)')) {
+      && !has(qn, 'target', 'hubs?\\b', 'partner with next', 'recruit', 'rank', 'fit score', 'our ', 'model', 'skills? (do|employ)')) {
     const cp = faqSearch(q, CP_IDX) || (toks(q).filter((t) => !STOP.has(t) && !['codepath', 'code', 'path'].includes(t)).length === 0 ? CP_IDX[0] : null)
     if (cp) return { key: `codepath:${cp.k}`, weak: true, text: cp.a, links: (cp.src || []).map(([label, href]) => ({ label, href })), followups: ['What did CodePath achieve in 2025?', 'How is CodePath funded?', 'Where should CodePath recruit first?'] }
   }
 
   // portfolio optimizer: the best set of new partners
-  if (!schools.length && has(qn, 'portfolio', 'optimi', 'best set', 'which \\d+ (schools|colleges)', 'sign next', 'next \\d+', 'plan the next', 'how many partners', 'regional hubs?')) {
+  if (!schools.length && has(qn, 'portfolio', 'optimi', 'best set', 'which \\d+ (schools|colleges)', 'sign next', 'next \\d+', 'plan the next', 'how many partners', 'regional hubs?', '\\d+[- ]?hubs?\\b', 'hubs? plan', 'which hubs')) {
     const k = +((qn.match(/\b(\d{1,2})\b/) || [])[1]) || 10
     const r = (D.portfolio || []).find((x) => x.k === Math.min(30, Math.max(1, k)) && x.radius_mi === 50 && x.mission_weight === 1 && x.alpha === 0.25)
     if (r) return { text: [`The optimal set of **${r.k} new partners** (50-mile hubs, reach plus mission), solved exactly as a maximal-covering integer program:`, ...r.colleges.split(' | ').map((n, i) => `${i + 1}. ${n}`), `Together: ${n0(r.cs_students_partnered)} CS students at the new partners and ${n0(r.cs_students_nearby)} more at ${r.nearby_colleges} nearby colleges a hub can reach. That's ${(r.gain_vs_top_k * 100).toFixed(1)}% more reach than taking the top ${r.k} one by one. Change the number and settings in the Plan section.`], sources: ['Portfolio optimizer (HiGHS)', 'College Scorecard (Nov 2026)'], followups: ['Plan the next 20 partners', 'How do we know the ranking works?'] }
@@ -256,7 +260,7 @@ export function answer(question) {
   if (!schools.length && has(qn, 'funder', 'foundation', 'grant', 'donor', 'fundrais', 'who (should|to) (pitch|ask)', 'philanthrop')) {
     const fp = D.funder_prospects || [], fm = (D.funder_meta || [])[0]
     if (!fp.length) return { text: ['The funder scan reads foundations\' IRS grant filings on GitHub Actions and is still running. When it finishes, the Grow section lists foundations that fund CodePath\'s peers but not CodePath.'], sources: ['IRS Form 990 e-file data'] }
-    return { text: [`Foundations to pitch, ranked by link prediction on ${n0(fm.grants)} grants from IRS filings (they fund CodePath\'s peers but not CodePath):`, ...fp.slice(0, 8).map((r, i) => `${i + 1}. **${r.funder}** (${r.state}): funds ${r.peers_funded}`), 'The full list is in the Grow section.'], sources: ['IRS Form 990-PF and Schedule I e-file data'], followups: ['Which employers could sponsor the hubs?', 'Where would CodePath have the most impact?'] }
+    return { text: [`Foundations to pitch, ranked by link prediction on ${n0(fm.grants)} grants from IRS filings (they fund CodePath's peers but not CodePath):`, ...fp.slice(0, 8).map((r, i) => `${i + 1}. **${r.funder}** (${r.state}): funds ${r.peers_funded}`), 'The full list is in the Grow section.'], sources: ['IRS Form 990-PF and Schedule I e-file data'], followups: ['Which employers could sponsor the hubs?', 'Where would CodePath have the most impact?'] }
   }
   if (!schools.length && has(qn, 'sponsor', 'employers? (near|for|could)', 'which employers', 'companies (near|hiring)')) {
     const hubs = D.hub_summary || [], emp = D.hub_employers || []
@@ -350,18 +354,18 @@ export function answer(question) {
     const ROLE = has(qn, 'ai', 'ml', 'machine learning', 'data science') ? 'AI / ML / Data science' : has(qn, 'data', 'analytics') ? 'Data / Analytics' : has(qn, 'web', 'full stack', 'frontend') ? 'Web / Full-stack' : has(qn, 'security', 'cyber') ? 'Security' : has(qn, 'mobile', 'ios', 'android') ? 'Mobile' : has(qn, 'software') ? 'Software engineering (general)' : null
     if (ROLE && has(qn, 'pathway', 'coverage', 'cover', 'curriculum', 'course')) {
       const rows = (D.coverage || []).filter((c) => c.role === ROLE && +c.coverage > 0).sort((a, b) => b.coverage - a.coverage)
-      if (rows.length) return { text: [`For **${ROLE}** jobs, the share of the role's top-10 skill demand each CodePath pathway teaches:`, ...rows.map((c) => `- **${c.pathway}**: ${pct(c.coverage)}${c.covered_skills ? ` (${c.covered_skills})` : ''}`), 'A student who takes the top two together covers more, since the pathways teach different skills.'], sources: ['Public job feeds (Nov 26, 2026)', 'CodePath courses page'], followups: ['Which skills do employers want most?'] }
+      if (rows.length) return { text: [`For **${ROLE}** jobs, the share of the role's top-10 skill demand each CodePath pathway teaches:`, ...rows.map((c) => `- **${c.pathway}**: ${pct(c.coverage)}${c.covered_skills ? ` (${c.covered_skills})` : ''}`), 'A student who takes the top two together covers more, since the pathways teach different skills.'], sources: [`Public job feeds (${JOB_DAY})`, 'CodePath courses page'], followups: ['Which skills do employers want most?'] }
     }
     if (has(qn, 'pathway', 'coverage', 'cover', 'curriculum', 'course')) {
       const best = {}
       for (const c of D.coverage || []) if (!best[c.pathway] || +c.coverage > +best[c.pathway].coverage) best[c.pathway] = c
-      return { text: ['How much of each role\'s top-10 skill demand each CodePath pathway teaches (best-matching role):', ...Object.values(best).sort((a, b) => b.coverage - a.coverage).map((c) => `- **${c.pathway}**: ${pct(c.coverage)} of ${c.role}${c.covered_skills ? ` (${c.covered_skills})` : ''}`)], sources: ['Public job feeds (Nov 26, 2026)', 'CodePath courses page'] }
+      return { text: ['How much of each role\'s top-10 skill demand each CodePath pathway teaches (best-matching role):', ...Object.values(best).sort((a, b) => b.coverage - a.coverage).map((c) => `- **${c.pathway}**: ${pct(c.coverage)} of ${c.role}${c.covered_skills ? ` (${c.covered_skills})` : ''}`)], sources: [`Public job feeds (${JOB_DAY})`, 'CodePath courses page'] }
     }
     return {
-      text: [named.length ? named.map((s) => `**${s.skills}** appears in ${pct(s.share)} of early-career tech postings.`).join(' ') : `Across 261 internship and new-grad postings from 27 companies, the most-requested skills are:`,
+      text: [named.length ? named.map((s) => `**${s.skills}** appears in ${pct(s.share)} of early-career tech postings.`).join(' ') : `Across ${JOB_N} internship and new-grad postings from ${JOB_CO} companies, the most-requested skills are:`,
         ...(named.length ? [] : sk.slice(0, 8).map((s) => `- ${s.skills}: ${pct(s.share)}`)),
         'Soft skills such as communication appear in almost every posting and are left out.'],
-      sources: ['Public Greenhouse and Lever job feeds (Nov 26, 2026)'], followups: ['How well do CodePath pathways cover these skills?'],
+      sources: [`Public Greenhouse and Lever job feeds (${JOB_DAY})`], followups: ['How well do CodePath pathways cover these skills?'],
     }
   }
 

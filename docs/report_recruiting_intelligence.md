@@ -13,6 +13,21 @@ Recruiting Intelligence is a free website that helps CodePath answer three quest
 
 It runs in any browser, with no login, no Claude account and no server, and it updates itself every week.
 
+## Results at a glance
+
+| What | Result |
+| --- | --- |
+| Colleges scored | 2,085 (670 minority-serving) |
+| Top target | Northern Virginia Community College, then the University of Maryland, UC Berkeley, UT Dallas and Rutgers |
+| 10-hub plan | Reaches 8.2% more students than the top 10 picked one by one; 46,643 CS students at the hubs and 60,223 more at 38 nearby colleges; all 10 hubs minority-serving or 40%+ Pell |
+| Largest regional cluster | New Brunswick, NJ area: 30 target colleges, 21 minority-serving |
+| Hidden-partner test | Known partners land at the 95th percentile (median over 20 splits) |
+| Blind test | Three partners found later were already rated 86, 98 and 91 out of 100 |
+| Outreach ready | A brief and two emails for each of 2,071 colleges; 147 colleges in the HubSpot file |
+| Student doubts | 8 found; 5 have a usable clip in CodePath's own videos, 3 need a new recording |
+| Skills (Dec 8, 2026) | 282 internship and new-grad postings from 32 companies: Python 74%, data structures and algorithms 43% |
+| Website check (Dec 8, 2026) | Homepage says graduates earn $25K more than peers; six other pages say $20K |
+
 ## How to use it
 
 Open the link above. The top menu jumps to each section.
@@ -45,7 +60,7 @@ Open the link above. The top menu jumps to each section.
 - When CodePath's known partners are hidden from the model, it still ranks them at about the 95th percentile (median over 20 splits).
 - Blind test: the first model was built on 11 partners. It rated three partners we found later at 86, 98 and 91 out of 100.
 - Stability: 91 of the top 100 stay in the top 100 across at least 80% of 40 refits.
-- 139 automated tests, all passing.
+- 141 automated tests, run on every push by GitHub Actions.
 
 **Keeping itself current.** GitHub Actions refreshes the data and rebuilds the site automatically:
 - **Weekly:** a check of codepath.org for broken links, old dates and numbers that don't match, plus refreshes of skills, jobs and AI-visibility data.

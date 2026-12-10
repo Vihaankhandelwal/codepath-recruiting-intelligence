@@ -15,11 +15,11 @@ import surveyMd from './files/choice_survey.md?raw'
 if (typeof window !== 'undefined') window.__ask = answer // lets the test script query the assistant
 
 const NAV = [['context', 'Today'], ['where', 'Where'], ['trust', 'Trust'], ['plan', 'Plan'], ['grow', 'Grow'], ['what', 'Skills'], ['doubts', 'Doubts'], ['kit', 'Outreach'], ['monitors', 'Monitors'], ['ask', 'Ask'], ['ready', 'Downloads']]
-const SHOWN_TESTS = ['Campus engine', 'Skills radar', 'Clip finder', 'Clip cutting + learning', 'Input checks', 'Command line']
 const IDS = NAV.map((n) => n[0])
-const tests = (D.tests || []).filter((t) => SHOWN_TESTS.includes(t.area))
+const tests = [...(D.tests || [])].sort((a, b) => b.tests - a.tests)
 const passed = tests.reduce((a, t) => a + +t.passed, 0)
 const run = tests.reduce((a, t) => a + +t.tests - +t.skipped, 0)
+const skipped = tests.reduce((a, t) => a + +t.skipped, 0)
 
 function useActive(ids) {
   const [active, setActive] = useState(null)
@@ -58,8 +58,8 @@ export default function App() {
         <Ask />
         <Ready />
         <footer className="foot">
-          <p><b>About the data.</b> Colleges: U.S. Department of Education College Scorecard (Nov 2, 2026 release). Partners: the 15 current CodePath partners named in public sources (14 match a school). Skills: public Greenhouse and Lever job feeds (Nov 26, 2026). Doubts: our team's student survey and AI-answer audit. Clips: YouTube captions of 8 CodePath videos. CodePath facts: its 2025 impact report, website, IRS Form 990 filings and partner announcements, each linked where used. No personal data is used anywhere.</p>
-          <p>Built by Vihaan Khandelwal, SJSU student consulting, Fall 2026. Code, tests and data: github.com/Vihaankhandelwal/codepath-recruiting-intelligence</p>
+          <p><b>About the data.</b> Colleges: U.S. Department of Education College Scorecard (Nov 2, 2026 release). Partners: the 15 current CodePath partners named in public sources (14 match a school). Skills: public Greenhouse and Lever job feeds, refreshed every Monday (latest {D.postings?.[0]?.date || 'Nov 26, 2026'}). Doubts: our team's student survey and AI-answer audit. Clips: YouTube captions of 8 CodePath videos. CodePath facts: its 2025 impact report, website, IRS Form 990 filings and partner announcements, each linked where used. No personal data is used anywhere.</p>
+          <p>Built by Vihaan Khandelwal, SJSU student consulting, Fall 2026. Code, tests and data: <a href="https://github.com/Vihaankhandelwal/codepath-recruiting-intelligence" target="_blank" rel="noreferrer">github.com/Vihaankhandelwal/codepath-recruiting-intelligence</a></p>
         </footer>
       </main>
     </>
@@ -182,7 +182,7 @@ function What() {
   const post = D.postings?.[0] || {}
   return (
     <Stage id="what" stage="Skills" question="What employers are hiring early-career engineers for"
-      lede={`The share of ${fmt.n(post.postings)} internship and new-grad postings, from ${fmt.n(post.companies)} companies' public job boards (Nov 26, 2026), that ask for each skill, and how much of that demand each CodePath pathway already teaches. These are proof points CodePath can put on its course pages.`}>
+      lede={`The share of ${fmt.n(post.postings)} internship and new-grad postings, from ${fmt.n(post.companies)} companies' public job boards (${post.date || 'Nov 26, 2026'}), that ask for each skill, and how much of that demand each CodePath pathway already teaches. These are proof points CodePath can put on its course pages.`}>
       <div className="grid two">
         <Panel title="Skills in early-career postings">
           <Bars rows={[...(D.skills || [])].sort((a, b) => b.share - a.share)} label={(r) => r.skills} value={(r) => r.share} max={1} text={(r) => fmt.pct(r.share)} color={C.ink} />
@@ -309,7 +309,7 @@ function Ready() {
   ]
   return (
     <Stage id="ready" stage="Ready to use" question="What CodePath can use tomorrow"
-      lede={`Everything below is built from the real data on this page and downloads straight from the site. One command reruns the pipeline when the next College Scorecard release comes out, and ${passed} of ${run} automated tests check it.`}>
+      lede={`Everything below is built from the real data on this page and downloads straight from the site. One command reruns the pipeline when the next College Scorecard release comes out, and ${passed} of ${run} automated tests check it${skipped ? ` (${skipped} more run when the full College Scorecard file is present)` : ''}.`}>
       <div className="downloads">
         {items.map(([title, text, file, body, type]) => (
           <div className="dl" key={file}>
@@ -326,8 +326,8 @@ function Ready() {
             <li><b>One term of the outreach test.</b> Running the test plan shows how many students targeted outreach adds.</li>
           </ul>
         </Panel>
-        <Panel title="Tests behind this page">
-          <Table dense cols={[{ h: 'Area', k: 'area' }, { h: 'Tests', k: 'tests', num: 1 }, { h: 'Passing', k: 'passed', num: 1 }]} rows={tests} />
+        <Panel title="Tests behind this page" note={`${passed} tests across ${tests.length} parts of the pipeline, run with ./run_all.sh and on every push by GitHub Actions.`}>
+          <Table dense cols={[{ h: 'Area', k: 'area' }, { h: 'Tests', k: 'tests', num: 1 }, { h: 'Passing', k: 'passed', num: 1 }, ...(skipped ? [{ h: 'Need Scorecard file', k: 'skipped', num: 1 }] : [])]} rows={tests} />
         </Panel>
       </div>
     </Stage>

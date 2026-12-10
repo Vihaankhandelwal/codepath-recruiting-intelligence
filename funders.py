@@ -12,6 +12,8 @@ Ranking is link prediction on the funder-to-nonprofit graph (item-based collabor
                        closeness is used instead, and the output says so.
   score(funder)        sum over the peers it funds of log(1 + dollars) x sim(peer, CodePath), plus a small bonus for
                        funding several peers. Funders that already fund CodePath are listed separately.
+                       Donor-advised fund sponsors and giving platforms (Fidelity Charitable, AmazonSmile, ...) pass
+                       donors' choices through, so they are left out of the graph and the prospect list.
 
 Data: IRS Form 990 series bulk downloads (https://www.irs.gov/charities-non-profits/form-990-series-downloads),
 downloaded by the GitHub Actions workflow. Each zip is streamed and only returns that name a tracked nonprofit are
@@ -165,6 +167,21 @@ def _scan_with_unzip(path_or_bytes) -> list[dict]:
     return rows
 
 
+# Donor-advised fund sponsors, workplace-giving platforms and other pass-throughs: their grants follow individual
+# donors' choices, so there is no program officer to pitch. They still count as CodePath funders (a gift is a gift),
+# but they are left out of the funder graph and the prospect list.
+PASS_THROUGH = re.compile(
+    r"charitable gift (fund|trust)|charitable fund\b|giving fund|donor advised|philanthropy fund|philanthropic trust|"
+    r"charitable endowment (program|fund)|global impact funding trust|amazonsmile|impactassets|online giving|"
+    r"network for good|charities aid foundation|national christian charitable|natl christian charitable|"
+    r"american endowment foundation|ayco charitable|benevity|cybergrants|givinga|bright funds|renaissance charitable|"
+    r"jewish communal fund|tides foundation|your ?cause|endaoment|daffy|charityvest", re.I)
+
+
+def is_pass_through(name) -> bool:
+    return bool(PASS_THROUGH.search(str(name)))
+
+
 def rank(grants: pd.DataFrame, min_funders_for_sim: int = 3) -> tuple[pd.DataFrame, pd.DataFrame, str]:
     """(prospects, current CodePath funders, method). Uses the latest tax year per funder-grantee pair."""
     g = grants.copy()
@@ -172,6 +189,8 @@ def rank(grants: pd.DataFrame, min_funders_for_sim: int = 3) -> tuple[pd.DataFra
     g = g.sort_values("tax_year").groupby(["funder_ein", "grantee"], as_index=False).agg(
         funder=("funder", "last"), funder_state=("funder_state", "last"), amount=("amount", "sum"),
         total_giving=("total_giving", "max"), purpose=("purpose", "last"), years=("tax_year", lambda s: ", ".join(sorted(set(map(str, s))))))
+    cur_all = g[g.grantee == "CodePath"]
+    g = g[~g.funder.map(is_pass_through)]
     A = g.pivot_table(index="funder_ein", columns="grantee", values="amount", aggfunc="sum", fill_value=0.0)
     W = np.log1p(A)
     method = "prior (mission closeness)"
@@ -185,7 +204,8 @@ def rank(grants: pd.DataFrame, min_funders_for_sim: int = 3) -> tuple[pd.DataFra
             den = math.sqrt(cp.sum() * v.sum())
             # blend the observed overlap with the prior so peers with few funders aren't zeroed out
             sims[col] = 0.7 * (float((cp * v).sum()) / den if den else 0.0) + 0.3 * NONPROFITS[col]["prior"]
-        method = f"funder overlap with CodePath ({int(cp.sum())} current funders), blended 70/30 with mission prior"
+        method = (f"funder overlap with CodePath ({int(cp.sum())} current funders that pick their own grantees), "
+                  "blended 70/30 with mission prior; donor-advised funds and giving platforms left out")
     peers = [c for c in W.columns if c != "CodePath"]
     meta = g.groupby("funder_ein").agg(funder=("funder", "last"), funder_state=("funder_state", "last"),
                                        total_giving=("total_giving", "max"))
@@ -202,8 +222,8 @@ def rank(grants: pd.DataFrame, min_funders_for_sim: int = 3) -> tuple[pd.DataFra
                      "largest_peer_grant": float(A.loc[ein, funded].max()), "total_giving": float(meta.loc[ein, "total_giving"] or 0),
                      "funds_codepath": ein in current,
                      "to_codepath": float(A.loc[ein, "CodePath"]) if "CodePath" in A else 0.0})
-    allf = pd.DataFrame(rows).sort_values("score", ascending=False)
-    cur = g[g.grantee == "CodePath"].sort_values("amount", ascending=False)[["funder", "funder_state", "amount", "years", "purpose"]]
+    allf = pd.DataFrame(rows).sort_values(["score", "funder_ein"], ascending=[False, True], kind="mergesort")  # stable order between runs
+    cur = cur_all.sort_values(["amount", "funder"], ascending=[False, True], kind="mergesort")[["funder", "funder_state", "amount", "years", "purpose"]]
     return allf[~allf.funds_codepath].reset_index(drop=True), cur.reset_index(drop=True), method
 
 

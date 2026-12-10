@@ -7,77 +7,77 @@
 "purpose": "General operating support"
 },
 {
-"funder": "BLUE MERIDIAN PARTNERS INC",
+"funder": "Blue Meridian Partners Inc",
 "funder_state": "NY",
 "amount": 8500000.0,
 "years": "2022, 2023",
 "purpose": "TO SUPPORT SCALING PLAN"
 },
 {
-"funder": "JOHN S AND JAMES L KNIGHT FOUNDATION",
+"funder": "John S and James L Knight Foundation",
 "funder_state": "FL",
 "amount": 2581250.0,
 "years": "2023, 2024",
-"purpose": "TO SUPPORT CODEPATH EXPANDING ITS PROGRAM TO JOHNSON C. SMITH UNIVERSITY IN HISTORIC WEST END."
+"purpose": "TO CONTINUE SUPPORT FOR AND TO EXPAND CODEPATHS PROGRAMS AT FLORIDA INTERNATIONAL UNIVERSITY AND MIAMI DADE COLLEGE."
 },
 {
-"funder": "GS DONOR ADVISED PHILANTHROPY FUND",
+"funder": "GS Donor Advised Philanthropy Fund",
 "funder_state": "NY",
 "amount": 2000000.0,
 "years": "2023, 2024",
 "purpose": "EDUCATION"
 },
 {
-"funder": "PWC FOUNDATION INC",
+"funder": "PwC Foundation Inc",
 "funder_state": "NY",
 "amount": 2000000.0,
 "years": "2023",
 "purpose": "EDUCATION"
 },
 {
-"funder": "NATIONAL PHILANTHROPIC TRUST",
+"funder": "National Philanthropic Trust",
 "funder_state": "PA",
 "amount": 1897000.0,
 "years": "2022, 2023",
 "purpose": "EDUCATION"
 },
 {
-"funder": "COMIC RELIEF INC DBA COMIC RELIEF US",
+"funder": "Comic Relief Inc dba Comic Relief US",
 "funder_state": "NY",
 "amount": 1400000.0,
 "years": "2023",
 "purpose": "PROGRAM SUPPORT"
 },
 {
-"funder": "TIDES FOUNDATION",
+"funder": "Tides Foundation",
 "funder_state": "CA",
 "amount": 1017500.0,
 "years": "2022, 2023, 2024",
 "purpose": "QUALITY EDUCATION"
 },
 {
-"funder": "HOPPER-DEAN FOUNDATION",
+"funder": "Hopper-Dean Foundation",
 "funder_state": "CA",
 "amount": 1015326.0,
 "years": "2023",
 "purpose": "CHARITABLE"
 },
 {
-"funder": "FIDELITY NON-PROFIT MANAGEMENT",
+"funder": "Fidelity Non-Profit Management",
 "funder_state": "MA",
 "amount": 1000000.0,
 "years": "2024",
 "purpose": "STRATEGIC PLAN"
 },
 {
-"funder": "GITLAB FOUNDATION",
+"funder": "GitLab Foundation",
 "funder_state": "CA",
 "amount": 725000.0,
 "years": "2023, 2024",
 "purpose": "ENABLE ROBUST MEASUREMENT OF CODEPATH'S IMPACT ON TECHNICAL EMPLOYMENT RATES FOR UNDERREPRESENTED COMPUTING STUDENTS BY IMPROVING ACCESS TO UNIVERSITY EMPLOYMENT OUTCOMES USING LINKEDIN CAREER DATA."
 },
 {
-"funder": "NEW PROFIT INC",
+"funder": "New Profit Inc",
 "funder_state": "MA",
 "amount": 500000.0,
 "years": "2023, 2024",
@@ -91,7 +91,7 @@
 "purpose": "Program Grant"
 },
 {
-"funder": "AMERICAN ONLINE GIVING FOUNDATION INC",
+"funder": "American Online Giving Foundation Inc",
 "funder_state": "DE",
 "amount": 421936.0,
 "years": "2022, 2023, 2024",
@@ -105,32 +105,32 @@
 "purpose": "Grant, Investing in CodePath's Evidence of Effectiveness"
 },
 {
-"funder": "SEATTLE FOUNDATION",
+"funder": "Seattle Foundation",
 "funder_state": "WA",
 "amount": 333333.0,
 "years": "2024",
 "purpose": "TO ADVANCE EDUCATION AND ECONOMIC OPPORTUNITY INITIATIVES THROUGH AI SOLUTIONS."
 },
 {
-"funder": "FIDELITY INVESTMENTS CHARITABLE GIFT FUND",
+"funder": "Fidelity Investments Charitable Gift Fund",
 "funder_state": "MA",
 "amount": 303250.0,
 "years": "2021, 2022, 2023",
 "purpose": "For grant recipient's exempt purposes"
 },
 {
-"funder": "CHARITIES AID FOUNDATION AMERICA",
-"funder_state": "VA",
-"amount": 300000.0,
-"years": "2023",
-"purpose": "CHARITABLE DONATION"
-},
-{
-"funder": "BNY MELLON CHARITABLE GIFT FUND",
+"funder": "BNY Mellon Charitable Gift Fund",
 "funder_state": "MA",
 "amount": 300000.0,
 "years": "2023, 2024",
 "purpose": "TO FURTHER THE ORGANIZATION'S EXEMPT PURPOSE"
+},
+{
+"funder": "Charities Aid Foundation America",
+"funder_state": "VA",
+"amount": 300000.0,
+"years": "2023",
+"purpose": "CHARITABLE DONATION"
 },
 {
 "funder": "Silicon Valley Community Foundation",
@@ -140,11 +140,25 @@
 "purpose": "Education"
 },
 {
-"funder": "SCHULTZ FAMILY FOUNDATION",
+"funder": "Schultz Family Foundation",
 "funder_state": "WA",
 "amount": 150000.0,
 "years": "2023",
 "purpose": "FURTHER CHARITABLE GOALS"
+},
+{
+"funder": "Mitchell Kapor Foundation",
+"funder_state": "CA",
+"amount": 100000.0,
+"years": "2023",
+"purpose": "TO SUPPORT PROJECT, BOOSTING JOB BASED LEARNING AND CONTINUING EDUCATION OPPORTUNITIES FOR BLN COMMUNITY COLLEGE STUDENTS."
+},
+{
+"funder": "Robin Hood Foundation",
+"funder_state": "NY",
+"amount": 100000.0,
+"years": "2024",
+"purpose": "POVERTY RELIEF"
 },
 {
 "funder": "William Randolph Hearst Foundation",
@@ -154,63 +168,49 @@
 "purpose": "To support general operations"
 },
 {
-"funder": "ROBIN HOOD FOUNDATION",
-"funder_state": "NY",
-"amount": 100000.0,
-"years": "2024",
-"purpose": "POVERTY RELIEF"
-},
-{
-"funder": "MITCHELL KAPOR FOUNDATION",
-"funder_state": "CA",
-"amount": 100000.0,
-"years": "2023",
-"purpose": "TO SUPPORT PROJECT, BOOSTING JOB BASED LEARNING AND CONTINUING EDUCATION OPPORTUNITIES FOR BLN COMMUNITY COLLEGE STUDENTS."
-},
-{
-"funder": "CAPITAL ONE FOUNDATION INC",
+"funder": "Capital One Foundation Inc",
 "funder_state": "VA",
 "amount": 75000.0,
 "years": "2024",
 "purpose": "COMPUTER SCIENCE EDUCATION OPPORTUNITIES FOR UNDERSERVED COLLEGE STUDENTS"
 },
 {
-"funder": "PLUM BUSH FOUNDATION",
-"funder_state": "MA",
-"amount": 50000.0,
-"years": "2023",
-"purpose": "UNRESTRICTED"
-},
-{
-"funder": "CHAVEZ FAMILY FOUNDATION",
+"funder": "Chavez Family Foundation",
 "funder_state": "CA",
 "amount": 50000.0,
 "years": "2023",
 "purpose": "GENERAL PURPOSE"
 },
 {
-"funder": "SCHWAB CHARITABLE FUND",
+"funder": "Plum Bush Foundation",
+"funder_state": "MA",
+"amount": 50000.0,
+"years": "2023",
+"purpose": "UNRESTRICTED"
+},
+{
+"funder": "Schwab Charitable Fund",
 "funder_state": "CO",
 "amount": 40500.0,
 "years": "2022",
 "purpose": "EDUCATION"
 },
 {
-"funder": "GREENBRIDGE FAMILY FOUNDATION",
+"funder": "Greenbridge Family Foundation",
 "funder_state": "CA",
 "amount": 25000.0,
 "years": "2024",
 "purpose": "TO SUPPORT THE EDUCATION OF STUDENTS AND PREPARE THEM FOR A LIFETIME OF LEARNING AND OF RESPONSIBLE LEADERSHIP"
 },
 {
-"funder": "AMERICAN ENDOWMENT FOUNDATION",
+"funder": "American Endowment Foundation",
 "funder_state": "OH",
 "amount": 10000.0,
 "years": "2024",
 "purpose": "GENERAL OPERATING SUPPORT"
 },
 {
-"funder": "THE CITADEL FOUNDATION",
+"funder": "The Citadel Foundation",
 "funder_state": "FL",
 "amount": 10000.0,
 "years": "2023",

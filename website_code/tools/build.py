@@ -1,7 +1,8 @@
-"""Builds CodePath website code files: HubSpot-ready snippets, head schema, and previews."""
+"""Builds CodePath website code files: HubSpot-ready snippets, head schema, and previews.
+Run from anywhere: python3 website_code/tools/build.py  (writes into website_code/; set OUT=dir to write elsewhere)"""
 import json, os, html
 
-OUT = "/home/claude/webcode/out"
+OUT = os.environ.get("OUT", os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))  # website_code/
 APPLY = "https://applications.codepath.org/"
 FAQ_URL = "https://www.codepath.org/courses-faq"
 CHECKED = "November 27, 2026"
