@@ -5,7 +5,7 @@
 "page": "Courses",
 "url": "https://www.codepath.org/courses",
 "detail": "mentions \"Summer 2022\", a term that has already ended",
-"checked": "2026-12-08"
+"checked": "2026-12-10"
 },
 {
 "severity": "medium",
@@ -13,7 +13,7 @@
 "page": "Courses",
 "url": "https://www.codepath.org/courses",
 "detail": "mentions \"Summer 2019\", a term that has already ended",
-"checked": "2026-12-08"
+"checked": "2026-12-10"
 },
 {
 "severity": "low",
@@ -21,7 +21,7 @@
 "page": "Courses",
 "url": "https://www.codepath.org/courses",
 "detail": "\"Codepath\": brand spelled \"Codepath\"",
-"checked": "2026-12-08"
+"checked": "2026-12-10"
 },
 {
 "severity": "low",
@@ -29,7 +29,7 @@
 "page": "Courses FAQ",
 "url": "https://www.codepath.org/courses-faq",
 "detail": "\"configured per cohort\": internal wording in student-facing copy",
-"checked": "2026-12-08"
+"checked": "2026-12-10"
 },
 {
 "severity": "low",
@@ -37,7 +37,7 @@
 "page": "Courses FAQ",
 "url": "https://www.codepath.org/courses-faq",
 "detail": "\"Codepath\": brand spelled \"Codepath\"",
-"checked": "2026-12-08"
+"checked": "2026-12-10"
 },
 {
 "severity": "medium",
@@ -45,7 +45,7 @@
 "page": "several",
 "url": "",
 "detail": "salary premium over peers differs across pages (Home: $25K; Courses: $20K; Applied AI Engineering: $20K; Technical Interview Prep: $20K; Cybersecurity: $20K; Web Development: $20K; Higher Ed: $20K)",
-"checked": "2026-12-08"
+"checked": "2026-12-10"
 },
 {
 "severity": "medium",
@@ -53,7 +53,7 @@
 "page": "several",
 "url": "",
 "detail": "students served differs across pages (Home: 40,000; Courses FAQ: 10,000, 40,000; About: 50,000; Higher Ed: 45,000)",
-"checked": "2026-12-08"
+"checked": "2026-12-10"
 },
 {
 "severity": "medium",
@@ -61,6 +61,6 @@
 "page": "several",
 "url": "",
 "detail": "hiring companies differs across pages (Courses: 4,500; About: 4,000)",
-"checked": "2026-12-08"
+"checked": "2026-12-10"
 }
 ]

@@ -2,15 +2,15 @@
 "rows": [
 {
 "role": "Software engineering (general)",
-"postings": 170
+"postings": 167
 },
 {
 "role": "AI / ML / Data science",
-"postings": 84
+"postings": 77
 },
 {
 "role": "Data / Analytics",
-"postings": 12
+"postings": 11
 },
 {
 "role": "Security",
@@ -34,7 +34,7 @@
 },
 {
 "label": "Input",
-"value": "Public Greenhouse and Lever job-board feeds, pulled Dec 8, 2026; early-career titles only"
+"value": "Public Greenhouse and Lever job-board feeds, pulled Dec 10, 2026; early-career titles only"
 }
 ]
 }
