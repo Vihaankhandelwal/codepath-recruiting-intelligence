@@ -12,3 +12,5 @@ yt-dlp                  # only for downloading caption files
 shapely>=2.0            # job-market layer: metro boundaries (weekly monitors)
 pyshp>=2.3              # job-market layer: reads the Census metro shapefile
 requests>=2.31          # downloads in funders.py, earnings_gap.py, job_market.py
+beautifulsoup4>=4.12    # website checker (site_check.py)
+openpyxl>=3.1           # job-market layer: reads the BLS OEWS spreadsheet
