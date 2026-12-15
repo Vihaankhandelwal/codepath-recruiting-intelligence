@@ -646,5 +646,167 @@
 "skill": "iOS",
 "share": 0.011,
 "total_postings": 271
+},
+{
+"date": "2026-12-15",
+"skill": "Communication & teamwork",
+"share": 0.947,
+"total_postings": 265
+},
+{
+"date": "2026-12-15",
+"skill": "Python",
+"share": 0.743,
+"total_postings": 265
+},
+{
+"date": "2026-12-15",
+"skill": "C++",
+"share": 0.457,
+"total_postings": 265
+},
+{
+"date": "2026-12-15",
+"skill": "Data structures & algorithms",
+"share": 0.438,
+"total_postings": 265
+},
+{
+"date": "2026-12-15",
+"skill": "Java",
+"share": 0.43,
+"total_postings": 265
+},
+{
+"date": "2026-12-15",
+"skill": "Machine learning",
+"share": 0.381,
+"total_postings": 265
+},
+{
+"date": "2026-12-15",
+"skill": "Cloud (AWS/GCP/Azure)",
+"share": 0.37,
+"total_postings": 265
+},
+{
+"date": "2026-12-15",
+"skill": "JavaScript",
+"share": 0.328,
+"total_postings": 265
+},
+{
+"date": "2026-12-15",
+"skill": "LLMs / generative AI",
+"share": 0.313,
+"total_postings": 265
+},
+{
+"date": "2026-12-15",
+"skill": "Data analysis",
+"share": 0.275,
+"total_postings": 265
+},
+{
+"date": "2026-12-15",
+"skill": "TypeScript",
+"share": 0.253,
+"total_postings": 265
+},
+{
+"date": "2026-12-15",
+"skill": "Testing",
+"share": 0.249,
+"total_postings": 265
+},
+{
+"date": "2026-12-15",
+"skill": "Git",
+"share": 0.226,
+"total_postings": 265
+},
+{
+"date": "2026-12-15",
+"skill": "REST APIs",
+"share": 0.226,
+"total_postings": 265
+},
+{
+"date": "2026-12-15",
+"skill": "SQL",
+"share": 0.174,
+"total_postings": 265
+},
+{
+"date": "2026-12-15",
+"skill": "React",
+"share": 0.155,
+"total_postings": 265
+},
+{
+"date": "2026-12-15",
+"skill": "Networking",
+"share": 0.125,
+"total_postings": 265
+},
+{
+"date": "2026-12-15",
+"skill": "Linux",
+"share": 0.079,
+"total_postings": 265
+},
+{
+"date": "2026-12-15",
+"skill": "Docker/Kubernetes",
+"share": 0.068,
+"total_postings": 265
+},
+{
+"date": "2026-12-15",
+"skill": "Go",
+"share": 0.049,
+"total_postings": 265
+},
+{
+"date": "2026-12-15",
+"skill": "Kotlin",
+"share": 0.042,
+"total_postings": 265
+},
+{
+"date": "2026-12-15",
+"skill": "Security fundamentals",
+"share": 0.042,
+"total_postings": 265
+},
+{
+"date": "2026-12-15",
+"skill": "Node.js",
+"share": 0.03,
+"total_postings": 265
+},
+{
+"date": "2026-12-15",
+"skill": "Swift",
+"share": 0.023,
+"total_postings": 265
+},
+{
+"date": "2026-12-15",
+"skill": "Android",
+"share": 0.015,
+"total_postings": 265
+},
+{
+"date": "2026-12-15",
+"skill": "HTML/CSS",
+"share": 0.015,
+"total_postings": 265
+},
+{
+"date": "2026-12-15",
+"skill": "iOS",
+"share": 0.011,
+"total_postings": 265
 }
 ]

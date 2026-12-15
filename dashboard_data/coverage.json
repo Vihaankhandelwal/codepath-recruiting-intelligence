@@ -3,13 +3,13 @@
 {
 "pathway": "Applied AI Engineering",
 "role": "AI / ML / Data science",
-"coverage": 0.311,
+"coverage": 0.312,
 "covered_skills": "Python, LLMs / generative AI"
 },
 {
 "pathway": "Technical Interview Prep",
 "role": "AI / ML / Data science",
-"coverage": 0.28,
+"coverage": 0.278,
 "covered_skills": "Python, Data structures & algorithms"
 },
 {
@@ -21,7 +21,7 @@
 {
 "pathway": "Web Development",
 "role": "AI / ML / Data science",
-"coverage": 0.075,
+"coverage": 0.076,
 "covered_skills": "SQL"
 },
 {
@@ -39,13 +39,13 @@
 {
 "pathway": "Applied AI Engineering",
 "role": "Data / Analytics",
-"coverage": 0.343,
-"covered_skills": "Python, REST APIs, Git, LLMs / generative AI"
+"coverage": 0.364,
+"covered_skills": "REST APIs, Python, Git, LLMs / generative AI"
 },
 {
 "pathway": "Technical Interview Prep",
 "role": "Data / Analytics",
-"coverage": 0.2,
+"coverage": 0.212,
 "covered_skills": "Python, Data structures & algorithms"
 },
 {
@@ -57,7 +57,7 @@
 {
 "pathway": "Web Development",
 "role": "Data / Analytics",
-"coverage": 0.314,
+"coverage": 0.303,
 "covered_skills": "SQL, REST APIs"
 },
 {
@@ -75,13 +75,13 @@
 {
 "pathway": "Applied AI Engineering",
 "role": "Mobile",
-"coverage": 0.192,
+"coverage": 0.179,
 "covered_skills": "REST APIs, Git"
 },
 {
 "pathway": "Technical Interview Prep",
 "role": "Mobile",
-"coverage": 0.115,
+"coverage": 0.107,
 "covered_skills": "Data structures & algorithms"
 },
 {
@@ -93,19 +93,19 @@
 {
 "pathway": "Web Development",
 "role": "Mobile",
-"coverage": 0.115,
+"coverage": 0.107,
 "covered_skills": "REST APIs"
 },
 {
 "pathway": "iOS Development",
 "role": "Mobile",
-"coverage": 0.115,
+"coverage": 0.107,
 "covered_skills": "iOS"
 },
 {
 "pathway": "Android Development",
 "role": "Mobile",
-"coverage": 0.115,
+"coverage": 0.143,
 "covered_skills": "Android"
 },
 {
@@ -147,13 +147,13 @@
 {
 "pathway": "Applied AI Engineering",
 "role": "Software engineering (general)",
-"coverage": 0.338,
-"covered_skills": "Python, REST APIs, Git, LLMs / generative AI"
+"coverage": 0.333,
+"covered_skills": "Python, Git, LLMs / generative AI, REST APIs"
 },
 {
 "pathway": "Technical Interview Prep",
 "role": "Software engineering (general)",
-"coverage": 0.279,
+"coverage": 0.276,
 "covered_skills": "Python, Data structures & algorithms"
 },
 {
@@ -226,7 +226,7 @@
 },
 {
 "label": "Input",
-"value": "Public Greenhouse and Lever job-board feeds, pulled Dec 10, 2026; early-career titles only"
+"value": "Public Greenhouse and Lever job-board feeds, pulled Dec 15, 2026; early-career titles only"
 }
 ]
 }
