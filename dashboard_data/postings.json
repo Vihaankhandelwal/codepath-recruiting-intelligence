@@ -1,9 +1,9 @@
 {
 "rows": [
 {
-"postings": 265,
-"companies": 33,
-"date": "Dec 15, 2026"
+"postings": 257,
+"companies": 35,
+"date": "Dec 21, 2026"
 }
 ],
 "meta": [
@@ -15,7 +15,7 @@
 },
 {
 "label": "Input",
-"value": "Public Greenhouse and Lever job-board feeds, pulled Dec 15, 2026; early-career titles only"
+"value": "Public Greenhouse and Lever job-board feeds, pulled Dec 21, 2026; early-career titles only"
 }
 ]
 }

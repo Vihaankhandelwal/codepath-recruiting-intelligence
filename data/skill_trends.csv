@@ -1,0 +1,28 @@
+skill,weeks,share_latest_4wk,changes
+Android,6,0.014,0
+C++,6,0.466,0
+Cloud (AWS/GCP/Azure),6,0.3721,0
+Communication & teamwork,6,0.9405,0
+Data analysis,6,0.2828,0
+Data structures & algorithms,6,0.44,0
+Docker/Kubernetes,6,0.067,0
+Git,6,0.2242,0
+Go,6,0.0549,0
+HTML/CSS,6,0.014,0
+Java,6,0.4307,0
+JavaScript,6,0.3256,0
+Kotlin,6,0.04,0
+LLMs / generative AI,6,0.3181,0
+Linux,6,0.0744,0
+Machine learning,6,0.3916,0
+Networking,6,0.1293,0
+Node.js,6,0.0307,0
+Python,6,0.746,0
+REST APIs,6,0.2223,0
+React,6,0.1488,0
+SQL,6,0.174,0
+Security fundamentals,6,0.0447,0
+Swift,6,0.0223,0
+Testing,6,0.2409,0
+TypeScript,6,0.2521,0
+iOS,6,0.0121,0

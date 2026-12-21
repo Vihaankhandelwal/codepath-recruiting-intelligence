@@ -1,0 +1,164 @@
+[
+{
+"skill": "Android",
+"weeks": 6,
+"share_latest_4wk": 0.014,
+"changes": 0
+},
+{
+"skill": "C++",
+"weeks": 6,
+"share_latest_4wk": 0.466,
+"changes": 0
+},
+{
+"skill": "Cloud (AWS/GCP/Azure)",
+"weeks": 6,
+"share_latest_4wk": 0.3721,
+"changes": 0
+},
+{
+"skill": "Communication & teamwork",
+"weeks": 6,
+"share_latest_4wk": 0.9405,
+"changes": 0
+},
+{
+"skill": "Data analysis",
+"weeks": 6,
+"share_latest_4wk": 0.2828,
+"changes": 0
+},
+{
+"skill": "Data structures & algorithms",
+"weeks": 6,
+"share_latest_4wk": 0.44,
+"changes": 0
+},
+{
+"skill": "Docker/Kubernetes",
+"weeks": 6,
+"share_latest_4wk": 0.067,
+"changes": 0
+},
+{
+"skill": "Git",
+"weeks": 6,
+"share_latest_4wk": 0.2242,
+"changes": 0
+},
+{
+"skill": "Go",
+"weeks": 6,
+"share_latest_4wk": 0.0549,
+"changes": 0
+},
+{
+"skill": "HTML/CSS",
+"weeks": 6,
+"share_latest_4wk": 0.014,
+"changes": 0
+},
+{
+"skill": "Java",
+"weeks": 6,
+"share_latest_4wk": 0.4307,
+"changes": 0
+},
+{
+"skill": "JavaScript",
+"weeks": 6,
+"share_latest_4wk": 0.3256,
+"changes": 0
+},
+{
+"skill": "Kotlin",
+"weeks": 6,
+"share_latest_4wk": 0.04,
+"changes": 0
+},
+{
+"skill": "LLMs / generative AI",
+"weeks": 6,
+"share_latest_4wk": 0.3181,
+"changes": 0
+},
+{
+"skill": "Linux",
+"weeks": 6,
+"share_latest_4wk": 0.0744,
+"changes": 0
+},
+{
+"skill": "Machine learning",
+"weeks": 6,
+"share_latest_4wk": 0.3916,
+"changes": 0
+},
+{
+"skill": "Networking",
+"weeks": 6,
+"share_latest_4wk": 0.1293,
+"changes": 0
+},
+{
+"skill": "Node.js",
+"weeks": 6,
+"share_latest_4wk": 0.0307,
+"changes": 0
+},
+{
+"skill": "Python",
+"weeks": 6,
+"share_latest_4wk": 0.746,
+"changes": 0
+},
+{
+"skill": "REST APIs",
+"weeks": 6,
+"share_latest_4wk": 0.2223,
+"changes": 0
+},
+{
+"skill": "React",
+"weeks": 6,
+"share_latest_4wk": 0.1488,
+"changes": 0
+},
+{
+"skill": "SQL",
+"weeks": 6,
+"share_latest_4wk": 0.174,
+"changes": 0
+},
+{
+"skill": "Security fundamentals",
+"weeks": 6,
+"share_latest_4wk": 0.0447,
+"changes": 0
+},
+{
+"skill": "Swift",
+"weeks": 6,
+"share_latest_4wk": 0.0223,
+"changes": 0
+},
+{
+"skill": "Testing",
+"weeks": 6,
+"share_latest_4wk": 0.2409,
+"changes": 0
+},
+{
+"skill": "TypeScript",
+"weeks": 6,
+"share_latest_4wk": 0.2521,
+"changes": 0
+},
+{
+"skill": "iOS",
+"weeks": 6,
+"share_latest_4wk": 0.0121,
+"changes": 0
+}
+]

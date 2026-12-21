@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-15",
+ "checked": "2026-12-21",
  "pages": {
   "Home": 200,
   "Courses": 200,
@@ -43,13 +43,6 @@
    "detail": "\"configured per cohort\": internal wording in student-facing copy"
   },
   {
-   "severity": "low",
-   "check": "internal_label",
-   "page": "Courses FAQ",
-   "url": "https://www.codepath.org/courses-faq",
-   "detail": "\"Codepath\": brand spelled \"Codepath\""
-  },
-  {
    "severity": "medium",
    "check": "number_mismatch",
    "page": "several",
@@ -61,7 +54,7 @@
    "check": "number_mismatch",
    "page": "several",
    "url": "",
-   "detail": "students served differs across pages (Home: 40,000; Courses FAQ: 10,000, 40,000; About: 50,000; Higher Ed: 45,000)"
+   "detail": "students served differs across pages (Home: 40,000; Courses: 45,000; Courses FAQ: 45,000; About: 50,000; Higher Ed: 45,000)"
   },
   {
    "severity": "medium",

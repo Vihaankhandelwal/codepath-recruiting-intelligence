@@ -2,47 +2,47 @@
 "rows": [
 {
 "skills": "Python",
-"share": 0.743
+"share": 0.751
 },
 {
 "skills": "C++",
-"share": 0.457
-},
-{
-"skills": "Data structures & algorithms",
-"share": 0.438
+"share": 0.475
 },
 {
 "skills": "Java",
-"share": 0.43
+"share": 0.451
+},
+{
+"skills": "Data structures & algorithms",
+"share": 0.451
+},
+{
+"skills": "Cloud (AWS/GCP/Azure)",
+"share": 0.385
 },
 {
 "skills": "Machine learning",
 "share": 0.381
 },
 {
-"skills": "Cloud (AWS/GCP/Azure)",
-"share": 0.37
-},
-{
 "skills": "JavaScript",
-"share": 0.328
+"share": 0.335
 },
 {
 "skills": "LLMs / generative AI",
-"share": 0.313
+"share": 0.331
 },
 {
 "skills": "Data analysis",
-"share": 0.275
+"share": 0.272
 },
 {
 "skills": "TypeScript",
-"share": 0.253
+"share": 0.265
 },
 {
 "skills": "Testing",
-"share": 0.249
+"share": 0.257
 },
 {
 "skills": "Git",
@@ -50,43 +50,43 @@
 },
 {
 "skills": "REST APIs",
-"share": 0.226
+"share": 0.21
 },
 {
 "skills": "SQL",
-"share": 0.174
+"share": 0.167
 },
 {
 "skills": "React",
-"share": 0.155
+"share": 0.156
 },
 {
 "skills": "Networking",
-"share": 0.125
+"share": 0.121
 },
 {
 "skills": "Linux",
-"share": 0.079
+"share": 0.066
 },
 {
 "skills": "Docker/Kubernetes",
-"share": 0.068
+"share": 0.066
 },
 {
 "skills": "Go",
-"share": 0.049
-},
-{
-"skills": "Kotlin",
-"share": 0.042
+"share": 0.058
 },
 {
 "skills": "Security fundamentals",
-"share": 0.042
+"share": 0.051
+},
+{
+"skills": "Kotlin",
+"share": 0.047
 },
 {
 "skills": "Node.js",
-"share": 0.03
+"share": 0.027
 },
 {
 "skills": "Swift",
@@ -94,15 +94,15 @@
 },
 {
 "skills": "Android",
-"share": 0.015
+"share": 0.016
 },
 {
 "skills": "HTML/CSS",
-"share": 0.015
+"share": 0.012
 },
 {
 "skills": "iOS",
-"share": 0.011
+"share": 0.012
 }
 ],
 "meta": [
@@ -114,7 +114,7 @@
 },
 {
 "label": "Input",
-"value": "Public Greenhouse and Lever job-board feeds, pulled Dec 15, 2026; early-career titles only"
+"value": "Public Greenhouse and Lever job-board feeds, pulled Dec 21, 2026; early-career titles only"
 }
 ]
 }

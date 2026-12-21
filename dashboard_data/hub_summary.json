@@ -17,8 +17,8 @@
 "state": "TX",
 "lat": 30.326304,
 "lon": -97.713778,
-"employers_nearby": 1,
-"postings_nearby": 1,
+"employers_nearby": 0,
+"postings_nearby": 0,
 "metro": "Austin-Round Rock-San Marcos, TX",
 "tech_jobs": 31960.0,
 "remote_employers": 1
